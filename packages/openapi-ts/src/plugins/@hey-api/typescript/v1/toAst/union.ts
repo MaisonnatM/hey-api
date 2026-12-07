@@ -61,6 +61,14 @@ function baseNode(ctx: UnionResolverContext): Type {
       );
     }
 
+    // buildDiscriminatedUnion() skips null members, add them back for nullable unions
+    for (let index = 0; index < schemas.length; index++) {
+      const schema = schemas[index]!;
+      if (schema.type === 'null' || schema.const === null) {
+        members.push(childResults[index]!.type);
+      }
+    }
+
     return $.type.or(...members);
   }
 
