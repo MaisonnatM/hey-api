@@ -5,8 +5,8 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   test: {
     coverage: {
-      exclude: ['bin', 'dist', 'src/**/*.d.ts'],
-      include: ['src/**/*.ts', 'src/**/*.tsx', 'src/**/*.vue'],
+      exclude: ['**/bin/**', '**/dist/**', '**/node_modules/**', '**/src/**/*.d.ts'],
+      include: ['**/src/**/*.ts', '**/src/**/*.tsx', '**/src/**/*.vue'],
       provider: 'v8',
     },
     globals: true,
