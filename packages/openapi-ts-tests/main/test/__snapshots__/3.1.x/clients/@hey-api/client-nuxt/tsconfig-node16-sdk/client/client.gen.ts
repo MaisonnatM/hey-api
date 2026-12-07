@@ -180,8 +180,8 @@ export const createClient = (config: Config = {}): Client => {
     const { cache, ...fetchOpts } = unwrapRefs(opts);
     return createSseClient({
       ...fetchOpts,
-      cache: cache || undefined,
       body: opts.body as BodyInit | null | undefined,
+      cache: cache || undefined,
       method,
       onRequest: undefined,
       serializedBody: getValidRequestBody(opts) as BodyInit | null | undefined,
