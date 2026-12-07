@@ -3,19 +3,19 @@
 import * as v from 'valibot';
 
 export const vUserMessageData = v.object({
-    type: v.optional(v.literal('user_message'), 'user_message'),
-    content: v.optional(v.string())
+  type: v.optional(v.literal('user_message'), 'user_message'),
+  content: v.optional(v.string())
 });
 
 export const vAgentMessageData = v.object({
-    type: v.optional(v.literal('agent_message'), 'agent_message'),
-    content: v.optional(v.string())
+  type: v.optional(v.literal('agent_message'), 'agent_message'),
+  content: v.optional(v.string())
 });
 
 export const vConversationEvent = v.object({
-    data: v.union([v.intersect([v.object({
-                type: v.literal('user_message')
-            }), vUserMessageData]), v.intersect([v.object({
-                type: v.literal('agent_message')
-            }), vAgentMessageData])])
+  data: v.union([v.intersect([v.object({
+        type: v.literal('user_message')
+      }), vUserMessageData]), v.intersect([v.object({
+        type: v.literal('agent_message')
+      }), vAgentMessageData])])
 });
