@@ -57,15 +57,15 @@
     "prepublishOnly": "pnpm build"
   },
   "dependencies": {
-    "@nuxt/kit": "4.3.1",
+    "@nuxt/kit": "4.7.1",
     "defu": "6.1.7",
-    "mlly": "1.8.0"
+    "mlly": "1.8.2"
   },
   "devDependencies": {
     "@hey-api/openapi-ts": "workspace:*",
     "@nuxt/module-builder": "0.8.4",
-    "@nuxt/schema": "3.16.2",
-    "@nuxt/test-utils": "4.0.3"
+    "@nuxt/schema": "3.21.11",
+    "@nuxt/test-utils": "4.4.0"
   },
   "peerDependencies": {
     "@hey-api/openapi-ts": "<2",

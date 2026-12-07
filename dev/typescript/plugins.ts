@@ -56,9 +56,7 @@ const presets: Presets = {
     plugins.sdk(),
     plugins.msw(),
   ],
-  none: () => [
-    /** No plugins at all */
-  ],
+  none: () => [/** No plugins at all */],
   rpc: () => [
     /** RPC-style SDK with Zod validation */
     plugins.orpc(),

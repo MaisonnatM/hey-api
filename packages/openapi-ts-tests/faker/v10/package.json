@@ -7,7 +7,7 @@
     "typecheck": "tsgo --noEmit"
   },
   "devDependencies": {
-    "@faker-js/faker": "10.5.0",
+    "@faker-js/faker": "10.6.0",
     "@hey-api/openapi-ts": "workspace:*",
     "typescript": "6.0.3"
   }

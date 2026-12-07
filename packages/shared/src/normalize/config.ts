@@ -15,19 +15,18 @@ type TableSpec<Out, In, TContext> = [Out] extends [(...args: Array<any>) => any]
   ? [NonNullable<In>] extends [Out]
     ? Out | Coercer<In, Out, TContext>
     : Coercer<In, Out, TContext>
-  :
-      | Coercer<In, Out, TContext>
-      | ([Out] extends [object]
-          ? {
-              [K in keyof Out]?: TableSpec<
-                Out[K],
-                K extends keyof ObjectMember<In> ? ObjectMember<In>[K] : undefined,
-                TContext
-              >;
-            } & TableDirectives<Out, In>
-          : [NonNullable<In>] extends [Out]
-            ? Out
-            : never);
+  : | Coercer<In, Out, TContext>
+    | ([Out] extends [object]
+        ? {
+            [K in keyof Out]?: TableSpec<
+              Out[K],
+              K extends keyof ObjectMember<In> ? ObjectMember<In>[K] : undefined,
+              TContext
+            >;
+          } & TableDirectives<Out, In>
+        : [NonNullable<In>] extends [Out]
+          ? Out
+          : never);
 
 type ConfigTableEntries<TInput, TResolved, TContext = unknown> = {
   [K in keyof TResolved]?: TableSpec<

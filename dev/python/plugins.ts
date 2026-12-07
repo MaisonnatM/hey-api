@@ -11,9 +11,7 @@ const presets: Presets = {
     /** Just the client */
     plugins.clientHttpx(),
   ],
-  none: () => [
-    /** No plugins at all */
-  ],
+  none: () => [/** No plugins at all */],
   sdk: () => [
     /** SDK */
     plugins.sdk({
