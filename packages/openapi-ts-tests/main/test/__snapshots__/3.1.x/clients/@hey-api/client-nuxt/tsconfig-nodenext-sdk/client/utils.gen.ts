@@ -267,9 +267,7 @@ export const mergeHeaders = (
       h = unref(h);
     }
 
-    const iterator = Object.entries(
-      headersToRecord(h as HeadersInit | Record<string, unknown>),
-    );
+    const iterator = Object.entries(headersToRecord(h as HeadersInit | Record<string, unknown>));
 
     for (const [key, value] of iterator) {
       if (value === null) {

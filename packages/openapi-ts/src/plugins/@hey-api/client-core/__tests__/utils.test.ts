@@ -21,6 +21,26 @@ describe('headersToRecord', () => {
     expect(headersToRecord(headers)).toBe(headers);
   });
 
+  it('keeps a __proto__ header as an own key', () => {
+    expect(Object.entries({ ...headersToRecord([['__proto__', 'value']]) })).toEqual([
+      ['__proto__', 'value'],
+    ]);
+  });
+
+  it('converts header tuples without a global Headers', () => {
+    vi.stubGlobal('Headers', undefined);
+    try {
+      expect(
+        headersToRecord([
+          ['X-Example', 'a'],
+          ['x-example', 'b'],
+        ]),
+      ).toEqual({ 'x-example': 'a, b' });
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('returns undefined as-is', () => {
     expect(headersToRecord(undefined)).toBeUndefined();
   });
