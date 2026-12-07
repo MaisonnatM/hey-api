@@ -7,8 +7,8 @@
     "dev": "tsx ./playground.ts"
   },
   "devDependencies": {
-    "@angular/common": "21.2.27",
-    "@angular/core": "21.2.27",
+    "@angular/common": "22.3.2",
+    "@angular/core": "22.3.2",
     "@faker-js/faker": "10.6.0",
     "@hey-api/codegen-core": "workspace:*",
     "@hey-api/openapi-python": "workspace:*",
