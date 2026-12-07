@@ -14,37 +14,34 @@ const data = {
   user: 'someone',
 };
 
-vi.mock(
-  '@changesets/get-github-info',
-  (): GetGitHubInfo => ({
-    async getInfo({ commit, repo }) {
-      const { pull, user } = data;
-      const links = {
-        commit: `[\`${commit}\`](https://github.com/${repo}/commit/${commit})`,
-        pull: `[#${pull}](https://github.com/${repo}/pull/${pull})`,
-        user: `[@${user}](https://github.com/${user})`,
-      };
-      return {
-        links,
-        pull,
-        user,
-      };
-    },
-    async getInfoFromPullRequest({ pull, repo }) {
-      const { commit, user } = data;
-      const links = {
-        commit: `[\`${commit}\`](https://github.com/${repo}/commit/${commit})`,
-        pull: `[#${pull}](https://github.com/${repo}/pull/${pull})`,
-        user: `[@${user}](https://github.com/${user})`,
-      };
-      return {
-        commit,
-        links,
-        user,
-      };
-    },
-  }),
-);
+vi.mock('@changesets/get-github-info', (): GetGitHubInfo => ({
+  async getInfo({ commit, repo }) {
+    const { pull, user } = data;
+    const links = {
+      commit: `[\`${commit}\`](https://github.com/${repo}/commit/${commit})`,
+      pull: `[#${pull}](https://github.com/${repo}/pull/${pull})`,
+      user: `[@${user}](https://github.com/${user})`,
+    };
+    return {
+      links,
+      pull,
+      user,
+    };
+  },
+  async getInfoFromPullRequest({ pull, repo }) {
+    const { commit, user } = data;
+    const links = {
+      commit: `[\`${commit}\`](https://github.com/${repo}/commit/${commit})`,
+      pull: `[#${pull}](https://github.com/${repo}/pull/${pull})`,
+      user: `[@${user}](https://github.com/${user})`,
+    };
+    return {
+      commit,
+      links,
+      user,
+    };
+  },
+}));
 
 const getChangeset = (
   content: string,

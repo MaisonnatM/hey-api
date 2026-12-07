@@ -37,14 +37,12 @@ const shownDeprecations = new Set<string>();
 
 function debug(message: string, group: keyof typeof DebugGroups) {
   const groups = getDebugGroups();
-  if (
-    !(
-      groups.has('*') ||
-      groups.has(`${DEBUG_NAMESPACE}:*`) ||
-      groups.has(`${DEBUG_NAMESPACE}:${group}`) ||
-      groups.has(group)
-    )
-  ) {
+  if (!(
+    groups.has('*') ||
+    groups.has(`${DEBUG_NAMESPACE}:*`) ||
+    groups.has(`${DEBUG_NAMESPACE}:${group}`) ||
+    groups.has(group)
+  )) {
     return;
   }
 

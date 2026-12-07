@@ -39,6 +39,7 @@ Part of the Hey API ecosystem.
 - HTTP client for HTTPX
 - highly customizable via plugins
 - [sync with Hey API Registry](https://heyapi.dev/docs/openapi/typescript/integrations) for spec management
+
 <!-- - 20+ plugins to reduce third-party boilerplate -->
 
 <!-- template-contributing-start -->

@@ -27,13 +27,10 @@ export class SymbolRegistry implements ISymbolRegistry {
   private _values: Map<SymbolId, Symbol> = new Map();
 
   dump(): ReadonlyArray<RegistryDumpEntry> {
-    return Array.from(
-      this._values,
-      ([id, symbol]): RegistryDumpEntry => ({
-        ...symbol.toDump(),
-        status: this._registered.has(id) ? 'registered' : 'stub',
-      }),
-    );
+    return Array.from(this._values, ([id, symbol]): RegistryDumpEntry => ({
+      ...symbol.toDump(),
+      status: this._registered.has(id) ? 'registered' : 'stub',
+    }));
   }
 
   get(identifier: ISymbolIdentifier): Symbol | undefined {
