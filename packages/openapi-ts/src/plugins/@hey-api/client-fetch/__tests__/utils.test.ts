@@ -1,6 +1,18 @@
 import type { Auth } from '../../client-core/bundle/auth';
 import type { Client } from '../bundle/types';
-import { buildUrl, getParseAs, setAuthParams } from '../bundle/utils';
+import { buildUrl, getParseAs, mergeHeaders, setAuthParams } from '../bundle/utils';
+
+describe('mergeHeaders', () => {
+  it('merges header tuples', () => {
+    const headers = mergeHeaders({ 'Content-Type': 'application/json' }, [
+      ['X-Example', 'a'],
+      ['X-Example', 'b'],
+    ]);
+    expect(headers.get('Content-Type')).toBe('application/json');
+    expect(headers.get('X-Example')).toBe('a, b');
+    expect(headers.has('0')).toBe(false);
+  });
+});
 
 describe('buildUrl', () => {
   const scenarios: Array<{

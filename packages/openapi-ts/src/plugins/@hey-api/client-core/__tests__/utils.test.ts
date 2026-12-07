@@ -1,4 +1,30 @@
-import { getValidRequestBody } from '../../client-core/bundle/utils';
+import { getValidRequestBody, headersToRecord } from '../../client-core/bundle/utils';
+
+describe('headersToRecord', () => {
+  it('converts a Headers instance into a record', () => {
+    expect(headersToRecord(new Headers({ 'X-Example': 'value' }))).toEqual({
+      'x-example': 'value',
+    });
+  });
+
+  it('converts header tuples into a record', () => {
+    expect(
+      headersToRecord([
+        ['X-Example', 'a'],
+        ['X-Example', 'b'],
+      ]),
+    ).toEqual({ 'x-example': 'a, b' });
+  });
+
+  it('returns records as-is to keep deletion markers', () => {
+    const headers = { 'Content-Type': null, 'X-Example': undefined };
+    expect(headersToRecord(headers)).toBe(headers);
+  });
+
+  it('returns undefined as-is', () => {
+    expect(headersToRecord(undefined)).toBeUndefined();
+  });
+});
 
 describe('getValidRequestBody', () => {
   const noBodySerializer = [

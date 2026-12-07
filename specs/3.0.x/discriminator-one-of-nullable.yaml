@@ -1,0 +1,46 @@
+openapi: 3.0.3
+info:
+  title: OpenAPI 3.0.3 discriminator one of nullable example
+  version: '1'
+paths: {}
+components:
+  schemas:
+    Card:
+      type: object
+      required:
+        - content
+      properties:
+        content:
+          nullable: true
+          oneOf:
+            - $ref: '#/components/schemas/TextContent'
+            - $ref: '#/components/schemas/ImageContent'
+          discriminator:
+            propertyName: kind
+            mapping:
+              text: '#/components/schemas/TextContent'
+              image: '#/components/schemas/ImageContent'
+    TextContent:
+      type: object
+      required:
+        - kind
+        - text
+      properties:
+        kind:
+          type: string
+          enum:
+            - text
+        text:
+          type: string
+    ImageContent:
+      type: object
+      required:
+        - kind
+        - url
+      properties:
+        kind:
+          type: string
+          enum:
+            - image
+        url:
+          type: string

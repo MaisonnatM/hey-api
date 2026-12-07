@@ -207,6 +207,13 @@ describe(`OpenAPI ${version}`, () => {
     },
     {
       config: createConfig({
+        input: 'discriminator-one-of-nullable.yaml',
+        output: 'discriminator-one-of-nullable',
+      }),
+      description: 'handles nullable discriminated oneOf',
+    },
+    {
+      config: createConfig({
         input: 'discriminator-allof-nested.json',
         output: 'discriminator-allof-nested',
       }),
@@ -716,6 +723,14 @@ describe(`OpenAPI ${version}`, () => {
         plugins: ['@hey-api/client-fetch', '@hey-api/typescript'],
       }),
       description: 'generates baseUrl',
+    },
+    {
+      config: createConfig({
+        input: 'servers-root.yaml',
+        output: 'servers-root',
+        plugins: ['@hey-api/client-fetch', '@hey-api/typescript'],
+      }),
+      description: 'skips baseUrl for root server URL',
     },
     {
       config: createConfig({
