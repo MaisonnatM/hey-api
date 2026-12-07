@@ -65,6 +65,12 @@ export function sdkImports(plugin: PluginInstance) {
         resource: 'client.formDataBodySerializer',
       },
     }),
+    headersToRecord: factory.register('headersToRecord', {
+      external: clientModule,
+      meta: {
+        resource: 'client.headersToRecord',
+      },
+    }),
     urlSearchParamsBodySerializer: factory.register('urlSearchParamsBodySerializer', {
       external: clientModule,
       meta: {

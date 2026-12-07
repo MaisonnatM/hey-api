@@ -279,6 +279,24 @@ export function mergeConfigs(a: Config, b: Config): Config {
   return config;
 }
 
+/**
+ * Converts a `Headers` instance or `[name, value]` tuples into a plain object
+ * that can be spread into other headers. Plain objects are returned unchanged
+ * to keep their `null` and `undefined` values.
+ */
+export function headersToRecord<T>(
+  headers: T,
+): Exclude<T, Headers | ReadonlyArray<unknown>> | Record<string, string> {
+  if (typeof Headers === 'undefined' || !(Array.isArray(headers) || headers instanceof Headers)) {
+    return headers as Exclude<T, Headers | ReadonlyArray<unknown>>;
+  }
+  const record: Record<string, string> = {};
+  new Headers(headers as HeadersInit).forEach((value, key) => {
+    record[key] = value;
+  });
+  return record;
+}
+
 export function mergeHeaders(...headers: Array<Required<Config>['headers'] | undefined>): Headers {
   const mergedHeaders = new Headers();
   for (const header of headers) {
@@ -286,7 +304,7 @@ export function mergeHeaders(...headers: Array<Required<Config>['headers'] | und
       continue;
     }
 
-    const iterator = header instanceof Headers ? header.entries() : Object.entries(header);
+    const iterator = Object.entries(headersToRecord(header));
 
     for (const [key, value] of iterator) {
       if (value === null) {

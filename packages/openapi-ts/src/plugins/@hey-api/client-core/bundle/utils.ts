@@ -108,6 +108,24 @@ export const getUrl = ({
   return url;
 };
 
+/**
+ * Converts a `Headers` instance or `[name, value]` tuples into a plain object
+ * that can be spread into other headers. Plain objects are returned unchanged
+ * to keep their `null` and `undefined` values.
+ */
+export const headersToRecord = <T>(
+  headers: T,
+): Exclude<T, Headers | ReadonlyArray<unknown>> | Record<string, string> => {
+  if (typeof Headers === 'undefined' || !(Array.isArray(headers) || headers instanceof Headers)) {
+    return headers as Exclude<T, Headers | ReadonlyArray<unknown>>;
+  }
+  const record: Record<string, string> = {};
+  new Headers(headers as HeadersInit).forEach((value, key) => {
+    record[key] = value;
+  });
+  return record;
+};
+
 export function getValidRequestBody(options: {
   body?: unknown;
   bodySerializer?: BodySerializer | null;
