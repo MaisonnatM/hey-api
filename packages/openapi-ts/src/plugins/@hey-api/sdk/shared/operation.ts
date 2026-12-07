@@ -433,7 +433,11 @@ export function operationStatements({
           parameterContentType?.name ?? 'Content-Type',
           $.literal(operation.body.type === 'form-data' ? null : operation.body.mediaType),
         )
-        .spread($('options').attr('headers').required(isRequiredOptions));
+        .spread(
+          $(plugin.imports.headersToRecord).call(
+            $('options').attr('headers').required(isRequiredOptions),
+          ),
+        );
       if (hasParams) {
         headers.spread($('params').attr('headers'));
       }

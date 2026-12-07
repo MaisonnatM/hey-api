@@ -11,6 +11,7 @@ export { buildClientParams } from '../core/params.gen';
 export { serializeQueryKeyValue } from '../core/queryKeySerializer.gen';
 export type { ServerSentEventsResult } from '../core/serverSentEvents.gen';
 export type { ClientMeta } from '../core/types.gen';
+export { headersToRecord } from '../core/utils.gen';
 export { createClient } from './client.gen';
 export type {
   Client,

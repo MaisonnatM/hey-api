@@ -1,4 +1,4 @@
-import type { ResolvedRequestOptions } from '../bundle';
+import { formDataBodySerializer, headersToRecord, type ResolvedRequestOptions } from '../bundle';
 import { createClient } from '../bundle/client';
 
 type MockFetch = ((...args: any[]) => any) & {
@@ -536,5 +536,39 @@ describe('error interceptor for fetch exceptions', () => {
     });
 
     expect(result.error).toBe(abortError);
+  });
+});
+
+describe('generated SDK body headers', () => {
+  const client = createClient({ baseUrl: 'https://example.com' });
+
+  const send = async (options: Omit<Parameters<typeof client.post>[0], 'url'>) => {
+    const mockFetch = vi.fn().mockResolvedValue(new Response(null, { status: 204 }));
+    await client.post({ ...options, fetch: mockFetch as MockFetch, url: '/test' });
+    return mockFetch.mock.calls[0]![0] as Request;
+  };
+
+  const scenarios = [
+    { headers: new Headers({ 'X-Example': 'value' }), name: 'Headers instance' },
+    { headers: [['X-Example', 'value']] as Array<[string, string]>, name: 'header tuples' },
+  ];
+
+  it.each(scenarios)('keeps $name on JSON bodies', async ({ headers }) => {
+    const request = await send({
+      body: { foo: 'bar' },
+      headers: { 'Content-Type': 'application/json', ...headersToRecord(headers) },
+    });
+    expect(request.headers.get('Content-Type')).toBe('application/json');
+    expect(request.headers.get('X-Example')).toBe('value');
+  });
+
+  it.each(scenarios)('keeps $name on multipart bodies', async ({ headers }) => {
+    const request = await send({
+      ...formDataBodySerializer,
+      body: { foo: 'bar' },
+      headers: { 'Content-Type': null, ...headersToRecord(headers) },
+    });
+    expect(request.headers.get('Content-Type')).toMatch(/^multipart\/form-data; boundary=/);
+    expect(request.headers.get('X-Example')).toBe('value');
   });
 });

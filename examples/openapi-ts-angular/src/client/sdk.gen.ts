@@ -2,7 +2,14 @@
 
 import { Injectable } from '@angular/core';
 
-import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
+import {
+  type Client,
+  type ClientMeta,
+  headersToRecord,
+  type Options as Options2,
+  type RequestResult,
+  type TDataShape,
+} from './client';
 import { client } from './client.gen';
 import type {
   AddPetData,
@@ -98,7 +105,7 @@ export class PetService {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -117,7 +124,7 @@ export class PetService {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -227,7 +234,7 @@ export class PetService {
       ...options,
       headers: {
         'Content-Type': 'application/octet-stream',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -265,7 +272,7 @@ export class StoreService {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options?.headers,
+        ...headersToRecord(options?.headers),
       },
     });
   }
@@ -313,7 +320,7 @@ export class UserService {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options?.headers,
+        ...headersToRecord(options?.headers),
       },
     });
   }
@@ -339,7 +346,7 @@ export class UserService {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options?.headers,
+        ...headersToRecord(options?.headers),
       },
     });
   }
@@ -414,7 +421,7 @@ export class UserService {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }

@@ -11,6 +11,7 @@ import {
   serializeObjectParam,
   serializePrimitiveParam,
 } from '../core/pathSerializer.gen';
+import { headersToRecord } from '../core/utils.gen';
 import type {
   ArraySeparatorStyle,
   BuildUrlOptions,
@@ -252,14 +253,6 @@ export const mergeConfigs = (a: Config, b: Config): Config => {
   return config;
 };
 
-const headersEntries = (headers: Headers): Array<[string, string]> => {
-  const entries: Array<[string, string]> = [];
-  headers.forEach((value, key) => {
-    entries.push([key, value]);
-  });
-  return entries;
-};
-
 export const mergeHeaders = (
   ...headers: Array<Required<Config>['headers'] | undefined>
 ): Headers => {
@@ -274,8 +267,7 @@ export const mergeHeaders = (
       h = unref(h);
     }
 
-    const iterator =
-      h instanceof Headers ? headersEntries(h) : Object.entries(h as Record<string, unknown>);
+    const iterator = Object.entries(headersToRecord(h as HeadersInit | Record<string, unknown>));
 
     for (const [key, value] of iterator) {
       if (value === null) {

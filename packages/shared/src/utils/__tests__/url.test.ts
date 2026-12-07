@@ -1,4 +1,22 @@
-import { parseUrl } from '../url';
+import type { IR } from '../../ir/types';
+import { getBaseUrl, parseUrl } from '../url';
+
+describe('getBaseUrl', () => {
+  const ir = (url: string) => ({ servers: [{ url }] }) as IR.Model;
+
+  it.each([
+    { baseUrl: undefined, config: true, url: '/' },
+    { baseUrl: undefined, config: '/', url: 'https://foo.com' },
+    { baseUrl: undefined, config: false, url: 'https://foo.com' },
+    { baseUrl: undefined, config: true, url: 'https://{id}.foo.com' },
+    { baseUrl: '/v1', config: true, url: '/v1/' },
+    { baseUrl: '/v1', config: true, url: '/v1' },
+    { baseUrl: 'https://foo.com/v1', config: true, url: 'https://foo.com/v1' },
+    { baseUrl: 'https://bar.com', config: 'https://bar.com', url: '/' },
+  ])('$config with server $url', ({ baseUrl, config, url }) => {
+    expect(getBaseUrl(config, ir(url))).toBe(baseUrl);
+  });
+});
 
 describe('parseUrl', () => {
   it.each([

@@ -9,6 +9,7 @@ export { buildClientParams } from '../../client-core/bundle/params';
 export { serializeQueryKeyValue } from '../../client-core/bundle/queryKeySerializer';
 export type { ServerSentEventsResult } from '../../client-core/bundle/serverSentEvents';
 export type { ClientMeta } from '../../client-core/bundle/types';
+export { headersToRecord } from '../../client-core/bundle/utils';
 export { createClient } from './client';
 export type {
   Client,

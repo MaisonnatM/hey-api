@@ -279,6 +279,34 @@ export function mergeConfigs(a: Config, b: Config): Config {
   return config;
 }
 
+/**
+ * Converts a `Headers` instance or `[name, value]` tuples into a plain object
+ * that can be spread into other headers. Plain objects are returned unchanged
+ * to keep their `null` and `undefined` values.
+ */
+export function headersToRecord<T>(
+  headers: T,
+): Exclude<T, Headers | ReadonlyArray<unknown>> | Record<string, string> {
+  const isHeaders = typeof Headers !== 'undefined' && headers instanceof Headers;
+  if (!isHeaders && !Array.isArray(headers)) {
+    return headers as Exclude<T, Headers | ReadonlyArray<unknown>>;
+  }
+  // null prototype so a `__proto__` header stays an own key
+  const record: Record<string, string> = Object.create(null);
+  const append = (value: string, key: string) => {
+    const name = key.toLowerCase();
+    record[name] = name in record ? `${record[name]}, ${value}` : value;
+  };
+  if (isHeaders) {
+    (headers as Headers).forEach(append);
+  } else {
+    for (const [key, value] of headers as ReadonlyArray<[string, string]>) {
+      append(value, key);
+    }
+  }
+  return record;
+}
+
 export function mergeHeaders(...headers: Array<Required<Config>['headers'] | undefined>): Headers {
   const mergedHeaders = new Headers();
   for (const header of headers) {
@@ -286,7 +314,7 @@ export function mergeHeaders(...headers: Array<Required<Config>['headers'] | und
       continue;
     }
 
-    const iterator = header instanceof Headers ? header.entries() : Object.entries(header);
+    const iterator = Object.entries(headersToRecord(header));
 
     for (const [key, value] of iterator) {
       if (value === null) {

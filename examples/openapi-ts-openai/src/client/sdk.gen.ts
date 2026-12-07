@@ -4,6 +4,7 @@ import {
   type Client,
   type ClientMeta,
   formDataBodySerializer,
+  headersToRecord,
   type Options as Options2,
   type RequestResult,
   type TDataShape,
@@ -431,7 +432,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -480,7 +481,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -499,7 +500,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -523,7 +524,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': null,
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -543,7 +544,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': null,
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -577,7 +578,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -666,7 +667,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -730,7 +731,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -771,7 +772,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -805,7 +806,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options?.headers,
+        ...headersToRecord(options?.headers),
       },
     });
   }
@@ -877,7 +878,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': null,
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -953,7 +954,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -991,7 +992,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -1047,7 +1048,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -1087,7 +1088,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -1223,7 +1224,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': null,
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -1288,7 +1289,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -1308,7 +1309,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -1356,7 +1357,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -1426,7 +1427,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -1566,7 +1567,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': null,
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -1586,7 +1587,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -1610,7 +1611,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': null,
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -1676,7 +1677,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -1711,7 +1712,7 @@ export class OpenAi extends HeyApiClient {
         ...options,
         headers: {
           'Content-Type': 'application/json',
-          ...options.headers,
+          ...headersToRecord(options.headers),
         },
       },
     );
@@ -1803,7 +1804,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -1829,7 +1830,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -1855,7 +1856,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -1915,7 +1916,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -1964,7 +1965,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -2028,7 +2029,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -2066,7 +2067,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -2179,7 +2180,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -2204,7 +2205,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -2246,7 +2247,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -2296,7 +2297,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -2376,7 +2377,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -2435,7 +2436,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -2627,7 +2628,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -2657,7 +2658,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -2687,7 +2688,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -2713,7 +2714,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -2805,7 +2806,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options?.headers,
+        ...headersToRecord(options?.headers),
       },
     });
   }
@@ -2825,7 +2826,7 @@ export class OpenAi extends HeyApiClient {
         ...options,
         headers: {
           'Content-Type': 'application/json',
-          ...options.headers,
+          ...headersToRecord(options.headers),
         },
       },
     );
@@ -2875,7 +2876,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -2909,7 +2910,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -2958,7 +2959,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -2992,7 +2993,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -3026,7 +3027,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -3095,7 +3096,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -3131,7 +3132,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -3173,7 +3174,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -3198,7 +3199,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': null,
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -3232,7 +3233,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -3285,7 +3286,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -3308,7 +3309,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -3407,7 +3408,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -3464,7 +3465,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }
@@ -3502,7 +3503,7 @@ export class OpenAi extends HeyApiClient {
       ...options,
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers,
+        ...headersToRecord(options.headers),
       },
     });
   }

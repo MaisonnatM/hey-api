@@ -34,9 +34,8 @@ export function getBaseUrl(config: string | number | boolean, ir: IR.Model): str
   if (baseUrl.includes('{')) return;
   const url = parseUrl(baseUrl);
   if (url.protocol && url.host) return baseUrl;
-  if (baseUrl !== '/' && baseUrl.startsWith('/')) {
-    return baseUrl.endsWith('/') ? baseUrl.slice(0, -1) : baseUrl;
-  }
+  if (baseUrl === '/') return;
+  if (baseUrl.startsWith('/') && baseUrl.endsWith('/')) return baseUrl.slice(0, -1);
   return baseUrl;
 }
 

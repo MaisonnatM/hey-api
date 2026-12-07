@@ -6,7 +6,7 @@ import {
   serializeObjectParam,
   serializePrimitiveParam,
 } from '../../client-core/bundle/pathSerializer';
-import { getUrl } from '../../client-core/bundle/utils';
+import { getUrl, headersToRecord } from '../../client-core/bundle/utils';
 import type { Client, ClientOptions, Config, RequestOptions } from './types';
 
 export const createQuerySerializer = <T = unknown>({
@@ -171,14 +171,6 @@ export const mergeConfigs = (a: Config, b: Config): Config => {
   return config;
 };
 
-const headersEntries = (headers: Headers): Array<[string, string]> => {
-  const entries: Array<[string, string]> = [];
-  headers.forEach((value, key) => {
-    entries.push([key, value]);
-  });
-  return entries;
-};
-
 export const mergeHeaders = (
   ...headers: Array<Required<Config>['headers'] | undefined>
 ): Headers => {
@@ -188,7 +180,7 @@ export const mergeHeaders = (
       continue;
     }
 
-    const iterator = header instanceof Headers ? headersEntries(header) : Object.entries(header);
+    const iterator = Object.entries(headersToRecord(header));
 
     for (const [key, value] of iterator) {
       if (value === null) {

@@ -18,4 +18,4 @@ export type {
   RequestResult,
   TDataShape,
 } from './types';
-export { createConfig } from './utils';
+export { createConfig, headersToRecord } from './utils';
