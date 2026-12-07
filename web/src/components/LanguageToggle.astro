@@ -1,10 +1,11 @@
 ---
-import config from 'virtual:starlight/user-config';
 import { Icon } from '@astrojs/starlight/components';
 
-const locales = Object.entries(config.locales ?? {}).map(([code, locale]) => ({
+import { locales as localeConfig } from '@/data/locales';
+
+const locales = Object.entries(localeConfig).map(([code, locale]) => ({
   code: code === 'root' ? '' : code,
-  label: locale?.label ?? code,
+  label: locale.label,
 }))
 ---
 
