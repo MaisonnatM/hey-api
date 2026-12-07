@@ -69,12 +69,12 @@ web/                   # Astro website
 ## Tooling
 
 - **Package manager**: pnpm 10.28.2 (strict engine, exact versions)
-- **Node**: >=22.18.0 (see .nvmrc for exact version)
+- **Node**: ^22.22.2 || ^24.15.0 || >=26.0.0 (see .nvmrc for exact version)
 - **Build**: Turbo 2.8.0 + tsdown + Rollup
 - **Language**: TypeScript 5.9.3, ESM only
 - **Formatter**: oxfmt 0.27.0 (single quotes via .oxfmtrc.json)
 - **Linter**: Oxlint with eslint, typescript, and oxc plugins; simple-import-sort, sort-destructure-keys, and typescript-sort-keys loaded as JS plugins
-- **Tests**: Vitest 3.2.4
+- **Tests**: Vitest 5.1.2
 - **Pre-commit**: Husky + lint-staged (runs `pnpm format` + `pnpm lint:fix`)
 - **Python** (for openapi-python): Python >=3.10, mypy, ruff, line length 120
 - **Releases**: Changesets
