@@ -10,6 +10,7 @@ import starlightThemeFlexoki from 'starlight-theme-flexoki';
 
 import { generateImagesPlugin } from './plugins/generate-images';
 import { stripFirstH1Plugin } from './plugins/strip-first-h1';
+import { locales } from './src/data/locales';
 
 const domain = process.env.SITE_DOMAIN || 'http://localhost:4321';
 const isProd = import.meta.env.PROD;
@@ -96,16 +97,7 @@ export default defineConfig({
           : []),
       ],
       lastUpdated: false,
-      locales: {
-        root: {
-          label: 'English',
-          lang: 'en',
-        },
-        'zh-cn': {
-          label: '简体中文',
-          lang: 'zh-CN',
-        },
-      },
+      locales,
       logo: {
         alt: 'Hey API logo',
         dark: './src/assets/icons/dark.svg',
