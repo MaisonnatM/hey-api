@@ -179,7 +179,12 @@ export type Options<
 > = OmitKeys<RequestOptions<TComposable, ResT, DefaultT>, 'body' | 'path' | 'query' | 'url'> &
   ([TData] extends [never] ? unknown : WithRefs<Omit<TData, 'url'>>);
 
-type FetchOptions<TData> = Omit<UseFetchOptions<TData, TData>, keyof AsyncDataOptions<TData>>;
+// Nuxt 3.21+ also accepts getters for fetch options; the client only unwraps refs.
+type WithoutGetters<T> = { [K in keyof T]: Exclude<T[K], () => unknown> };
+
+type FetchOptions<TData> = WithoutGetters<
+  Omit<UseFetchOptions<TData, TData>, keyof AsyncDataOptions<TData>>
+>;
 
 export type Composable =
   | '$fetch'

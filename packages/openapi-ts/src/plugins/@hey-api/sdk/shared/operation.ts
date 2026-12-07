@@ -515,12 +515,11 @@ export function operationReturnType({
   const sseResult = $.type(plugin.imports.ServerSentEventsResult);
 
   if (isNuxt) {
-    const inner = requestResult
+    const result = requestResult
       .generic(nuxtTypeComposable)
-      .generic($.type.or(queryType('response'), nuxtTypeDefault));
-    return isSse
-      ? $.type('Promise').generic(sseResult.generic(inner.generic('unknown')))
-      : inner.generic(nuxtTypeDefault);
+      .generic($.type.or(queryType('response'), nuxtTypeDefault))
+      .generic(queryType('error'));
+    return isSse ? $.type('Promise').generic(sseResult.generic(result)) : result;
   }
 
   if (isSse) {

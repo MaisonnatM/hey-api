@@ -176,8 +176,11 @@ export const createClient = (config: Config = {}): Client => {
 
   const makeSseFn = (method: Uppercase<HttpMethod>) => async (options: RequestOptions) => {
     const { opts, url } = await beforeRequest(options);
+    // `cache: false` is Nuxt's own payload-cache switch, not a valid `RequestCache`
+    const { cache, ...fetchOpts } = unwrapRefs(opts);
     return createSseClient({
-      ...unwrapRefs(opts),
+      ...fetchOpts,
+      cache: cache || undefined,
       body: opts.body as BodyInit | null | undefined,
       method,
       onRequest: undefined,
