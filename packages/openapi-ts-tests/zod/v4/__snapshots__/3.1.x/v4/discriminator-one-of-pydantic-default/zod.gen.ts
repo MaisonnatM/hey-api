@@ -3,18 +3,18 @@
 import * as z from 'zod';
 
 export const zUserMessageData = z.object({
-    type: z.literal('user_message').optional().default('user_message'),
-    content: z.string().optional()
+  type: z.literal('user_message').optional().default('user_message'),
+  content: z.string().optional()
 });
 
 export const zAgentMessageData = z.object({
-    type: z.literal('agent_message').optional().default('agent_message'),
-    content: z.string().optional()
+  type: z.literal('agent_message').optional().default('agent_message'),
+  content: z.string().optional()
 });
 
 export const zConversationEvent = z.object({
-    data: z.discriminatedUnion('type', [
-        zUserMessageData.extend({ type: z.literal('user_message') }),
-        zAgentMessageData.extend({ type: z.literal('agent_message') })
-    ])
+  data: z.discriminatedUnion('type', [
+    zUserMessageData.extend({ type: z.literal('user_message') }),
+    zAgentMessageData.extend({ type: z.literal('agent_message') })
+  ])
 });
