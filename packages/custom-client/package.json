@@ -49,11 +49,11 @@
   "devDependencies": {
     "@hey-api/codegen-core": "workspace:*",
     "@hey-api/openapi-ts": "workspace:*",
-    "rollup": "4.61.1",
-    "rollup-plugin-dts": "6.4.1"
+    "rollup": "4.70.0",
+    "rollup-plugin-dts": "6.5.1"
   },
   "peerDependencies": {
-    "@hey-api/codegen-core": "<2",
-    "@hey-api/openapi-ts": "<2"
+    "@hey-api/codegen-core": "workspace:*",
+    "@hey-api/openapi-ts": "workspace:*"
   }
 }
