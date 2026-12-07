@@ -52,7 +52,8 @@ describe('buildDiscriminatedUnion', () => {
           mapping: { foo: ref },
           propertyName: discriminatorKey,
         },
-        oneOf: [{ $ref: ref }],
+        items: [{ $ref: ref }],
+        logicalOperator: 'or',
       };
 
       const result = buildDiscriminatedUnion({
