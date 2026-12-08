@@ -15,6 +15,13 @@ export default defineConfig({
       {
         extends: true,
         test: {
+          include: ['__tests__/*.test.ts'],
+          name: 'changelog',
+        },
+      },
+      {
+        extends: true,
+        test: {
           name: '@hey-api/codegen-cli',
           root: 'packages/codegen-cli',
         },
