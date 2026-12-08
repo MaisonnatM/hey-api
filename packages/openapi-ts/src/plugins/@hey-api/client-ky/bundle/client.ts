@@ -1,4 +1,4 @@
-import type { KyResponse, Options as KyOptions } from 'ky';
+import type { HTTPError, KyResponse, Options as KyOptions } from 'ky';
 import ky, { isHTTPError } from 'ky';
 
 import { createSseClient } from '../../client-core/bundle/serverSentEvents';
@@ -15,6 +15,27 @@ import {
   mergeHeaders,
   setAuthParams,
 } from './utils';
+
+/**
+ * ky 2 reads the body of an HTTP error into `error.data`, so rebuild a
+ * response from it. ky 1 leaves the body unread.
+ */
+const getHttpErrorResponse = (error: HTTPError): Response => {
+  if (!error.response.bodyUsed) {
+    return error.response;
+  }
+
+  const data: unknown = 'data' in error ? error.data : undefined;
+  let body: string | null = null;
+  if (typeof data === 'string') {
+    body = data;
+  } else if (data !== undefined) {
+    body = JSON.stringify(data);
+  }
+
+  const { headers, status, statusText } = error.response;
+  return new Response(body, { headers, status, statusText });
+};
 
 export const createClient = (config: Config = {}): Client => {
   let _config = mergeConfigs(createConfig(), config);
@@ -165,7 +186,7 @@ export const createClient = (config: Config = {}): Client => {
         response = await kyInstance(request, kyOptions);
       } catch (error) {
         if (isHTTPError(error)) {
-          response = error.response;
+          response = getHttpErrorResponse(error);
 
           for (const fn of interceptors.response.fns) {
             if (fn) {

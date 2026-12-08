@@ -545,6 +545,39 @@ describe('error handling', () => {
     expect(result.error).toBe('Internal Server Error');
     expect(result.response!.status).toBe(500);
   });
+
+  it('returns the error body when ky reads it into error.data', async () => {
+    const fetch = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ message: 'Not found' }), {
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        status: 404,
+      }),
+    );
+
+    await expect(
+      client.get({
+        kyOptions: { fetch },
+        retry: 0,
+        throwOnError: true,
+        url: '/test',
+      }),
+    ).rejects.toEqual({ message: 'Not found' });
+  });
+
+  it('returns the text error body when ky reads it into error.data', async () => {
+    const fetch = vi.fn().mockResolvedValue(new Response('Internal Server Error', { status: 500 }));
+
+    const result = await client.get({
+      kyOptions: { fetch, throwHttpErrors: true },
+      retry: 0,
+      url: '/test',
+    });
+
+    expect(result.error).toBe('Internal Server Error');
+    expect(result.response!.status).toBe(500);
+  });
 });
 
 describe('error interceptor', () => {
