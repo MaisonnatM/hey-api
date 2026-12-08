@@ -17,7 +17,16 @@ export function deduplicateSchema<T extends IR.SchemaObject>({
   const uniqueItems: Array<IR.SchemaObject> = [];
   const typeIds: Array<string> = [];
 
+  // `unknown` adds no constraint to an intersection, e.g. an `allOf` member
+  // with only annotations, so drop it unless every member is `unknown`
+  const dropUnknown =
+    schema.logicalOperator === 'and' && schema.items.some((item) => item.type !== 'unknown');
+
   for (const item of schema.items) {
+    if (dropUnknown && item.type === 'unknown') {
+      continue;
+    }
+
     // skip nested schemas for now, handle if necessary
     if ((!item.type && item.items) || schema.type === 'tuple') {
       uniqueItems.push(item);
