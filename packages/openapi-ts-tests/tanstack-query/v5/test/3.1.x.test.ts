@@ -45,6 +45,24 @@ describe(`OpenAPI ${version}`, () => {
     },
     {
       config: createConfig({
+        input: 'pagination-allof.yaml',
+        output: 'pagination-allof',
+        parser: {
+          hooks: {
+            operations: {
+              isQuery: (operation) => (operation.id === 'postAllOf' ? true : undefined),
+            },
+          },
+        },
+        plugins: [
+          '@hey-api/client-fetch',
+          { infiniteQueryOptions: true, name: '@tanstack/react-query' },
+        ],
+      }),
+      description: 'detects pagination fields inside allOf request bodies',
+    },
+    {
+      config: createConfig({
         input: 'sse-post.yaml',
         output: 'sse-react-query',
         plugins: ['@hey-api/client-fetch', '@tanstack/react-query'],

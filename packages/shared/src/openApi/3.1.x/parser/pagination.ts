@@ -22,10 +22,12 @@ export function paginationField({
   context,
   name,
   schema,
+  visited = new Set<string>(),
 }: {
   context: Context;
   name: string;
   schema: OpenAPIV3_1.SchemaObject;
+  visited?: Set<string>;
 }): boolean | string {
   const paginationRegExp = getPaginationKeywordsRegExp(context.config.parser.pagination);
   if (paginationRegExp.test(name)) {
@@ -33,6 +35,10 @@ export function paginationField({
   }
 
   if (schema.$ref) {
+    if (visited.has(schema.$ref)) {
+      return false;
+    }
+    visited.add(schema.$ref);
     const ref = context.resolveRef<
       OpenAPIV3_1.ParameterObject | OpenAPIV3_1.RequestBodyObject | OpenAPIV3_1.SchemaObject
     >(schema.$ref);
@@ -62,6 +68,7 @@ export function paginationField({
         context,
         name,
         schema: refSchema,
+        visited,
       });
     }
 
@@ -69,6 +76,7 @@ export function paginationField({
       context,
       name,
       schema: ref,
+      visited,
     });
   }
 
@@ -107,6 +115,7 @@ export function paginationField({
       context,
       name,
       schema: allOf,
+      visited,
     });
     if (pagination) {
       return pagination;

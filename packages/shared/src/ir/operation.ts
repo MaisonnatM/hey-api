@@ -1,5 +1,6 @@
 import type { Context } from './context';
 import type { Pagination } from './pagination';
+import { findProperty } from './pagination';
 import { hasParametersObjectRequired, parameterWithPagination } from './parameter';
 import { deduplicateSchema } from './schema';
 import type { IR } from './types';
@@ -45,13 +46,15 @@ export function operationPagination({
     };
   }
 
-  const schema = body.schema;
-  const resolvedSchema = schema.$ref
-    ? context.resolveIrRef<IR.RequestBodyObject | IR.SchemaObject>(schema.$ref)
-    : schema;
+  const resolved = body.schema.$ref
+    ? context.resolveIrRef<IR.RequestBodyObject | IR.SchemaObject>(body.schema.$ref)
+    : body.schema;
 
-  const finalSchema = 'schema' in resolvedSchema ? resolvedSchema.schema : resolvedSchema;
-  const paginationProp = finalSchema?.properties?.[body.pagination];
+  const paginationProp = findProperty({
+    context,
+    name: body.pagination,
+    schema: 'schema' in resolved ? resolved.schema : resolved,
+  });
 
   if (!paginationProp) {
     return parameterWithPagination({

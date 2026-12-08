@@ -269,3 +269,84 @@ describe('operationPagination', () => {
     expect(result?.schema?.type).toEqual('string');
   });
 });
+
+describe('operationPagination with allOf body (#4470)', () => {
+  it('finds pagination field inside $ref allOf members', () => {
+    const schemas: Record<string, IR.SchemaObject> = {
+      '#/components/schemas/AllOfList': {
+        items: [
+          { $ref: '#/components/schemas/Pagination' },
+          {
+            properties: { filters: { $ref: '#/components/schemas/Filters' } },
+            type: 'object',
+          },
+        ],
+        logicalOperator: 'and',
+      },
+      '#/components/schemas/Pagination': {
+        properties: {
+          limit: { minimum: 0, type: 'integer' },
+          offset: { minimum: 0, type: 'integer' },
+        },
+        type: 'object',
+      },
+    };
+    const context = {
+      resolveIrRef: (ref: string) => schemas[ref],
+    } as unknown as Context;
+    const result = operationPagination({
+      context,
+      operation: {
+        body: {
+          mediaType: 'application/json',
+          pagination: 'offset',
+          schema: { $ref: '#/components/schemas/AllOfList' },
+        },
+        id: 'postAllOf',
+        method: 'post',
+        path: '/all-of',
+      },
+    });
+    expect(result).toEqual({
+      in: 'body',
+      name: 'offset',
+      schema: { minimum: 0, type: 'integer' },
+    });
+  });
+
+  it('terminates on self-referencing allOf members', () => {
+    const schemas: Record<string, IR.SchemaObject> = {
+      '#/components/schemas/A': {
+        items: [
+          { $ref: '#/components/schemas/A' },
+          { properties: { offset: { type: 'integer' } }, type: 'object' },
+        ],
+        logicalOperator: 'and',
+      },
+      '#/components/schemas/B': {
+        items: [{ $ref: '#/components/schemas/B' }],
+        logicalOperator: 'and',
+      },
+    };
+    const context = {
+      resolveIrRef: (ref: string) => schemas[ref],
+    } as unknown as Context;
+    const operation = (ref: string): IR.OperationObject => ({
+      body: {
+        mediaType: 'application/json',
+        pagination: 'offset',
+        schema: { $ref: ref },
+      },
+      id: 'postA',
+      method: 'post',
+      path: '/a',
+    });
+
+    expect(
+      operationPagination({ context, operation: operation('#/components/schemas/A') }),
+    ).toEqual({ in: 'body', name: 'offset', schema: { type: 'integer' } });
+    expect(
+      operationPagination({ context, operation: operation('#/components/schemas/B') }),
+    ).toBeUndefined();
+  });
+});
