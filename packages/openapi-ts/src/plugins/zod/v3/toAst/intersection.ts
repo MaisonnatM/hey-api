@@ -21,8 +21,6 @@ function baseNode(ctx: IntersectionResolverContext): Chain {
     rest.length &&
     (firstSchema?.logicalOperator === 'or' || (firstSchema?.type && firstSchema.type !== 'object'))
   ) {
-    // `.and()` is not available on every schema, so start with `z.intersection()`,
-    // which accepts exactly two arguments, and chain the remaining members
     chain = $(z).attr(identifiers.intersection).call(chain, rest[0]!.chain);
     rest = rest.slice(1);
   }
