@@ -1070,12 +1070,6 @@ importers:
       '@hey-api/openapi-ts':
         specifier: workspace:*
         version: link:../openapi-ts
-      rollup:
-        specifier: 4.70.0
-        version: 4.70.0
-      rollup-plugin-dts:
-        specifier: 6.5.1
-        version: 6.5.1(rollup@4.70.0)(typescript@7.0.2)
 
   packages/json-schema-ref-parser:
     dependencies:
@@ -27688,17 +27682,6 @@ snapshots:
       magic-string: 0.30.21
       rollup: 3.30.0
       typescript: 6.0.3
-    optionalDependencies:
-      '@babel/code-frame': 8.1.5
-
-  rollup-plugin-dts@6.5.1(rollup@4.70.0)(typescript@7.0.2):
-    dependencies:
-      '@jridgewell/remapping': 2.3.5
-      '@jridgewell/sourcemap-codec': 1.6.0
-      convert-source-map: 2.0.0
-      magic-string: 0.30.21
-      rollup: 4.70.0
-      typescript: 7.0.2
     optionalDependencies:
       '@babel/code-frame': 8.1.5
 
