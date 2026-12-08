@@ -137,4 +137,44 @@ describe('parseV3_1_X', () => {
     parseV3_1_X(context);
     expect(context.ir.components?.requestBodies?.['body/special~name']).toBeDefined();
   });
+
+  it.each(['allOf', 'anyOf', 'oneOf'] as const)(
+    'keeps the array when items mix $ref with %s',
+    (composition) => {
+      const spec: OpenAPIV3_1.Document = {
+        components: {
+          schemas: {
+            Base: { properties: { op: { type: 'string' } }, type: 'object' },
+            Composite: { properties: { kind: { type: 'string' } }, type: 'object' },
+            Field: { properties: { op: { type: 'string' } }, type: 'object' },
+            Holder: {
+              properties: {
+                filters: {
+                  items: {
+                    $ref: '#/components/schemas/Base',
+                    [composition]: [
+                      { $ref: '#/components/schemas/Field' },
+                      { $ref: '#/components/schemas/Composite' },
+                    ],
+                  },
+                  type: 'array',
+                },
+              },
+              type: 'object',
+            },
+          },
+        },
+        info: { title: 'Test', version: '1' },
+        openapi: '3.1.0',
+      };
+      const context = createContext(spec);
+      parseV3_1_X(context);
+      const filters = context.ir.components?.schemas?.Holder?.properties?.filters;
+      expect(filters).not.toHaveProperty('$ref');
+      expect(filters).toMatchObject({
+        items: [{ $ref: '#/components/schemas/Base' }],
+        type: 'array',
+      });
+    },
+  );
 });

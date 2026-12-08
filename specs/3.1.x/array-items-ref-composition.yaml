@@ -1,0 +1,55 @@
+openapi: 3.1.0
+info:
+  title: OpenAPI 3.1.0 array items $ref with composition example
+  version: '1'
+components:
+  schemas:
+    Base:
+      type: object
+      properties:
+        op:
+          type: string
+    Field:
+      type: object
+      properties:
+        op:
+          type: string
+    Composite:
+      type: object
+      properties:
+        kind:
+          type: string
+    Holder:
+      type: object
+      properties:
+        allOfFilters:
+          type: array
+          items:
+            $ref: '#/components/schemas/Base'
+            allOf:
+              - $ref: '#/components/schemas/Field'
+              - $ref: '#/components/schemas/Composite'
+        anyOfFilters:
+          type: array
+          items:
+            $ref: '#/components/schemas/Base'
+            anyOf:
+              - $ref: '#/components/schemas/Field'
+              - $ref: '#/components/schemas/Composite'
+        oneOfFilters:
+          type: array
+          items:
+            $ref: '#/components/schemas/Base'
+            oneOf:
+              - $ref: '#/components/schemas/Field'
+              - $ref: '#/components/schemas/Composite'
+        compositionFilters:
+          type: array
+          items:
+            oneOf:
+              - $ref: '#/components/schemas/Field'
+              - $ref: '#/components/schemas/Composite'
+        refFilters:
+          type: array
+          items:
+            $ref: '#/components/schemas/Base'

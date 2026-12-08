@@ -319,7 +319,12 @@ function parseArray({
       schemaItems = Array(schema.maxItems).fill(irItemsSchema);
     } else {
       const ofArray = schema.items.allOf || schema.items.anyOf || schema.items.oneOf;
-      if (ofArray && ofArray.length > 1 && !getSchemaTypes(schema.items).includes('null')) {
+      if (
+        !schema.items.$ref &&
+        ofArray &&
+        ofArray.length > 1 &&
+        !getSchemaTypes(schema.items).includes('null')
+      ) {
         // bring composition up to avoid incorrectly nested arrays
         Object.assign(irSchema, irItemsSchema);
       } else {
