@@ -348,16 +348,19 @@ jobs:
           skip-existing: true
 
   publish-fork:
-    name: Publish fork to npm
+    name: Release fork to npm
     if: github.repository == 'MaisonnatM/hey-api' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
       id-token: write
+      pull-requests: write
     env:
       TURBO_TELEMETRY_DISABLED: 1
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          fetch-depth: 0 # changelog entries link the commit that added each changeset
 
       - uses: pnpm/action-setup@0ebf47130e4866e96fce0953f49152a61190b271 # v6.0.9
 
@@ -369,19 +372,13 @@ jobs:
       - name: Install Node dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Set fork versions
-        run: pnpm exec tsx scripts/fork-release.ts version ${{ github.run_number }}
-
-      - name: Build packages
-        run: pnpm tb "@hey-api/**"
-
-      - name: Rename packages to @maisonnatm
-        run: pnpm exec tsx scripts/fork-release.ts rename
-
-      - name: Publish to npm
-        run: pnpm changeset publish --no-git-tag --tag latest
+      - name: Open version pull request or publish
+        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        with:
+          commit-message: 'chore: version packages'
+          pr-title: 'chore: version packages'
+          publish-script: pnpm exec tsx scripts/fork-release.ts publish
+          version-script: pnpm exec tsx scripts/fork-release.ts version
         env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NPM_CONFIG_PROVENANCE: true
-          # renamed manifests no longer match the lockfile; packages were built above
-          pnpm_config_ignore_scripts: true
-          pnpm_config_verify_deps_before_run: false

@@ -1,7 +1,7 @@
 import type * as getGitHubInfo from '@changesets/get-github-info';
 import parse from '@changesets/parse';
 import type { ModCompWithPackage, NewChangesetWithCommit, VersionType } from '@changesets/types';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import changelog from '../.changeset/changelog.js';
 
@@ -47,6 +47,15 @@ vi.mock('@changesets/get-github-info', (): GetGitHubInfo => {
       return pull === unknownPull ? undefined : toInfo(repo);
     },
   };
+});
+
+// changelog.js links commits to GITHUB_REPOSITORY, which CI sets
+beforeEach(() => {
+  vi.stubEnv('GITHUB_REPOSITORY', '');
+});
+
+afterEach(() => {
+  vi.unstubAllEnvs();
 });
 
 const getChangeset = (
@@ -139,6 +148,19 @@ describe('changelog', () => {
   it('keeps the commit link when GitHub cannot find the commit', async () => {
     expect(await changelog.getReleaseLine(...getChangeset('', unknownCommit))).toEqual(
       `\n- something ([\`${unknownCommit}\`](https://github.com/hey-api/hey-api/commit/${unknownCommit}))`,
+    );
+  });
+
+  it('links commits to the running repository and PRs to upstream', async () => {
+    vi.stubEnv('GITHUB_REPOSITORY', 'MaisonnatM/hey-api');
+
+    expect(await changelog.getReleaseLine(...getChangeset('', unknownCommit))).toEqual(
+      `\n- something ([\`${unknownCommit}\`](https://github.com/MaisonnatM/hey-api/commit/${unknownCommit}))`,
+    );
+    expect(
+      await changelog.getReleaseLine(...getChangeset(`pr: #${unknownPull}`, data.commit)),
+    ).toEqual(
+      `\n- something ([#${unknownPull}](https://github.com/hey-api/hey-api/pull/${unknownPull}))`,
     );
   });
 
