@@ -17,7 +17,12 @@ export function deduplicateSchema<T extends IR.SchemaObject>({
   const uniqueItems: Array<IR.SchemaObject> = [];
   const typeIds: Array<string> = [];
 
-  for (const item of schema.items) {
+  const items =
+    schema.logicalOperator === 'and' && schema.items.some((item) => item.type !== 'unknown')
+      ? schema.items.filter((item) => item.type !== 'unknown')
+      : schema.items;
+
+  for (const item of items) {
     // skip nested schemas for now, handle if necessary
     if ((!item.type && item.items) || schema.type === 'tuple') {
       uniqueItems.push(item);
