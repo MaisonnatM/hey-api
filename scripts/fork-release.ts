@@ -245,15 +245,18 @@ export async function waitForRegistry(
   const deadline = Date.now() + timeoutMs;
   let pending = releases;
   for (;;) {
-    const listed = await Promise.all(pending.map(({ name, version }) => lookup(name, version)));
+    const listed = await Promise.all(
+      pending.map(({ name, version }) => lookup(name, version).catch(() => undefined)),
+    );
     pending = pending.filter((_, index) => !listed[index]);
     if (!pending.length) {
       return;
     }
+    const missing = pending.map(({ name, version }) => `${name}@${version}`).join(', ');
     if (Date.now() >= deadline) {
-      const missing = pending.map(({ name, version }) => `${name}@${version}`).join(', ');
-      throw new Error(`npm does not list ${missing} ${timeoutMs / 1000}s after changeset publish`);
+      throw new Error(`npm still does not list ${missing} after changeset publish`);
     }
+    process.stdout.write(`Waiting for npm to list ${missing}\n`);
     await sleep(intervalMs);
   }
 }

@@ -181,12 +181,15 @@ describe('fork release', () => {
       { name: '@maisonnatm/spec-types', version: '0.3.1' },
     ];
 
-    it('waits for a version npm lists on a later poll', async () => {
+    it('waits for a version npm lists on a later poll, through a failed lookup', async () => {
       const polls: Array<string> = [];
       await waitForRegistry(releases, {
         intervalMs: 0,
         lookup: async (name, version) => {
           polls.push(name);
+          if (polls.length === 3) {
+            throw new Error('npm registry answered 503 for @maisonnatm/spec-types');
+          }
           return name.endsWith('spec-types') && polls.length < 4 ? undefined : version;
         },
       });
@@ -205,7 +208,7 @@ describe('fork release', () => {
           timeoutMs: 0,
         }),
       ).rejects.toThrow(
-        'npm does not list @maisonnatm/spec-types@0.3.1 0s after changeset publish',
+        'npm still does not list @maisonnatm/spec-types@0.3.1 after changeset publish',
       );
     });
   });
