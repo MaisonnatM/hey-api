@@ -228,8 +228,7 @@ async function upstreamTakenVersions(packages: ReadonlyArray<PackageFile>): Prom
 }
 
 /**
- * Waits until npm serves every `name@version`. npm lists a version a few minutes after it accepts
- * the publish, and `changeset publish` reports success from that acceptance alone.
+ * `changeset publish` reports success once npm accepts the upload; npm lists the version later.
  */
 export async function waitForRegistry(
   releases: ReadonlyArray<Pick<PackageManifest, 'name' | 'version'>>,
