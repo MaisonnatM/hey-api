@@ -15,27 +15,26 @@
     "typecheck": "vue-tsc --build --force"
   },
   "dependencies": {
-    "@pinia/colada": "0.21.7",
-    "pinia": "3.0.4",
+    "@pinia/colada": "2.0.0",
+    "pinia": "4.1.0",
     "vue": "3.5.47",
-    "vue-router": "4.6.5"
+    "vue-router": "5.6.1"
   },
   "devDependencies": {
     "@hey-api/openapi-ts": "workspace:*",
     "@pinia/colada-devtools": "0.1.9",
+    "@tailwindcss/vite": "4.3.5",
     "@tsconfig/node24": "24.0.6",
     "@types/jsdom": "30.0.0",
-    "@types/node": "24.19.4",
+    "@types/node": "26.6.11",
     "@vitejs/plugin-vue": "6.1.1",
     "@vitejs/plugin-vue-jsx": "5.1.7",
     "@vue/test-utils": "2.6.0",
     "@vue/tsconfig": "0.9.1",
-    "autoprefixer": "10.7.1",
     "jsdom": "31.0.1",
     "npm-run-all2": "9.1.0",
     "oxfmt": "0.81.0",
-    "postcss": "8.5.34",
-    "tailwindcss": "3.4.19",
+    "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
     "vite": "8.4.1",
     "vite-plugin-vue-devtools": "8.2.1",

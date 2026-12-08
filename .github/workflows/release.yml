@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -26,7 +27,7 @@ jobs:
       TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
     outputs:
       published: ${{ steps.changesets.outputs.published }}
-      published-packages: ${{ steps.changesets.outputs.publishedPackages }}
+      published-packages: ${{ steps.changesets.outputs.published-packages }}
       snapshot-timestamp: ${{ steps.snapshot-timestamp.outputs.value }}
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
@@ -66,14 +67,15 @@ jobs:
 
       - name: Create release pull request
         id: changesets
-        uses: changesets/action@a45c4d594aa4e2c509dc14a9f2b3b67ba3780d0d # v1.9.0
+        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
         with:
-          commitMode: github-api
-          commit: 'ci: release'
-          createGithubReleases: false
-          publish: pnpm changeset publish
-          title: 'ci: release'
-          version: pnpm changeset version
+          commit-message: 'ci: release'
+          create-github-releases: false
+          github-token: ${{ steps.app-token.outputs.token }}
+          pr-title: 'ci: release'
+          publish-script: pnpm changeset publish
+          push-git-tags: false
+          version-script: pnpm changeset version
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
           NPM_CONFIG_PROVENANCE: true
@@ -344,3 +346,42 @@ jobs:
         with:
           packages-dir: packages/openapi-python/pypi/dist
           skip-existing: true
+
+  publish-fork:
+    name: Publish fork to npm
+    if: github.repository == 'MaisonnatM/hey-api' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      TURBO_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+
+      - uses: pnpm/action-setup@0ebf47130e4866e96fce0953f49152a61190b271 # v6.0.9
+
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version-file: '.nvmrc'
+          cache: pnpm
+
+      - name: Install Node dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Set fork versions
+        run: pnpm exec tsx scripts/fork-release.ts version ${{ github.run_number }}
+
+      - name: Build packages
+        run: pnpm tb "@hey-api/**"
+
+      - name: Rename packages to @maisonnatm
+        run: pnpm exec tsx scripts/fork-release.ts rename
+
+      - name: Publish to npm
+        run: pnpm changeset publish --no-git-tag --tag latest
+        env:
+          NPM_CONFIG_PROVENANCE: true
+          # renamed manifests no longer match the lockfile; packages were built above
+          pnpm_config_ignore_scripts: true
+          pnpm_config_verify_deps_before_run: false

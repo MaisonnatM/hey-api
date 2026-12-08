@@ -1,10 +1,28 @@
-import { getInfo, getInfoFromPullRequest } from '@changesets/get-github-info';
+import { getCommitInfo, getPullRequestInfo } from '@changesets/get-github-info';
 
 /**
  * @returns {string}
  */
 function getRepo() {
   return 'hey-api/hey-api';
+}
+
+/**
+ * @param {string} repo
+ * @param {string} commit
+ * @returns {string}
+ */
+function getCommitLink(repo, commit) {
+  return `[\`${commit.slice(0, 7)}\`](https://github.com/${repo}/commit/${commit})`;
+}
+
+/**
+ * @param {string} repo
+ * @param {number} pull
+ * @returns {string}
+ */
+function getPullLink(repo, pull) {
+  return `[#${pull}](https://github.com/${repo}/pull/${pull})`;
 }
 
 /** @type {import("@changesets/types").ChangelogFunctions} */
@@ -49,37 +67,22 @@ export default {
       })
       .trim();
 
-    const links = await (async () => {
-      if (prFromSummary !== undefined) {
-        let { links } = await getInfoFromPullRequest({
-          pull: prFromSummary,
-          repo,
-        });
-        if (commitFromSummary) {
-          const shortCommitId = commitFromSummary.slice(0, 7);
-          links = {
-            ...links,
-            commit: `[\`${shortCommitId}\`](https://github.com/${repo}/commit/${commitFromSummary})`,
-          };
-        }
-        return links;
-      }
-      const commitToFetchFrom = commitFromSummary || changeset.commit;
-      if (commitToFetchFrom) {
-        let { links } = await getInfo({ commit: commitToFetchFrom, repo });
-        const shortCommitId = commitToFetchFrom.slice(0, 7);
-        links = {
-          ...links,
-          commit: `[\`${shortCommitId}\`](https://github.com/${repo}/commit/${commitToFetchFrom})`,
-        };
-        return links;
-      }
-      return {
-        commit: null,
-        pull: null,
-        user: null,
-      };
-    })();
+    // A commit named in the summary, or the changeset's own commit when no PR is named
+    const commit =
+      prFromSummary === undefined ? commitFromSummary || changeset.commit : commitFromSummary;
+    const info =
+      prFromSummary !== undefined
+        ? await getPullRequestInfo({ pull: prFromSummary, repo })
+        : commit
+          ? await getCommitInfo({ commit, repo })
+          : undefined;
+    const links = {
+      commit: commit ? getCommitLink(repo, commit) : (info?.commit?.markdownLink ?? null),
+      pull:
+        info?.pull?.markdownLink ??
+        (prFromSummary === undefined ? null : getPullLink(repo, prFromSummary)),
+      user: info?.author?.markdownLink ?? null,
+    };
 
     const users = usersFromSummary.length
       ? usersFromSummary
