@@ -5,13 +5,8 @@
   },
   "extends": ["config:recommended"],
   "ignorePaths": ["**/node_modules/**"],
-  "internalChecksFilter": "strict",
   "minimumReleaseAge": "3 days",
   "packageRules": [
-    {
-      "groupName": "typescript",
-      "matchPackageNames": ["typescript", "@typescript/native-preview"]
-    },
     {
       "groupName": "oxc",
       "matchPackageNames": ["oxfmt", "oxlint"]
@@ -63,6 +58,7 @@
     {
       "matchPackageNames": ["@tanstack/**"],
       "matchFileNames": ["packages/openapi-ts-tests/tanstack-query/v5/**"],
+      "matchCurrentVersion": "<6.0.0",
       "allowedVersions": "<6.0.0"
     },
     {
