@@ -20,7 +20,7 @@ pnpm build --filter="@hey-api/**"
 Useful commands:
 
 ```sh
-pnpm test                          # all tests
+pnpm test                          # build, then run tests in watch mode
 pnpm tt -- @hey-api/openapi-ts     # tests for one package
 pnpm tu -- @hey-api/openapi-ts     # update snapshots for one package
 pnpm typecheck                     # type check

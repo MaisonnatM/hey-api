@@ -24,7 +24,7 @@
 
 This repository is the home of the `@maisonnatm/*` packages: code generators that turn OpenAPI specifications into TypeScript and Python SDKs, schemas and validators.
 
-It started as a fork of [hey-api/hey-api](https://github.com/hey-api/hey-api), created by Lubos and the Hey API contributors. It merges upstream regularly and carries fixes that are not released there yet. Credit for the design and almost all of the code goes to them; if you can use the upstream packages, please do, and consider [sponsoring Hey API](https://heyapi.dev/sponsors).
+It is based on [hey-api/hey-api](https://github.com/hey-api/hey-api), created by Lubos and the Hey API contributors. It merges upstream regularly and carries fixes that are not released there yet. Credit for the design and almost all of the code goes to them; if you can use the upstream packages, please do, and consider [sponsoring Hey API](https://heyapi.dev/sponsors).
 
 Report bugs in these packages [here](https://github.com/MaisonnatM/hey-api/issues), not upstream.
 

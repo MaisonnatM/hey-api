@@ -4,7 +4,7 @@
 
 ## Installation
 
-This fork publishes it on npm as `@maisonnatm/json-schema-ref-parser`. Install it under its `@hey-api/json-schema-ref-parser` name with an npm alias:
+This repository publishes it on npm as `@maisonnatm/json-schema-ref-parser`. Install it under its `@hey-api/json-schema-ref-parser` name with an npm alias:
 
 ```bash
 npm install @hey-api/json-schema-ref-parser@npm:@maisonnatm/json-schema-ref-parser

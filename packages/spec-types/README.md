@@ -5,8 +5,6 @@
 </div>
 
 <p align="center">
-  <a href="https://www.devtrends.dev/trends?c=v1.kZIBzQM2"><img src="https://api.devtrends.dev/badge/npm/%40hey-api%2Fspec-types?period=month&style=flat&view=value" alt="DevTrends badge for @hey-api/spec-types" /></a>
-  <a href="https://www.devtrends.dev/trends?c=v1.kZIBzQM2&v=change"><img src="https://api.devtrends.dev/badge/npm/%40hey-api%2Fspec-types?period=year&style=flat&view=change" alt="DevTrends badge for @hey-api/spec-types" /></a>
   <a href="https://github.com/MaisonnatM/hey-api/actions?query=branch%3Amain"><img src="https://github.com/MaisonnatM/hey-api/actions/workflows/ci.yml/badge.svg?event=push&branch=main" alt="CI status" /></a>
   <a href="https://github.com/MaisonnatM/hey-api"><img src="https://img.shields.io/github/stars/MaisonnatM/hey-api?style=flat&logo=github&label=GitHub&color=54C82D" alt="GitHub stars" /></a>
   <a href="https://github.com/MaisonnatM/hey-api/blob/main/LICENSE"><img src="https://img.shields.io/github/license/MaisonnatM/hey-api" alt="MIT License"></a>
@@ -17,7 +15,7 @@
   <span>&nbsp;•&nbsp;</span>
   <a href="https://github.com/MaisonnatM/hey-api/issues">Issues</a>
   <span>&nbsp;•&nbsp;</span>
-  <a href="https://heyapi.dev/docs/openapi/typescript/community/contributing">Contribute</a>
+  <a href="https://github.com/MaisonnatM/hey-api/blob/main/CONTRIBUTING.md">Contribute</a>
 </p>
 
 ## About
@@ -133,7 +131,7 @@ Partners behind the future of API tooling. [Become a sponsor](https://heyapi.dev
 
 ## Installation
 
-This fork publishes `@hey-api/spec-types` on npm as `@maisonnatm/spec-types`. Install it under its `@hey-api/spec-types` name with an npm alias, so imports and the examples below work unchanged.
+This repository publishes `@hey-api/spec-types` on npm as `@maisonnatm/spec-types`. Install it under its `@hey-api/spec-types` name with an npm alias, so imports and the examples below work unchanged.
 
 #### npm
 

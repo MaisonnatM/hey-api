@@ -5,8 +5,6 @@
 </div>
 
 <p align="center">
-  <!-- <a href="https://www.devtrends.dev/trends?c=v1.kZIBIg"><img src="https://api.devtrends.dev/badge/npm/%40hey-api%2Fopenapi-python?period=month&style=flat&view=value" alt="DevTrends badge for @hey-api/openapi-python" /></a> -->
-  <!-- <a href="https://www.devtrends.dev/trends?c=v1.kZIBIg&v=change"><img src="https://api.devtrends.dev/badge/npm/%40hey-api%2Fopenapi-python?period=year&style=flat&view=change" alt="DevTrends badge for @hey-api/openapi-python" /></a> -->
   <a href="https://github.com/MaisonnatM/hey-api/actions?query=branch%3Amain"><img src="https://github.com/MaisonnatM/hey-api/actions/workflows/ci.yml/badge.svg?event=push&branch=main" alt="CI status" /></a>
   <a href="https://github.com/MaisonnatM/hey-api"><img src="https://img.shields.io/github/stars/MaisonnatM/hey-api?style=flat&logo=github&label=GitHub&color=54C82D" alt="GitHub stars" /></a>
   <a href="https://github.com/MaisonnatM/hey-api/blob/main/LICENSE"><img src="https://img.shields.io/github/license/MaisonnatM/hey-api" alt="MIT License"></a>
@@ -19,7 +17,7 @@
   <span>&nbsp;•&nbsp;</span>
   <a href="https://github.com/MaisonnatM/hey-api/issues">Issues</a>
   <span>&nbsp;•&nbsp;</span>
-  <a href="https://heyapi.dev/docs/openapi/typescript/community/contributing">Contribute</a>
+  <a href="https://github.com/MaisonnatM/hey-api/blob/main/CONTRIBUTING.md">Contribute</a>
 </p>
 
 ## About
@@ -152,7 +150,7 @@ Congratulations on creating your first client! 🎉 You can learn more about the
 
 ## Installation
 
-This fork publishes `@hey-api/openapi-python` on npm as `@maisonnatm/openapi-python`. Install it under its `@hey-api/openapi-python` name with an npm alias, so imports and the examples below work unchanged.
+This repository publishes `@hey-api/openapi-python` on npm as `@maisonnatm/openapi-python`. Install it under its `@hey-api/openapi-python` name with an npm alias, so imports and the examples below work unchanged.
 
 #### npm
 
@@ -330,7 +328,7 @@ Clients are responsible for sending the actual HTTP requests. We default to HTTP
 
 ### Proposed Clients (Vote to Prioritize)
 
-The following clients are roadmap proposals and are not started yet. You can help us prioritize them by voting on [GitHub](https://github.com/hey-api/hey-api/issues?q=state%3Aopen%20label%3A%22vote%20%F0%9F%93%A9%22).
+The following clients are roadmap proposals and are not started yet. Upstream Hey API tracks interest in them through [votes on hey-api/hey-api](https://github.com/hey-api/hey-api/issues?q=state%3Aopen%20label%3A%22vote%20%F0%9F%93%A9%22).
 
 - [`@hey-api/client-aiohttp`](https://heyapi.dev/docs/openapi/python/clients/aiohttp)
 - [`@hey-api/client-requests`](https://heyapi.dev/docs/openapi/python/clients/requests)
@@ -346,7 +344,7 @@ These plugins help reduce boilerplate associated with third-party dependencies. 
 
 ### Proposed Plugins (Vote to Prioritize)
 
-The following plugins are roadmap proposals and are not started yet. You can help us prioritize them by voting on [GitHub](https://github.com/hey-api/hey-api/issues?q=state%3Aopen%20label%3A%22vote%20%F0%9F%93%A9%22).
+The following plugins are roadmap proposals and are not started yet. Upstream Hey API tracks interest in them through [votes on hey-api/hey-api](https://github.com/hey-api/hey-api/issues?q=state%3Aopen%20label%3A%22vote%20%F0%9F%93%A9%22).
 
 - [Attrs](https://heyapi.dev/docs/openapi/python/plugins/attrs)
 - [Dataclasses](https://heyapi.dev/docs/openapi/python/plugins/dataclasses)

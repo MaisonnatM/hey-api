@@ -4,6 +4,7 @@
 '@hey-api/nuxt': patch
 '@hey-api/openapi-python': patch
 '@hey-api/openapi-ts': patch
+'@hey-api/shared': patch
 '@hey-api/spec-types': patch
 '@hey-api/vite-plugin': patch
 ---
