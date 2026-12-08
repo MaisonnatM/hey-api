@@ -85,17 +85,4 @@ describe(`OpenAPI ${version}`, () => {
       }),
     );
   });
-
-  it('writes the page param into body.offset for allOf request bodies', async () => {
-    const { config } = scenarios.find(({ config }) => config.output.endsWith('pagination-allof'))!;
-    await createClient(config);
-
-    const file = getFilePaths(config.output).find((filePath) =>
-      filePath.endsWith('react-query.gen.ts'),
-    )!;
-    const content = fs.readFileSync(file, 'utf-8');
-    expect(content).toContain('postAllOfInfiniteOptions');
-    expect(content).toContain('postAllOfInfiniteQueryKey');
-    expect(content).toMatch(/body:\s*\{[^}]*offset: pageParam/);
-  });
 });

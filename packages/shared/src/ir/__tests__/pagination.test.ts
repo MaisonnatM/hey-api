@@ -313,4 +313,40 @@ describe('operationPagination with allOf body (#4470)', () => {
       schema: { minimum: 0, type: 'integer' },
     });
   });
+
+  it('terminates on self-referencing allOf members', () => {
+    const schemas: Record<string, IR.SchemaObject> = {
+      '#/components/schemas/A': {
+        items: [
+          { $ref: '#/components/schemas/A' },
+          { properties: { offset: { type: 'integer' } }, type: 'object' },
+        ],
+        logicalOperator: 'and',
+      },
+      '#/components/schemas/B': {
+        items: [{ $ref: '#/components/schemas/B' }],
+        logicalOperator: 'and',
+      },
+    };
+    const context = {
+      resolveIrRef: (ref: string) => schemas[ref],
+    } as unknown as Context;
+    const operation = (ref: string): IR.OperationObject => ({
+      body: {
+        mediaType: 'application/json',
+        pagination: 'offset',
+        schema: { $ref: ref },
+      },
+      id: 'postA',
+      method: 'post',
+      path: '/a',
+    });
+
+    expect(
+      operationPagination({ context, operation: operation('#/components/schemas/A') }),
+    ).toEqual({ in: 'body', name: 'offset', schema: { type: 'integer' } });
+    expect(
+      operationPagination({ context, operation: operation('#/components/schemas/B') }),
+    ).toBeUndefined();
+  });
 });

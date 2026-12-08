@@ -1,5 +1,6 @@
 import type { Context } from './context';
 import type { Pagination } from './pagination';
+import { findProperty } from './pagination';
 import type { IR } from './types';
 
 function getPaginationSchema({
@@ -17,12 +18,11 @@ function getPaginationSchema({
     return parameter.schema;
   }
 
-  let schema = parameter.schema;
-  if (schema.$ref) {
-    schema = context.resolveIrRef<IR.SchemaObject>(schema.$ref);
-  }
-
-  return schema.properties![parameter.pagination]!;
+  return findProperty({
+    context,
+    name: parameter.pagination,
+    schema: parameter.schema,
+  });
 }
 
 export function hasParameterGroupObjectRequired(
