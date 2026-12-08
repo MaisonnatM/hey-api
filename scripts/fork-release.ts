@@ -15,7 +15,7 @@ const ROOT_DIR = path.resolve(import.meta.dirname, '..');
 const PACKAGES_DIR = path.join(ROOT_DIR, 'packages');
 const ALIASED_FIELDS = ['dependencies', 'devDependencies', 'optionalDependencies'] as const;
 const REGISTRY_POLL_MS = 10_000;
-const REGISTRY_TIMEOUT_MS = 10 * 60_000;
+const REGISTRY_TIMEOUT_MS = 20 * 60_000;
 
 type Dependencies = Record<string, string>;
 
