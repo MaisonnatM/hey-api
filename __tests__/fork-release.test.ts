@@ -27,7 +27,7 @@ describe('fork release', () => {
         {
           dependencies: {
             '@hey-api/codegen-core': 'workspace:*',
-            '@hey-api/shared': 'workspace:^',
+            '@hey-api/shared': 'workspace:*',
             ansis: '4.2.0',
           },
           devDependencies: { '@hey-api/openapi-ts': 'workspace:*', typescript: '6.0.3' },
@@ -46,7 +46,7 @@ describe('fork release', () => {
       expect(renamed).toEqual({
         dependencies: {
           '@hey-api/codegen-core': 'npm:@maisonnatm/codegen-core@0.9.2-mm.7',
-          '@hey-api/shared': 'npm:@maisonnatm/shared@^0.5.1-mm.7',
+          '@hey-api/shared': 'npm:@maisonnatm/shared@0.5.1-mm.7',
           ansis: '4.2.0',
         },
         devDependencies: {
@@ -62,6 +62,19 @@ describe('fork release', () => {
         },
         version: '0.3.3-mm.7',
       });
+    });
+
+    it('rejects a fork dependency it cannot pin to the fork build', () => {
+      expect(() =>
+        renameManifest(
+          {
+            dependencies: { '@hey-api/shared': '^0.5.0' },
+            name: '@hey-api/openapi-ts',
+            version: '0.99.1-mm.7',
+          },
+          versions,
+        ),
+      ).toThrow('@hey-api/openapi-ts depends on @hey-api/shared@^0.5.0; use workspace:*');
     });
 
     it('pins a plain peer range on a fork package to the fork build', () => {

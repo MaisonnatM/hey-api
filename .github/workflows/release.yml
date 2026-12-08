@@ -349,7 +349,7 @@ jobs:
 
   publish-fork:
     name: Publish fork to npm
-    if: github.repository == 'MaisonnatM/hey-api'
+    if: github.repository == 'MaisonnatM/hey-api' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read

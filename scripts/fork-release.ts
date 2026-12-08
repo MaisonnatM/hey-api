@@ -47,17 +47,10 @@ export function forkVersion(version: string, build: number): string {
   return `${major}.${minor}.${Number(patch) + 1}-${FORK_PRERELEASE}.${build}`;
 }
 
-function resolveRange(range: string, version: string): string {
-  if (range === 'workspace:^' || range === 'workspace:~') {
-    return `${range.slice(-1)}${version}`;
-  }
-  return version;
-}
-
 function mapForkDependencies(
   dependencies: Dependencies | undefined,
   versions: ReadonlyMap<string, string>,
-  toSpec: (name: string, range: string) => string,
+  toSpec: (name: string, version: string, range: string) => string,
 ): Dependencies | undefined {
   if (!dependencies) {
     return dependencies;
@@ -65,7 +58,7 @@ function mapForkDependencies(
   return Object.fromEntries(
     Object.entries(dependencies).map(([name, range]) => {
       const version = versions.get(name);
-      return [name, version ? toSpec(name, resolveRange(range, version)) : range];
+      return [name, version ? toSpec(name, version, range) : range];
     }),
   );
 }
@@ -85,22 +78,23 @@ export function renameManifest(
     repository: { ...manifest.repository, url: FORK_REPOSITORY_URL },
   };
   for (const field of ALIASED_FIELDS) {
-    renamed[field] = mapForkDependencies(
-      manifest[field],
-      versions,
-      (name, range) => `npm:${forkName(name)}@${range}`,
-    );
+    renamed[field] = mapForkDependencies(manifest[field], versions, (name, version, range) => {
+      if (range !== 'workspace:*') {
+        throw new Error(`${manifest.name} depends on ${name}@${range}; use workspace:*`);
+      }
+      return `npm:${forkName(name)}@${version}`;
+    });
   }
   renamed.peerDependencies = mapForkDependencies(
     manifest.peerDependencies,
     versions,
-    (_, range) => range,
+    (_, version) => version,
   );
   return renamed;
 }
 
 function readForkPackages(): Array<PackageFile> {
-  return fs
+  const packages = fs
     .readdirSync(PACKAGES_DIR)
     .map((dir) => path.join(PACKAGES_DIR, dir, 'package.json'))
     .filter((file) => fs.existsSync(file))
@@ -109,6 +103,10 @@ function readForkPackages(): Array<PackageFile> {
       manifest: JSON.parse(fs.readFileSync(file, 'utf8')) as PackageManifest,
     }))
     .filter(({ manifest }) => !manifest.private && manifest.name.startsWith(UPSTREAM_SCOPE));
+  if (!packages.length) {
+    throw new Error(`No public ${UPSTREAM_SCOPE}* packages in ${PACKAGES_DIR}; already renamed?`);
+  }
+  return packages;
 }
 
 function writeManifest({ file, manifest }: PackageFile): void {
