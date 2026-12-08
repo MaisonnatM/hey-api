@@ -4,12 +4,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "tsgo --noEmit && vite build",
+    "build": "tsc --noEmit && vite build",
     "dev": "vite",
     "lint": "oxfmt --check . && oxlint .",
     "openapi-ts": "openapi-ts",
     "preview": "vite preview",
-    "typecheck": "tsgo --noEmit"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@radix-ui/react-form": "0.3.1",
@@ -28,7 +28,7 @@
     "@vitejs/plugin-react": "6.3.1",
     "oxfmt": "0.81.0",
     "tailwindcss": "4.3.5",
-    "typescript": "6.0.3",
+    "typescript": "7.0.2",
     "vite": "8.4.1"
   }
 }

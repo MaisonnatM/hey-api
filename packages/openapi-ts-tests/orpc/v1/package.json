@@ -4,12 +4,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "typecheck": "tsgo --noEmit"
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
     "@hey-api/openapi-ts": "workspace:*",
     "@orpc/contract": "1.17.3",
-    "typescript": "6.0.3",
+    "typescript": "7.0.2",
     "valibot": "1.6.0",
     "zod": "4.6.7"
   }
