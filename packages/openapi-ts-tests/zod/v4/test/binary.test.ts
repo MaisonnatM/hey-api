@@ -11,7 +11,7 @@ const spec = {
       Upload: {
         properties: {
           content: { contentMediaType: 'application/octet-stream', type: 'string' },
-          file: { format: 'binary', type: 'string' },
+          file: { format: 'binary', maxLength: 1, pattern: '^a$', type: 'string' },
           files: { items: { format: 'binary', type: 'string' }, type: 'array' },
         },
         required: ['file'],
@@ -62,7 +62,7 @@ for (const zodVersion of zodVersions) {
 
       const schemas = await import(path.join(output, 'zod.gen.ts'));
       const blob = new Blob(['x']);
-      const file = new File(['x'], 'x.txt');
+      const file = new File(['longer than maxLength'], 'x.txt');
 
       expect(schemas.zUpload.safeParse({ content: blob, file, files: [blob, file] }).success).toBe(
         true,
