@@ -1,3 +1,4 @@
+import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 
 /** @type {import('vite').UserConfig} */
@@ -14,5 +15,5 @@ export default {
       target: 'esnext',
     },
   },
-  plugins: [react()],
+  plugins: [react(), tailwindcss()],
 };
