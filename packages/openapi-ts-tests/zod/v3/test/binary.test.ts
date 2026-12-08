@@ -10,9 +10,9 @@ const spec = {
     schemas: {
       Upload: {
         properties: {
+          content: { contentMediaType: 'application/octet-stream', type: 'string' },
           file: { format: 'binary', type: 'string' },
           files: { items: { format: 'binary', type: 'string' }, type: 'array' },
-          image: { contentMediaType: 'image/png', type: 'string' },
         },
         required: ['file'],
         type: 'object',
@@ -65,7 +65,7 @@ for (const zodVersion of zodVersions) {
       const blob = new Blob(['x']);
       const file = new File(['x'], 'x.txt');
 
-      expect(schemas.zUpload.safeParse({ file, files: [blob, file], image: blob }).success).toBe(
+      expect(schemas.zUpload.safeParse({ content: blob, file, files: [blob, file] }).success).toBe(
         true,
       );
       expect(schemas.zUpload.safeParse({ file: 'x' }).success).toBe(false);
