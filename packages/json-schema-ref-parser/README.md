@@ -4,13 +4,13 @@
 
 ## Installation
 
-Install using [npm](https://docs.npmjs.com/about-npm/):
+This repository publishes it on npm as `@maisonnatm/json-schema-ref-parser`. Install it under its `@hey-api/json-schema-ref-parser` name with an npm alias:
 
 ```bash
-npm install @hey-api/json-schema-ref-parser
-pnpm add @hey-api/json-schema-ref-parser
-yarn add @hey-api/json-schema-ref-parser
-bun add @hey-api/json-schema-ref-parser
+npm install @hey-api/json-schema-ref-parser@npm:@maisonnatm/json-schema-ref-parser
+pnpm add @hey-api/json-schema-ref-parser@npm:@maisonnatm/json-schema-ref-parser
+yarn add @hey-api/json-schema-ref-parser@npm:@maisonnatm/json-schema-ref-parser
+bun add @hey-api/json-schema-ref-parser@npm:@maisonnatm/json-schema-ref-parser
 ```
 
 ## The Problem:
@@ -107,10 +107,7 @@ await new $RefParser().bundle({
 
 ## Contributing
 
-Want to see your code in products used by millions?
-
-Start with our [Contributing](https://heyapi.dev/docs/openapi/typescript/community/contributing) guide and release your first feature.
-
+Bug reports and pull requests are welcome on [MaisonnatM/hey-api](https://github.com/MaisonnatM/hey-api). Read the [Contributing](https://github.com/MaisonnatM/hey-api/blob/main/CONTRIBUTING.md) guide first.
 <!-- template-contributing-end -->
 
 <!-- template-sponsors-start -->
@@ -208,6 +205,5 @@ Partners behind the future of API tooling. [Become a sponsor](https://heyapi.dev
 
 ## License
 
-Released under the [MIT License](https://github.com/hey-api/hey-api/blob/main/LICENSE).
-
+Released under the [MIT License](https://github.com/MaisonnatM/hey-api/blob/main/LICENSE). Based on [hey-api/hey-api](https://github.com/hey-api/hey-api) by the Hey API contributors.
 <!-- template-license-end -->

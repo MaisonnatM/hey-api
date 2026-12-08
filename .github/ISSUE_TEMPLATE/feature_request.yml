@@ -11,14 +11,14 @@ body:
       value: |
         Thanks for taking the time to request a new feature! Please ensure your feature request has enough information so maintainers can decide if it will be worked on.
 
-        Before you open this, search the [open issues](https://github.com/hey-api/hey-api/issues?q=is%3Aissue+is%3Aopen). If one already covers this, react with 👍 there instead. That count is how we see what matters most, and a duplicate splits it.
+        Before you open this, search the [open issues](https://github.com/MaisonnatM/hey-api/issues?q=is%3Aissue+is%3Aopen). If one already covers this, react with 👍 there instead. That count is how we see what matters most, and a duplicate splits it.
 
   - type: checkboxes
     id: searched
     attributes:
       label: Before you open this
       options:
-        - label: I searched the [open issues](https://github.com/hey-api/hey-api/issues?q=is%3Aissue+is%3Aopen) and none of them covers this.
+        - label: I searched the [open issues](https://github.com/MaisonnatM/hey-api/issues?q=is%3Aissue+is%3Aopen) and none of them covers this.
           required: true
 
   - type: textarea
