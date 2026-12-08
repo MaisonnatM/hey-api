@@ -14,6 +14,10 @@ const data = {
   user: 'someone',
 };
 
+// get-github-info returns undefined when GitHub has no such commit or PR
+const unknownCommit = 'deadbee';
+const unknownPull = 404;
+
 vi.mock('@changesets/get-github-info', (): GetGitHubInfo => {
   const toInfo = (repo: string) => {
     const { commit, pull, user } = data;
@@ -36,11 +40,11 @@ vi.mock('@changesets/get-github-info', (): GetGitHubInfo => {
     };
   };
   return {
-    async getCommitInfo({ repo }) {
-      return toInfo(repo);
+    async getCommitInfo({ commit, repo }) {
+      return commit === unknownCommit ? undefined : toInfo(repo);
     },
-    async getPullRequestInfo({ repo }) {
-      return toInfo(repo);
+    async getPullRequestInfo({ pull, repo }) {
+      return pull === unknownPull ? undefined : toInfo(repo);
     },
   };
 });
@@ -121,6 +125,20 @@ describe('changelog', () => {
       ),
     ).toEqual(
       `\n- something ([#1613](https://github.com/hey-api/hey-api/pull/1613)) ([\`a085003\`](https://github.com/hey-api/hey-api/commit/a085003)) by [@one](https://github.com/one), [@two](https://github.com/two)`,
+    );
+  });
+
+  it('keeps the PR link when GitHub cannot find the PR', async () => {
+    expect(
+      await changelog.getReleaseLine(...getChangeset(`pr: #${unknownPull}`, data.commit)),
+    ).toEqual(
+      `\n- something ([#${unknownPull}](https://github.com/hey-api/hey-api/pull/${unknownPull}))`,
+    );
+  });
+
+  it('keeps the commit link when GitHub cannot find the commit', async () => {
+    expect(await changelog.getReleaseLine(...getChangeset('', unknownCommit))).toEqual(
+      `\n- something ([\`${unknownCommit}\`](https://github.com/hey-api/hey-api/commit/${unknownCommit}))`,
     );
   });
 

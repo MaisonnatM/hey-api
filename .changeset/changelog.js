@@ -16,6 +16,15 @@ function getCommitLink(repo, commit) {
   return `[\`${commit.slice(0, 7)}\`](https://github.com/${repo}/commit/${commit})`;
 }
 
+/**
+ * @param {string} repo
+ * @param {number} pull
+ * @returns {string}
+ */
+function getPullLink(repo, pull) {
+  return `[#${pull}](https://github.com/${repo}/pull/${pull})`;
+}
+
 /** @type {import("@changesets/types").ChangelogFunctions} */
 export default {
   getDependencyReleaseLine: async (_, dependenciesUpdated) => {
@@ -58,32 +67,22 @@ export default {
       })
       .trim();
 
-    const links = await (async () => {
-      if (prFromSummary !== undefined) {
-        const info = await getPullRequestInfo({ pull: prFromSummary, repo });
-        return {
-          commit: commitFromSummary
-            ? getCommitLink(repo, commitFromSummary)
-            : (info?.commit?.markdownLink ?? null),
-          pull: info?.pull.markdownLink ?? null,
-          user: info?.author?.markdownLink ?? null,
-        };
-      }
-      const commitToFetchFrom = commitFromSummary || changeset.commit;
-      if (commitToFetchFrom) {
-        const info = await getCommitInfo({ commit: commitToFetchFrom, repo });
-        return {
-          commit: getCommitLink(repo, commitToFetchFrom),
-          pull: info?.pull?.markdownLink ?? null,
-          user: info?.author?.markdownLink ?? null,
-        };
-      }
-      return {
-        commit: null,
-        pull: null,
-        user: null,
-      };
-    })();
+    // A commit named in the summary, or the changeset's own commit when no PR is named
+    const commit =
+      prFromSummary === undefined ? commitFromSummary || changeset.commit : commitFromSummary;
+    const info =
+      prFromSummary !== undefined
+        ? await getPullRequestInfo({ pull: prFromSummary, repo })
+        : commit
+          ? await getCommitInfo({ commit, repo })
+          : undefined;
+    const links = {
+      commit: commit ? getCommitLink(repo, commit) : (info?.commit?.markdownLink ?? null),
+      pull:
+        info?.pull?.markdownLink ??
+        (prFromSummary === undefined ? null : getPullLink(repo, prFromSummary)),
+      user: info?.author?.markdownLink ?? null,
+    };
 
     const users = usersFromSummary.length
       ? usersFromSummary
