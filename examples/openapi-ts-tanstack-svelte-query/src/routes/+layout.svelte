@@ -3,7 +3,9 @@
 	import '../app.css';
 	import { QueryClientProvider, QueryClient } from '@tanstack/svelte-query';
 	import { client } from '../client/client.gen';
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
+
+	let { children } = $props();
 
 	// configure internal service client
 	client.setConfig({
@@ -30,7 +32,7 @@
 
 	<main>
 		<QueryClientProvider client={queryClient}>
-			<slot />
+			{@render children()}
 		</QueryClientProvider>
 	</main>
 
