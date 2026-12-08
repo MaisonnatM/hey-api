@@ -20,3 +20,14 @@ export const zMySchema = z.intersection(z.union([
 })).and(z.object({
   c: z.boolean().optional()
 }));
+
+export const zMyArray = z.array(z.intersection(z.union([
+  zFoo,
+  zBar
+]), z.object({
+  a: z.string().optional()
+})).and(z.object({
+  b: z.string().optional()
+})));
+
+export const zMyString = z.intersection(z.string(), z.string().min(1)).and(z.string().max(10));

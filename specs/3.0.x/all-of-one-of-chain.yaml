@@ -32,3 +32,25 @@ components:
           properties:
             c:
               type: boolean
+    MyArray:
+      type: array
+      items:
+        allOf:
+          - oneOf:
+              - $ref: '#/components/schemas/Foo'
+              - $ref: '#/components/schemas/Bar'
+          - type: object
+            properties:
+              a:
+                type: string
+          - type: object
+            properties:
+              b:
+                type: string
+    MyString:
+      allOf:
+        - type: string
+        - minLength: 1
+          type: string
+        - maxLength: 10
+          type: string

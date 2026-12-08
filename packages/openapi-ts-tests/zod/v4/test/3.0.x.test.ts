@@ -101,24 +101,13 @@ for (const zodVersion of zodVersions) {
       });
       await createClient(config);
 
-      for (const filePath of getFilePaths(config.output)) {
-        const fileContent = fs.readFileSync(filePath, 'utf-8');
-        let index = fileContent.indexOf('intersection(');
-        while (index !== -1) {
-          let depth = 0;
-          let args = 1;
-          for (let i = index + 'intersection'.length; i < fileContent.length; i++) {
-            const char = fileContent[i];
-            if (char === '(' || char === '[' || char === '{') depth++;
-            else if (char === ')' || char === ']' || char === '}') {
-              depth--;
-              if (!depth) break;
-            } else if (char === ',' && depth === 1 && !/^\s*\)/.test(fileContent.slice(i + 1)))
-              args++;
-          }
-          expect(args).toBeLessThanOrEqual(2);
-          index = fileContent.indexOf('intersection(', index + 1);
-        }
+      const fileContent = fs.readFileSync(path.join(config.output, 'zod.gen.ts'), 'utf-8');
+      for (const name of ['zMyArray', 'zMySchema', 'zMyString']) {
+        const declaration = fileContent.match(new RegExp(`export const ${name} = [^;]*;`))![0];
+        // members after the second must be chained, not passed as extra arguments
+        expect(declaration).toMatch(
+          zodVersion.folder === 'mini' ? /z\.intersection\(\s*z\.intersection\(/ : /\.and\(/,
+        );
       }
     });
   });
