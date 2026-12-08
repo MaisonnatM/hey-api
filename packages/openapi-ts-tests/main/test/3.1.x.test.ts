@@ -102,6 +102,13 @@ describe(`OpenAPI ${version}`, () => {
     },
     {
       config: createConfig({
+        input: 'array-items-ref-composition.yaml',
+        output: 'array-items-ref-composition',
+      }),
+      description: 'keeps the array when items mix $ref with a composition',
+    },
+    {
+      config: createConfig({
         input: 'array-nested-one-of.yaml',
         output: 'array-nested-one-of',
       }),
