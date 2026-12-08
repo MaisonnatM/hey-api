@@ -1,5 +1,17 @@
 # @hey-api/spec-types
 
+## 0.3.0
+
+### Minor Changes
+
+- **release**: first stable `@maisonnatm/*` release; each fork release opens the minor after upstream's latest `@hey-api/*` release ([#22](https://github.com/MaisonnatM/hey-api/pull/22)) ([`6586f8c`](https://github.com/MaisonnatM/hey-api/commit/6586f8c2a0efd1dc149954ef3e66d1446aa99e10)) by [@MaisonnatM](https://github.com/MaisonnatM)
+
+### Patch Changes
+
+- **openapi 3.0**: fix: links field typo ([`d2bf099`](https://github.com/MaisonnatM/hey-api/commit/d2bf09948f5dd5e7b7e2b79045695c38960e0809)) by [@mrlubos](https://github.com/mrlubos)
+### Updated Dependencies:
+  - @hey-api/types@0.2.0
+
 ## 0.2.0
 
 ### Minor Changes

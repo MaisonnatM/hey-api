@@ -1,5 +1,12 @@
 # @example/openapi-ts-nuxt
 
+## 0.0.21
+
+### Patch Changes
+
+### Updated Dependencies:
+  - @hey-api/nuxt@0.3.0
+
 ## 0.0.20
 
 ### Patch Changes

@@ -1,5 +1,14 @@
 # @hey-api/custom-client
 
+## 0.1.2
+
+### Patch Changes
+
+- **plugin(@hey-api/sdk)**: keep `Headers` instances and `[name, value]` tuples passed as `headers` to operations with a request body. Generated SDKs now import `headersToRecord` from the client, so a custom client must export it (`@hey-api/custom-client` does from this release). ([#7](https://github.com/MaisonnatM/hey-api/pull/7)) ([`23140b5`](https://github.com/MaisonnatM/hey-api/commit/23140b5dc479ef3de234f205916e3372051f4101)) by [@MaisonnatM](https://github.com/MaisonnatM)
+### Updated Dependencies:
+  - @hey-api/openapi-ts@0.100.0
+  - @hey-api/codegen-core@0.10.0
+
 ## 0.1.1
 
 ### Patch Changes

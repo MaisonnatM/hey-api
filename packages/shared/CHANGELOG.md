@@ -1,5 +1,29 @@
 # @hey-api/shared
 
+## 0.6.0
+
+### Minor Changes
+
+- **release**: first stable `@maisonnatm/*` release; each fork release opens the minor after upstream's latest `@hey-api/*` release ([#22](https://github.com/MaisonnatM/hey-api/pull/22)) ([`6586f8c`](https://github.com/MaisonnatM/hey-api/commit/6586f8c2a0efd1dc149954ef3e66d1446aa99e10)) by [@MaisonnatM](https://github.com/MaisonnatM)
+
+### Patch Changes
+
+- **parser**: keep the array when OpenAPI 3.1 array `items` mix `$ref` with `allOf`, `anyOf`, or `oneOf` ([#19](https://github.com/MaisonnatM/hey-api/pull/19)) ([`6a59c1b`](https://github.com/MaisonnatM/hey-api/commit/6a59c1b48942d2bd42c7c5c14828685b3d3a2e2a)) by [@MaisonnatM](https://github.com/MaisonnatM)
+- Extend discriminated union members when Pydantic/FastAPI exports optional discriminator fields with const and default ([#2](https://github.com/MaisonnatM/hey-api/pull/2)) ([`f5ffda9`](https://github.com/MaisonnatM/hey-api/commit/f5ffda995ff39a01e216e5ef2162bf2643bf4c86)) by [@MaisonnatM](https://github.com/MaisonnatM)
+- **utils**: skip `baseUrl` when the server URL is `/`, so requests no longer start with `//` ([#7](https://github.com/MaisonnatM/hey-api/pull/7)) ([`23140b5`](https://github.com/MaisonnatM/hey-api/commit/23140b5dc479ef3de234f205916e3372051f4101)) by [@MaisonnatM](https://github.com/MaisonnatM)
+- **fix**: bump tinyexec to 1.5.1 so output post-processing runs `.cmd` formatter and linter shims correctly on Windows ([#11](https://github.com/MaisonnatM/hey-api/pull/11)) ([`0f7a679`](https://github.com/MaisonnatM/hey-api/commit/0f7a679ce051a7c0563eb2a06127ff9b95949af6)) by [@MaisonnatM](https://github.com/MaisonnatM)
+- **perf**: speed up on large specs ([`7d60829`](https://github.com/MaisonnatM/hey-api/commit/7d608292d24284211f9221bf3e9a71dae4dfc8be)) by [@mrlubos](https://github.com/mrlubos)
+- **dependencies**: remove ansi-colors ([`88c346f`](https://github.com/MaisonnatM/hey-api/commit/88c346fc7de4a5f9b6d22481018c8082e6dc2fad)) by [@Norbiros](https://github.com/Norbiros)
+- **symbol**: support globals ([`2a24c8d`](https://github.com/MaisonnatM/hey-api/commit/2a24c8d3445fd861f93f0c168c4b35c856cea4df)) by [@mrlubos](https://github.com/mrlubos)
+- **utils**: preserve whitespace in comment lines ([`6af94a3`](https://github.com/MaisonnatM/hey-api/commit/6af94a3bb6da43b6be1dfd4b88a2613913750abe)) by [@mrlubos](https://github.com/mrlubos)
+- **dependencies**: replace semver with verkit ([`181eb78`](https://github.com/MaisonnatM/hey-api/commit/181eb78241680163e44c46079ec57d5c51367ebd)) by [@Norbiros](https://github.com/Norbiros)
+- **fix**: bump js-yaml to 5.3.0 to resolve GHSA-724g-mxrg-4qvm ([`d6ba11f`](https://github.com/MaisonnatM/hey-api/commit/d6ba11fd9ae4f2b707454940121056fdb505235c)) by [@samjoffe](https://github.com/samjoffe)
+### Updated Dependencies:
+  - @hey-api/codegen-core@0.10.0
+  - @hey-api/json-schema-ref-parser@1.5.0
+  - @hey-api/spec-types@0.3.0
+  - @hey-api/types@0.2.0
+
 ## 0.5.0
 
 ### Minor Changes

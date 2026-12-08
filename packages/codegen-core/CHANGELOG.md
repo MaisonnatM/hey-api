@@ -1,5 +1,22 @@
 # @hey-api/codegen-core
 
+## 0.10.0
+
+### Minor Changes
+
+- **release**: first stable `@maisonnatm/*` release; each fork release opens the minor after upstream's latest `@hey-api/*` release ([#22](https://github.com/MaisonnatM/hey-api/pull/22)) ([`6586f8c`](https://github.com/MaisonnatM/hey-api/commit/6586f8c2a0efd1dc149954ef3e66d1446aa99e10)) by [@MaisonnatM](https://github.com/MaisonnatM)
+
+### Patch Changes
+
+- **config**: load config files with c12 4; keep jiti so TypeScript configs native `import()` can't load still work ([#13](https://github.com/MaisonnatM/hey-api/pull/13)) ([`4716054`](https://github.com/MaisonnatM/hey-api/commit/4716054b0f226fe3887ba4fa8a2bb313dd6df0c3)) by [@MaisonnatM](https://github.com/MaisonnatM)
+- **symbols**: add `.dump()` method to registry ([`6eb002b`](https://github.com/MaisonnatM/hey-api/commit/6eb002b33275481acb011ab51e488378717b6b31)) by [@mrlubos](https://github.com/mrlubos)
+- **perf**: speed up on large specs ([`7d60829`](https://github.com/MaisonnatM/hey-api/commit/7d608292d24284211f9221bf3e9a71dae4dfc8be)) by [@mrlubos](https://github.com/mrlubos)
+- **dependencies**: remove ansi-colors and color-support ([`88c346f`](https://github.com/MaisonnatM/hey-api/commit/88c346fc7de4a5f9b6d22481018c8082e6dc2fad)) by [@Norbiros](https://github.com/Norbiros)
+- **symbol**: support globals ([`2a24c8d`](https://github.com/MaisonnatM/hey-api/commit/2a24c8d3445fd861f93f0c168c4b35c856cea4df)) by [@mrlubos](https://github.com/mrlubos)
+- **planner**: fix: use canonical symbols for dependencies ([`fa7b039`](https://github.com/MaisonnatM/hey-api/commit/fa7b039388b811facee8abff9d447e074f7aa789)) by [@pullfrog[bot]](https://github.com/pullfrog%5Bbot%5D)
+### Updated Dependencies:
+  - @hey-api/types@0.2.0
+
 ## 0.9.1
 
 ### Patch Changes

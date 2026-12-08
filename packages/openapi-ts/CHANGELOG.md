@@ -1,5 +1,40 @@
 # @hey-api/openapi-ts
 
+## 0.100.0
+
+### Minor Changes
+
+- **BREAKING** **compiler**: custom compiler implementation ([`03e9979`](https://github.com/MaisonnatM/hey-api/commit/03e997919ef76e3bee2f460b1b6dd1edab982a44)) by [@mrlubos](https://github.com/mrlubos)
+- **BREAKING** **plugin(@hey-api/transformers)**: no longer accept TypeScript nodes directly for stricter types ([`ad5fb33`](https://github.com/MaisonnatM/hey-api/commit/ad5fb335a0a939ff2d79eaafe43ec9e3449113de)) by [@mrlubos](https://github.com/mrlubos)
+- **BREAKING** **plugin(zod)**: no longer accept TypeScript nodes directly for stricter types ([`ad5fb33`](https://github.com/MaisonnatM/hey-api/commit/ad5fb335a0a939ff2d79eaafe43ec9e3449113de)) by [@mrlubos](https://github.com/mrlubos)
+- **release**: first stable `@maisonnatm/*` release; each fork release opens the minor after upstream's latest `@hey-api/*` release ([#22](https://github.com/MaisonnatM/hey-api/pull/22)) ([`6586f8c`](https://github.com/MaisonnatM/hey-api/commit/6586f8c2a0efd1dc149954ef3e66d1446aa99e10)) by [@MaisonnatM](https://github.com/MaisonnatM)
+- **BREAKING** **plugin(valibot)**: no longer accept TypeScript nodes directly for stricter types ([`ad5fb33`](https://github.com/MaisonnatM/hey-api/commit/ad5fb335a0a939ff2d79eaafe43ec9e3449113de)) by [@mrlubos](https://github.com/mrlubos)
+- **BREAKING** **cli**: multiple values must be comma-separated ([`55fca63`](https://github.com/MaisonnatM/hey-api/commit/55fca632144872bcf864e837a9e851cf7a48cf16)) by [@mrlubos](https://github.com/mrlubos)
+
+### Patch Changes
+
+- **plugin(orpc)**: oRPC v2 support ([`7fe892d`](https://github.com/MaisonnatM/hey-api/commit/7fe892d524cf57dbf739bcdced249e2d0b080396)) by [@hyoban](https://github.com/hyoban)
+- **plugin(@hey-api/typescript)**: keep `| null` on nullable discriminated `oneOf` unions ([#7](https://github.com/MaisonnatM/hey-api/pull/7)) ([`23140b5`](https://github.com/MaisonnatM/hey-api/commit/23140b5dc479ef3de234f205916e3372051f4101)) by [@MaisonnatM](https://github.com/MaisonnatM)
+- **plugin(@hey-api/sdk)**: keep `Headers` instances and `[name, value]` tuples passed as `headers` to operations with a request body. Generated SDKs now import `headersToRecord` from the client, so a custom client must export it (`@hey-api/custom-client` does from this release). ([#7](https://github.com/MaisonnatM/hey-api/pull/7)) ([`23140b5`](https://github.com/MaisonnatM/hey-api/commit/23140b5dc479ef3de234f205916e3372051f4101)) by [@MaisonnatM](https://github.com/MaisonnatM)
+- **dependencies**: remove ansi-colors and color-support ([`88c346f`](https://github.com/MaisonnatM/hey-api/commit/88c346fc7de4a5f9b6d22481018c8082e6dc2fad)) by [@Norbiros](https://github.com/Norbiros)
+- **client(@hey-api/client-ky)**: support ky 2, which reads HTTP error bodies into `error.data`, and omit its `prefix` option from `kyOptions` (ky 1 keeps working) ([#13](https://github.com/MaisonnatM/hey-api/pull/13)) ([`4716054`](https://github.com/MaisonnatM/hey-api/commit/4716054b0f226fe3887ba4fa8a2bb313dd6df0c3)) by [@MaisonnatM](https://github.com/MaisonnatM)
+- **client(@hey-api/client-nuxt)**: fix types with Nuxt 3.21: SDK functions return the operation's error type, and SSE requests drop Nuxt's `cache: false` ([`ad134e2`](https://github.com/MaisonnatM/hey-api/commit/ad134e2ce81a3af3dc53670c055fef110ea34ef7)) by [@MaisonnatM](https://github.com/MaisonnatM)
+- **plugin(@hey-api/client-angular)**: fix: accept `context` field ([`eab872c`](https://github.com/MaisonnatM/hey-api/commit/eab872c4cd9de7e0a8f85abd409ff73d5519e1d5)) by [@joshkaplinsky](https://github.com/joshkaplinsky)
+- **plugin(@hey-api/transformers)**: support global Temporal API in `dates` ([`2a24c8d`](https://github.com/MaisonnatM/hey-api/commit/2a24c8d3445fd861f93f0c168c4b35c856cea4df)) by [@mrlubos](https://github.com/mrlubos)
+- **plugin(orpc)**: fix generation for responses without validator schemas ([`6b5b4b4`](https://github.com/MaisonnatM/hey-api/commit/6b5b4b452c6efc3447e0aca99c9f099e701fdbd1)) by [@avendiart](https://github.com/avendiart)
+- **dependencies**: remove `typescript` from peer dependencies ([`b7a39cc`](https://github.com/MaisonnatM/hey-api/commit/b7a39cce7e7757dd5877cfd288550b1945e8a570)) by [@mrlubos](https://github.com/mrlubos)
+- **config**: expose `output.printer` options ([`cb7e283`](https://github.com/MaisonnatM/hey-api/commit/cb7e283a1c87f32e16639e1d295ed4e7aa1df1a2)) by [@mrlubos](https://github.com/mrlubos)
+- **plugin(zod)**: honor `additionalProperties: false` for object schemas with properties ([`c7d55ed`](https://github.com/MaisonnatM/hey-api/commit/c7d55ed383e8387d97fbd45b73050a1afa1b7040)) by [@fuchengwarrenzhu](https://github.com/fuchengwarrenzhu)
+- **printer**: change default indent to 2 spaces ([`1a27afa`](https://github.com/MaisonnatM/hey-api/commit/1a27afa4076e124a636c9dd4051f21211945cd97)) by [@mrlubos](https://github.com/mrlubos)
+- **plugin(zod)**: validate binary strings with `z.instanceof(Blob)` instead of `z.string()`, matching the `Blob | File` type ([#20](https://github.com/MaisonnatM/hey-api/pull/20)) ([`27c05fe`](https://github.com/MaisonnatM/hey-api/commit/27c05fe3ff8c3523d29dd88534da91cf481a341d)) by [@MaisonnatM](https://github.com/MaisonnatM)
+### Updated Dependencies:
+  - @hey-api/codegen-core@0.10.0
+  - @hey-api/codegen-cli@0.1.0
+  - @hey-api/shared@0.6.0
+  - @hey-api/json-schema-ref-parser@1.5.0
+  - @hey-api/spec-types@0.3.0
+  - @hey-api/types@0.2.0
+
 ## 0.99.0
 
 ### Minor Changes
