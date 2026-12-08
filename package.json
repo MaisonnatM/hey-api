@@ -63,6 +63,7 @@
     "@arethetypeswrong/core": "0.18.5",
     "@changesets/cli": "3.1.0",
     "@changesets/get-github-info": "1.0.1",
+    "@changesets/get-release-plan": "5.0.3",
     "@changesets/parse": "1.1.0",
     "@changesets/types": "7.1.0",
     "@hey-api/custom-client": "workspace:*",

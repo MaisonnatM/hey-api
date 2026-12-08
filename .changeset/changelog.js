@@ -1,10 +1,14 @@
 import { getCommitInfo, getPullRequestInfo } from '@changesets/get-github-info';
 
+const UPSTREAM_REPO = 'hey-api/hey-api';
+
 /**
+ * The repository the release runs in, so commit links in a fork point at the fork.
+ *
  * @returns {string}
  */
 function getRepo() {
-  return 'hey-api/hey-api';
+  return process.env.GITHUB_REPOSITORY || UPSTREAM_REPO;
 }
 
 /**
@@ -70,9 +74,10 @@ export default {
     // A commit named in the summary, or the changeset's own commit when no PR is named
     const commit =
       prFromSummary === undefined ? commitFromSummary || changeset.commit : commitFromSummary;
+    // `pr:` lines arrive with upstream changesets, so their numbers name upstream pull requests
     const info =
       prFromSummary !== undefined
-        ? await getPullRequestInfo({ pull: prFromSummary, repo })
+        ? await getPullRequestInfo({ pull: prFromSummary, repo: UPSTREAM_REPO })
         : commit
           ? await getCommitInfo({ commit, repo })
           : undefined;
@@ -80,7 +85,7 @@ export default {
       commit: commit ? getCommitLink(repo, commit) : (info?.commit?.markdownLink ?? null),
       pull:
         info?.pull?.markdownLink ??
-        (prFromSummary === undefined ? null : getPullLink(repo, prFromSummary)),
+        (prFromSummary === undefined ? null : getPullLink(UPSTREAM_REPO, prFromSummary)),
       user: info?.author?.markdownLink ?? null,
     };
 
