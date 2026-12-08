@@ -1,5 +1,18 @@
 # @hey-api/openapi-ts
 
+## 0.100.1
+
+### Patch Changes
+
+- **docs**: install from `@maisonnatm/*` and link README badges, issues and license to MaisonnatM/hey-api ([#21](https://github.com/MaisonnatM/hey-api/pull/21)) ([`ba0830f`](https://github.com/MaisonnatM/hey-api/commit/ba0830fa807c90d86aa7aabfb06efad793fcf697)) by [@MaisonnatM](https://github.com/MaisonnatM)
+- fix(client): strip at most one space after SSE field colons (hey-api/hey-api#4418) ([#28](https://github.com/MaisonnatM/hey-api/pull/28)) ([`932e50c`](https://github.com/MaisonnatM/hey-api/commit/932e50c0866364af30f87b95da1ea55d3524766e)) by [@MaisonnatM](https://github.com/MaisonnatM)
+- fix(zod): chain `allOf` intersections with more than two members when the first member is `oneOf` or a non-object (hey-api/hey-api#4297) ([#29](https://github.com/MaisonnatM/hey-api/pull/29)) ([`9bda611`](https://github.com/MaisonnatM/hey-api/commit/9bda6116821374b61bffaf82bfb340c8c8125196)) by [@MaisonnatM](https://github.com/MaisonnatM)
+### Updated Dependencies:
+  - @hey-api/shared@0.6.1
+  - @hey-api/codegen-core@0.10.1
+  - @hey-api/json-schema-ref-parser@1.5.1
+  - @hey-api/spec-types@0.3.1
+
 ## 0.100.0
 
 ### Minor Changes
