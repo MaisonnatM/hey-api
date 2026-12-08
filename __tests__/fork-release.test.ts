@@ -129,7 +129,7 @@ describe('fork release', () => {
           typescript: '6.0.3',
         },
         name: '@maisonnatm/vite-plugin',
-        peerDependencies: { '@hey-api/openapi-ts': '0.100.0', vite: '8.4.1' },
+        peerDependencies: { '@hey-api/openapi-ts': '>=0.100.0', vite: '8.4.1' },
         repository: {
           directory: 'packages/vite-plugin',
           type: 'git',
@@ -152,7 +152,7 @@ describe('fork release', () => {
       ).toThrow('@hey-api/openapi-ts depends on @hey-api/shared@^0.5.0; use workspace:*');
     });
 
-    it('pins a plain peer range on a fork package to the fork release', () => {
+    it('keeps a plain peer range on a fork package', () => {
       const renamed = renameManifest(
         {
           name: '@hey-api/nuxt',
@@ -163,7 +163,7 @@ describe('fork release', () => {
       );
 
       expect(renamed.peerDependencies).toEqual({
-        '@hey-api/openapi-ts': '0.100.0',
+        '@hey-api/openapi-ts': '<2',
         nuxt: '>=3.0.0',
       });
       expect(renamed.dependencies).toBeUndefined();

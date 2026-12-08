@@ -126,10 +126,12 @@ export function renameManifest(
       return `npm:${forkName(name)}@${version}`;
     });
   }
+  // changesets leaves a peer dependent unbumped while its peer stays in range, so a published
+  // workspace peer must keep accepting later fork releases
   renamed.peerDependencies = mapForkDependencies(
     manifest.peerDependencies,
     versions,
-    (_, version) => version,
+    (_, version, range) => (range === 'workspace:*' ? `>=${version}` : range),
   );
   return renamed;
 }
