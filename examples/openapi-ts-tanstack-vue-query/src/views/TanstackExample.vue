@@ -169,7 +169,7 @@ watch(error, (error) => {
 
       <div class="flex flex-col gap-2">
         <div
-          class="flex max-w-60 items-center gap-3 rounded border border-[#575e64] bg-[#1f2123] p-4"
+          class="flex max-w-60 items-center gap-3 rounded-sm border border-[#575e64] bg-[#1f2123] p-4"
         >
           <div
             class="flex size-10 place-content-center place-items-center rounded-full bg-[#233057] text-lg font-medium text-[#9eb1ff]"
@@ -187,7 +187,7 @@ watch(error, (error) => {
         </div>
 
         <button
-          class="rounded bg-[#3e63dd] p-1 text-sm font-medium text-white"
+          class="rounded-sm bg-[#3e63dd] p-1 text-sm font-medium text-white"
           type="button"
           @click="setRandomPetId"
         >
@@ -201,7 +201,7 @@ watch(error, (error) => {
 
           <input
             v-model="petInput.name"
-            class="rounded border border-[#575e64] bg-[#121314] p-1 text-sm text-white placeholder:text-[#575e64]"
+            class="rounded-sm border border-[#575e64] bg-[#121314] p-1 text-sm text-white placeholder:text-[#575e64]"
             name="name"
             placeholder="Kitty"
             required
@@ -213,7 +213,7 @@ watch(error, (error) => {
 
           <input
             v-model="petInput.category"
-            class="rounded border border-[#575e64] bg-[#121314] p-1 text-sm text-white placeholder:text-[#575e64]"
+            class="rounded-sm border border-[#575e64] bg-[#121314] p-1 text-sm text-white placeholder:text-[#575e64]"
             name="category"
             placeholder="Cats"
             required
@@ -221,12 +221,12 @@ watch(error, (error) => {
         </div>
 
         <div class="flex gap-2">
-          <button class="rounded bg-[#3e63dd] p-2 text-sm font-medium text-white" type="submit">
+          <button class="rounded-sm bg-[#3e63dd] p-2 text-sm font-medium text-white" type="submit">
             Add Pet
           </button>
 
           <button
-            class="rounded bg-[#3e63dd] p-2 text-sm font-medium text-white disabled:cursor-not-allowed"
+            class="rounded-sm bg-[#3e63dd] p-2 text-sm font-medium text-white disabled:cursor-not-allowed"
             :disabled="!pet"
             type="button"
             @click="handleUpdatePet"
