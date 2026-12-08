@@ -21,6 +21,55 @@ export function createOperationKey({ method, path }: { method: string; path: str
   return `${method.toUpperCase()} ${path}`;
 }
 
+/**
+ * Finds a property by name, following `$ref`s and `allOf` (`and`) members.
+ */
+function findBodyProperty({
+  context,
+  name,
+  schema,
+  visited,
+}: {
+  context: Context;
+  name: string;
+  schema: IR.SchemaObject | undefined;
+  visited: Set<string>;
+}): IR.SchemaObject | undefined {
+  if (!schema) {
+    return;
+  }
+
+  if (schema.$ref) {
+    if (visited.has(schema.$ref)) {
+      return;
+    }
+    visited.add(schema.$ref);
+    const resolved = context.resolveIrRef<IR.RequestBodyObject | IR.SchemaObject>(schema.$ref);
+    return findBodyProperty({
+      context,
+      name,
+      schema: resolved && 'schema' in resolved ? resolved.schema : resolved,
+      visited,
+    });
+  }
+
+  const property = schema.properties?.[name];
+  if (property) {
+    return property;
+  }
+
+  if (schema.logicalOperator === 'and' && schema.items) {
+    for (const item of schema.items) {
+      const found = findBodyProperty({ context, name, schema: item, visited });
+      if (found) {
+        return found;
+      }
+    }
+  }
+
+  return;
+}
+
 export function operationPagination({
   context,
   operation,
@@ -45,13 +94,12 @@ export function operationPagination({
     };
   }
 
-  const schema = body.schema;
-  const resolvedSchema = schema.$ref
-    ? context.resolveIrRef<IR.RequestBodyObject | IR.SchemaObject>(schema.$ref)
-    : schema;
-
-  const finalSchema = 'schema' in resolvedSchema ? resolvedSchema.schema : resolvedSchema;
-  const paginationProp = finalSchema?.properties?.[body.pagination];
+  const paginationProp = findBodyProperty({
+    context,
+    name: body.pagination,
+    schema: body.schema,
+    visited: new Set(),
+  });
 
   if (!paginationProp) {
     return parameterWithPagination({
