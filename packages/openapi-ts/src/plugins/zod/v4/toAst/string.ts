@@ -24,6 +24,8 @@ function formatNode(ctx: StringResolverContext): ChainResult {
   const { z } = plugin.imports;
 
   switch (schema.format) {
+    case 'binary':
+      return $(z).attr(identifiers.instanceof).call($('Blob'));
     case 'date':
       return $(z).attr(identifiers.iso).attr(identifiers.date).call();
     case 'date-time': {
@@ -94,6 +96,8 @@ function stringResolver(ctx: StringResolverContext): Chain {
 
   const formatNode = ctx.nodes.format(ctx);
   if (formatNode) ctx.chain.current = formatNode;
+
+  if (ctx.schema.format === 'binary') return ctx.chain.current;
 
   const lengthNode = ctx.nodes.length(ctx);
   if (lengthNode) {

@@ -76,7 +76,7 @@ export const zNonAsciiStringæøåÆøÅöôêÊ字符串 = z.string();
 /**
  * This is a simple file
  */
-export const zSimpleFile = z.string();
+export const zSimpleFile = z.instanceof(Blob);
 
 /**
  * This is a simple string
@@ -352,7 +352,7 @@ export const zModelWithNestedEnums = z.object({
  */
 export const zModelWithArray = z.object({
   prop: z.optional(z.array(zModelWithString)),
-  propWithFile: z.optional(z.array(z.string())),
+  propWithFile: z.optional(z.array(z.instanceof(Blob))),
   propWithNumber: z.optional(z.array(z.number()))
 });
 
@@ -771,7 +771,7 @@ export const zModelWithReadOnlyAndWriteOnly = z.object({
  */
 export const zModelWithArrayReadOnlyAndWriteOnly = z.object({
   prop: z.optional(z.array(zModelWithReadOnlyAndWriteOnly)),
-  propWithFile: z.optional(z.array(z.string())),
+  propWithFile: z.optional(z.array(z.instanceof(Blob))),
   propWithNumber: z.optional(z.array(z.number()))
 });
 
@@ -1016,7 +1016,7 @@ export const zModelWithReadOnlyAndWriteOnlyWritable = z.object({
  */
 export const zModelWithArrayReadOnlyAndWriteOnlyWritable = z.object({
   prop: z.optional(z.array(zModelWithReadOnlyAndWriteOnlyWritable)),
-  propWithFile: z.optional(z.array(z.string())),
+  propWithFile: z.optional(z.array(z.instanceof(Blob))),
   propWithNumber: z.optional(z.array(z.number()))
 });
 
@@ -1327,7 +1327,7 @@ export const zTypesResponse = z.union([
   z.record(z.string(), z.unknown())
 ]);
 
-export const zUploadFileBody = z.string();
+export const zUploadFileBody = z.instanceof(Blob);
 
 export const zUploadFilePath = z.object({
   'api-version': z.nullable(z.string())
@@ -1343,7 +1343,7 @@ export const zFileResponsePath = z.object({
 /**
  * Success
  */
-export const zFileResponseResponse = z.string();
+export const zFileResponseResponse = z.instanceof(Blob);
 
 export const zComplexTypesQuery = z.object({
   parameterObject: z.object({
@@ -1365,7 +1365,7 @@ export const zComplexTypesResponse = z.array(zModelWithString);
  * OK
  */
 export const zMultipartResponseResponse = z.object({
-  file: z.optional(z.string()),
+  file: z.optional(z.instanceof(Blob)),
   metadata: z.optional(z.object({
     foo: z.optional(z.string()),
     bar: z.optional(z.string())
@@ -1373,7 +1373,7 @@ export const zMultipartResponseResponse = z.object({
 });
 
 export const zMultipartRequestBody = z.object({
-  content: z.optional(z.string()),
+  content: z.optional(z.instanceof(Blob)),
   data: z.nullish(zModelWithString)
 });
 
