@@ -26,7 +26,7 @@
     "fastify": "5.12.8",
     "ky": "2.2.0",
     "node-fetch": "3.3.2",
-    "nuxt": "3.21.11",
+    "nuxt": "4.7.1",
     "ofetch": "1.5.1",
     "rxjs": "7.8.2",
     "temporal-polyfill": "1.0.9",
