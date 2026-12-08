@@ -7,9 +7,9 @@
 <p align="center">
   <!-- <a href="https://www.devtrends.dev/trends?c=v1.kZIBIg"><img src="https://api.devtrends.dev/badge/npm/%40hey-api%2Fopenapi-python?period=month&style=flat&view=value" alt="DevTrends badge for @hey-api/openapi-python" /></a> -->
   <!-- <a href="https://www.devtrends.dev/trends?c=v1.kZIBIg&v=change"><img src="https://api.devtrends.dev/badge/npm/%40hey-api%2Fopenapi-python?period=year&style=flat&view=change" alt="DevTrends badge for @hey-api/openapi-python" /></a> -->
-  <a href="https://github.com/hey-api/hey-api/actions?query=branch%3Amain"><img src="https://github.com/hey-api/hey-api/actions/workflows/ci.yml/badge.svg?event=push&branch=main" alt="CI status" /></a>
-  <a href="https://github.com/hey-api/hey-api"><img src="https://img.shields.io/github/stars/hey-api/hey-api?style=flat&logo=github&label=GitHub&color=54C82D" alt="GitHub stars" /></a>
-  <a href="https://github.com/hey-api/hey-api/blob/main/LICENSE"><img src="https://img.shields.io/github/license/hey-api/hey-api" alt="MIT License"></a>
+  <a href="https://github.com/MaisonnatM/hey-api/actions?query=branch%3Amain"><img src="https://github.com/MaisonnatM/hey-api/actions/workflows/ci.yml/badge.svg?event=push&branch=main" alt="CI status" /></a>
+  <a href="https://github.com/MaisonnatM/hey-api"><img src="https://img.shields.io/github/stars/MaisonnatM/hey-api?style=flat&logo=github&label=GitHub&color=54C82D" alt="GitHub stars" /></a>
+  <a href="https://github.com/MaisonnatM/hey-api/blob/main/LICENSE"><img src="https://img.shields.io/github/license/MaisonnatM/hey-api" alt="MIT License"></a>
 </p>
 
 <p align="center">
@@ -17,7 +17,7 @@
   <span>&nbsp;•&nbsp;</span> -->
   <a href="https://heyapi.dev/docs/openapi/python/get-started">Manual</a>
   <span>&nbsp;•&nbsp;</span>
-  <a href="https://github.com/hey-api/hey-api/issues">Issues</a>
+  <a href="https://github.com/MaisonnatM/hey-api/issues">Issues</a>
   <span>&nbsp;•&nbsp;</span>
   <a href="https://heyapi.dev/docs/openapi/typescript/community/contributing">Contribute</a>
 </p>
@@ -46,10 +46,7 @@ Part of the Hey API ecosystem.
 
 ## Contributing
 
-Want to see your code in products used by millions?
-
-Start with our [Contributing](https://heyapi.dev/docs/openapi/typescript/community/contributing) guide and release your first feature.
-
+Bug reports and pull requests are welcome on [MaisonnatM/hey-api](https://github.com/MaisonnatM/hey-api). Read the [Contributing](https://github.com/MaisonnatM/hey-api/blob/main/CONTRIBUTING.md) guide first.
 <!-- template-contributing-end -->
 
 <!-- template-sponsors-start -->
@@ -148,37 +145,37 @@ Partners behind the future of API tooling. [Become a sponsor](https://heyapi.dev
 The fastest way to use `@hey-api/openapi-python` is via npx
 
 ```sh
-npx @hey-api/openapi-python -i hey-api/backend -o src/client
+npx @maisonnatm/openapi-python -i hey-api/backend -o src/client
 ```
 
 Congratulations on creating your first client! 🎉 You can learn more about the generated files on the [Output](https://heyapi.dev/docs/openapi/python/output) page.
 
 ## Installation
 
-You can download `@hey-api/openapi-python` from npm using your favorite package manager.
+This fork publishes `@hey-api/openapi-python` on npm as `@maisonnatm/openapi-python`. Install it under its `@hey-api/openapi-python` name with an npm alias, so imports and the examples below work unchanged.
 
 #### npm
 
 ```sh
-npm install @hey-api/openapi-python -D -E
+npm install @hey-api/openapi-python@npm:@maisonnatm/openapi-python -D -E
 ```
 
 #### pnpm
 
 ```sh
-pnpm add @hey-api/openapi-python -D -E
+pnpm add @hey-api/openapi-python@npm:@maisonnatm/openapi-python -D -E
 ```
 
 #### yarn
 
 ```sh
-yarn add @hey-api/openapi-python -D -E
+yarn add @hey-api/openapi-python@npm:@maisonnatm/openapi-python -D -E
 ```
 
 #### bun
 
 ```sh
-bun add @hey-api/openapi-python -D
+bun add @hey-api/openapi-python@npm:@maisonnatm/openapi-python -D
 ```
 
 ### Versioning
@@ -223,25 +220,25 @@ If you're using [Vite](https://vite.dev), you can integrate `@hey-api/openapi-py
 #### npm
 
 ```sh
-npm install @hey-api/vite-plugin -D -E
+npm install @hey-api/vite-plugin@npm:@maisonnatm/vite-plugin -D -E
 ```
 
 #### pnpm
 
 ```sh
-pnpm add @hey-api/vite-plugin -D -E
+pnpm add @hey-api/vite-plugin@npm:@maisonnatm/vite-plugin -D -E
 ```
 
 #### yarn
 
 ```sh
-yarn add @hey-api/vite-plugin -D -E
+yarn add @hey-api/vite-plugin@npm:@maisonnatm/vite-plugin -D -E
 ```
 
 #### bun
 
 ```sh
-bun add @hey-api/vite-plugin -D
+bun add @hey-api/vite-plugin@npm:@maisonnatm/vite-plugin -D
 ```
 
 Then add the plugin to your Vite configuration:
@@ -339,11 +336,11 @@ The following clients are roadmap proposals and are not started yet. You can hel
 - [`@hey-api/client-requests`](https://heyapi.dev/docs/openapi/python/clients/requests)
 - [`@hey-api/client-urllib3`](https://heyapi.dev/docs/openapi/python/clients/urllib3)
 
-Don't see your client? [Build your own](https://heyapi.dev/docs/openapi/python/clients/custom) or let us know your interest by [opening an issue](https://github.com/hey-api/hey-api/issues).
+Don't see your client? [Build your own](https://heyapi.dev/docs/openapi/python/clients/custom) or let us know your interest by [opening an issue](https://github.com/MaisonnatM/hey-api/issues).
 
 ### Available Plugins
 
-These plugins help reduce boilerplate associated with third-party dependencies. Hey API natively supports the most popular packages. Please open an issue on [GitHub](https://github.com/hey-api/hey-api/issues) if you'd like us to support your favorite package.
+These plugins help reduce boilerplate associated with third-party dependencies. Hey API natively supports the most popular packages. Please open an issue on [GitHub](https://github.com/MaisonnatM/hey-api/issues) if you'd like us to support your favorite package.
 
 - [`pydantic`](https://heyapi.dev/docs/openapi/python/plugins/pydantic)
 
@@ -358,7 +355,7 @@ The following plugins are roadmap proposals and are not started yet. You can hel
 - [Marshmallow](https://heyapi.dev/docs/openapi/python/plugins/marshmallow)
 - [Mimesis](https://heyapi.dev/docs/openapi/python/plugins/mimesis)
 
-Don't see your plugin? [Build your own](https://heyapi.dev/docs/openapi/python/plugins/custom) or let us know your interest by [opening an issue](https://github.com/hey-api/hey-api/issues).
+Don't see your plugin? [Build your own](https://heyapi.dev/docs/openapi/python/plugins/custom) or let us know your interest by [opening an issue](https://github.com/MaisonnatM/hey-api/issues).
 
 ## Migrating
 
@@ -368,6 +365,5 @@ You can learn more on the [Migrating](https://heyapi.dev/docs/openapi/python/mig
 
 ## License
 
-Released under the [MIT License](https://github.com/hey-api/hey-api/blob/main/LICENSE).
-
+Released under the [MIT License](https://github.com/MaisonnatM/hey-api/blob/main/LICENSE). Based on [hey-api/hey-api](https://github.com/hey-api/hey-api) by the Hey API contributors.
 <!-- template-license-end -->

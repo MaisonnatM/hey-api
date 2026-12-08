@@ -7,15 +7,15 @@
 <p align="center">
   <a href="https://www.devtrends.dev/trends?c=v1.kZIBzQM2"><img src="https://api.devtrends.dev/badge/npm/%40hey-api%2Fspec-types?period=month&style=flat&view=value" alt="DevTrends badge for @hey-api/spec-types" /></a>
   <a href="https://www.devtrends.dev/trends?c=v1.kZIBzQM2&v=change"><img src="https://api.devtrends.dev/badge/npm/%40hey-api%2Fspec-types?period=year&style=flat&view=change" alt="DevTrends badge for @hey-api/spec-types" /></a>
-  <a href="https://github.com/hey-api/hey-api/actions?query=branch%3Amain"><img src="https://github.com/hey-api/hey-api/actions/workflows/ci.yml/badge.svg?event=push&branch=main" alt="CI status" /></a>
-  <a href="https://github.com/hey-api/hey-api"><img src="https://img.shields.io/github/stars/hey-api/hey-api?style=flat&logo=github&label=GitHub&color=54C82D" alt="GitHub stars" /></a>
-  <a href="https://github.com/hey-api/hey-api/blob/main/LICENSE"><img src="https://img.shields.io/github/license/hey-api/hey-api" alt="MIT License"></a>
+  <a href="https://github.com/MaisonnatM/hey-api/actions?query=branch%3Amain"><img src="https://github.com/MaisonnatM/hey-api/actions/workflows/ci.yml/badge.svg?event=push&branch=main" alt="CI status" /></a>
+  <a href="https://github.com/MaisonnatM/hey-api"><img src="https://img.shields.io/github/stars/MaisonnatM/hey-api?style=flat&logo=github&label=GitHub&color=54C82D" alt="GitHub stars" /></a>
+  <a href="https://github.com/MaisonnatM/hey-api/blob/main/LICENSE"><img src="https://img.shields.io/github/license/MaisonnatM/hey-api" alt="MIT License"></a>
 </p>
 
 <p align="center">
   <a href="https://heyapi.dev">Manual</a>
   <span>&nbsp;•&nbsp;</span>
-  <a href="https://github.com/hey-api/hey-api/issues">Issues</a>
+  <a href="https://github.com/MaisonnatM/hey-api/issues">Issues</a>
   <span>&nbsp;•&nbsp;</span>
   <a href="https://heyapi.dev/docs/openapi/typescript/community/contributing">Contribute</a>
 </p>
@@ -37,10 +37,7 @@ Part of the Hey API ecosystem.
 
 ## Contributing
 
-Want to see your code in products used by millions?
-
-Start with our [Contributing](https://heyapi.dev/docs/openapi/typescript/community/contributing) guide and release your first feature.
-
+Bug reports and pull requests are welcome on [MaisonnatM/hey-api](https://github.com/MaisonnatM/hey-api). Read the [Contributing](https://github.com/MaisonnatM/hey-api/blob/main/CONTRIBUTING.md) guide first.
 <!-- template-contributing-end -->
 
 <!-- template-sponsors-start -->
@@ -136,30 +133,30 @@ Partners behind the future of API tooling. [Become a sponsor](https://heyapi.dev
 
 ## Installation
 
-You can download `@hey-api/spec-types` from npm using your favorite package manager.
+This fork publishes `@hey-api/spec-types` on npm as `@maisonnatm/spec-types`. Install it under its `@hey-api/spec-types` name with an npm alias, so imports and the examples below work unchanged.
 
 #### npm
 
 ```sh
-npm install @hey-api/spec-types -D -E
+npm install @hey-api/spec-types@npm:@maisonnatm/spec-types -D -E
 ```
 
 #### pnpm
 
 ```sh
-pnpm add @hey-api/spec-types -D -E
+pnpm add @hey-api/spec-types@npm:@maisonnatm/spec-types -D -E
 ```
 
 #### yarn
 
 ```sh
-yarn add @hey-api/spec-types -D -E
+yarn add @hey-api/spec-types@npm:@maisonnatm/spec-types -D -E
 ```
 
 #### bun
 
 ```sh
-bun add @hey-api/spec-types -D
+bun add @hey-api/spec-types@npm:@maisonnatm/spec-types -D
 ```
 
 ## Usage
@@ -201,6 +198,5 @@ const doc = {
 
 ## License
 
-Released under the [MIT License](https://github.com/hey-api/hey-api/blob/main/LICENSE).
-
+Released under the [MIT License](https://github.com/MaisonnatM/hey-api/blob/main/LICENSE). Based on [hey-api/hey-api](https://github.com/hey-api/hey-api) by the Hey API contributors.
 <!-- template-license-end -->
