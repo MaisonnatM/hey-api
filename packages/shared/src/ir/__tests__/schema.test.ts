@@ -56,6 +56,77 @@ describe('deduplicateSchema', () => {
         logicalOperator: 'or',
       },
     },
+    {
+      description: 'drops annotation-only `unknown` members from intersections',
+      result: {
+        $ref: '#/components/schemas/things',
+      },
+      schema: {
+        items: [
+          {
+            $ref: '#/components/schemas/things',
+          },
+          {
+            description: 'A collection of things.',
+            type: 'unknown',
+          },
+        ],
+        logicalOperator: 'and',
+      },
+    },
+    {
+      description: 'keeps the other members of an intersection when dropping `unknown` members',
+      result: {
+        items: [
+          {
+            $ref: '#/components/schemas/a',
+          },
+          {
+            $ref: '#/components/schemas/b',
+          },
+        ],
+        logicalOperator: 'and',
+      },
+      schema: {
+        items: [
+          {
+            $ref: '#/components/schemas/a',
+          },
+          {
+            type: 'unknown',
+          },
+          {
+            $ref: '#/components/schemas/b',
+          },
+        ],
+        logicalOperator: 'and',
+      },
+    },
+    {
+      description: 'keeps `unknown` members in unions',
+      result: {
+        items: [
+          {
+            $ref: '#/components/schemas/things',
+          },
+          {
+            type: 'unknown',
+          },
+        ],
+        logicalOperator: 'or',
+      },
+      schema: {
+        items: [
+          {
+            $ref: '#/components/schemas/things',
+          },
+          {
+            type: 'unknown',
+          },
+        ],
+        logicalOperator: 'or',
+      },
+    },
   ];
 
   it.each(scenarios)('$description', ({ detectFormat, result, schema }) => {
