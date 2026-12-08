@@ -41,13 +41,12 @@
   ],
   "type": "module",
   "sideEffects": false,
-  "main": "./dist/module.cjs",
-  "types": "./dist/types.d.ts",
+  "main": "./dist/module.mjs",
+  "types": "./dist/types.d.mts",
   "exports": {
     ".": {
-      "types": "./dist/types.d.ts",
-      "import": "./dist/module.mjs",
-      "require": "./dist/module.cjs"
+      "types": "./dist/types.d.mts",
+      "import": "./dist/module.mjs"
     }
   },
   "scripts": {
@@ -63,8 +62,9 @@
   },
   "devDependencies": {
     "@hey-api/openapi-ts": "workspace:*",
-    "@nuxt/module-builder": "0.8.4",
-    "@nuxt/schema": "3.21.11",
+    "@nuxt/cli": "4.1.1",
+    "@nuxt/module-builder": "1.0.4",
+    "@nuxt/schema": "4.7.1",
     "@nuxt/test-utils": "4.4.0"
   },
   "peerDependencies": {
