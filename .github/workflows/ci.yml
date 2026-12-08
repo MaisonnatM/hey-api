@@ -32,6 +32,7 @@ jobs:
       TURBO_TELEMETRY_DISABLED: 1
       TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
     strategy:
+      fail-fast: false
       matrix:
         include:
           # All Node versions on Ubuntu (fast, catches Node issues)

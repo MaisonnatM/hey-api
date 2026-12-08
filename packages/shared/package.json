@@ -48,7 +48,7 @@
     "@hey-api/spec-types": "workspace:*",
     "@hey-api/types": "workspace:*",
     "open": "11.0.4",
-    "tinyexec": "1.5.0",
+    "tinyexec": "1.5.1",
     "verkit": "0.3.0"
   },
   "devDependencies": {
