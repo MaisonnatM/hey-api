@@ -1,5 +1,6 @@
 import path from 'node:path';
 
+import tailwindcss from '@tailwindcss/vite';
 import vue from '@vitejs/plugin-vue';
 import type { UserConfig } from 'vite';
 
@@ -16,7 +17,7 @@ export default {
       target: 'esnext',
     },
   },
-  plugins: [vue()],
+  plugins: [vue(), tailwindcss()],
   resolve: {
     alias: {
       '@': path.join(import.meta.dirname, 'src'),
