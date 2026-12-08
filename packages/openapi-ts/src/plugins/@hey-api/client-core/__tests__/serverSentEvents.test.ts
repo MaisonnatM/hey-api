@@ -59,6 +59,27 @@ describe('createSseClient', () => {
     });
   });
 
+  it('strips only one space after the field colon', async () => {
+    fetchMock.mockResolvedValue({
+      body: makeStream(['id:  7\nevent:  ping\ndata: hello\ndata:  world\n\n']),
+      ok: true,
+    });
+
+    const onEvent = vi.fn();
+    const { stream } = createSseClient({
+      onSseEvent: onEvent,
+      url: 'http://localhost/sse',
+    });
+
+    const result: Array<any> = [];
+    for await (const ev of stream) result.push(ev);
+
+    expect(result).toEqual(['hello\n world']);
+    expect(onEvent).toHaveBeenCalledWith(
+      expect.objectContaining({ data: 'hello\n world', event: ' ping', id: ' 7' }),
+    );
+  });
+
   it('falls back to raw string if not valid JSON', async () => {
     fetchMock.mockResolvedValue({
       body: makeStream(['data: hello\n\n']),
