@@ -14,17 +14,20 @@ function baseNode(ctx: IntersectionResolverContext): Chain {
 
   const firstSchema = schemas[0];
 
+  let chain = childResults[0]!.chain;
+  let rest = childResults.slice(1);
+
   if (
-    firstSchema?.logicalOperator === 'or' ||
-    (firstSchema?.type && firstSchema.type !== 'object')
+    rest.length &&
+    (firstSchema?.logicalOperator === 'or' || (firstSchema?.type && firstSchema.type !== 'object'))
   ) {
-    return $(z)
-      .attr(identifiers.intersection)
-      .call(...childResults.map((result) => result.chain));
+    // `.and()` is not available on every schema, so start with `z.intersection()`,
+    // which accepts exactly two arguments, and chain the remaining members
+    chain = $(z).attr(identifiers.intersection).call(chain, rest[0]!.chain);
+    rest = rest.slice(1);
   }
 
-  let chain = childResults[0]!.chain;
-  childResults.slice(1).forEach((item) => {
+  rest.forEach((item) => {
     chain = chain
       .attr(identifiers.and)
       .call(
