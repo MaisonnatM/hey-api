@@ -1,5 +1,11 @@
 # @hey-api/json-schema-ref-parser
 
+## 1.5.1
+
+### Patch Changes
+
+- **docs**: install from `@maisonnatm/*` and link README badges, issues and license to MaisonnatM/hey-api ([#21](https://github.com/MaisonnatM/hey-api/pull/21)) ([`ba0830f`](https://github.com/MaisonnatM/hey-api/commit/ba0830fa807c90d86aa7aabfb06efad793fcf697)) by [@MaisonnatM](https://github.com/MaisonnatM)
+
 ## 1.5.0
 
 ### Minor Changes

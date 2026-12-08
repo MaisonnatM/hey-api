@@ -1,5 +1,17 @@
 # @hey-api/shared
 
+## 0.6.1
+
+### Patch Changes
+
+- **parser**: drop `allOf` members with only annotations so they no longer produce an `unknown` intersection, e.g. `.and(z.unknown())` (hey-api/hey-api#4433) ([#30](https://github.com/MaisonnatM/hey-api/pull/30)) ([`0bb6f2a`](https://github.com/MaisonnatM/hey-api/commit/0bb6f2ac380e7e80f635bbf94c67868ef36d7295)) by [@MaisonnatM](https://github.com/MaisonnatM)
+- **docs**: install from `@maisonnatm/*` and link README badges, issues and license to MaisonnatM/hey-api ([#21](https://github.com/MaisonnatM/hey-api/pull/21)) ([`ba0830f`](https://github.com/MaisonnatM/hey-api/commit/ba0830fa807c90d86aa7aabfb06efad793fcf697)) by [@MaisonnatM](https://github.com/MaisonnatM)
+- fix(parser): detect body pagination fields inside `allOf` request bodies (hey-api/hey-api#4470) ([#31](https://github.com/MaisonnatM/hey-api/pull/31)) ([`7da6ea0`](https://github.com/MaisonnatM/hey-api/commit/7da6ea0cdc20adeb47dd302c8de1e5dec25855a9)) by [@MaisonnatM](https://github.com/MaisonnatM)
+### Updated Dependencies:
+  - @hey-api/codegen-core@0.10.1
+  - @hey-api/json-schema-ref-parser@1.5.1
+  - @hey-api/spec-types@0.3.1
+
 ## 0.6.0
 
 ### Minor Changes
