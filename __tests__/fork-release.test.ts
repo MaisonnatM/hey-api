@@ -5,7 +5,12 @@ import path from 'node:path';
 import { getReleasePlan } from '@changesets/get-release-plan';
 import { describe, expect, it } from 'vitest';
 
-import { floorBaseVersions, forkFloor, renameManifest } from '../scripts/fork-release';
+import {
+  floorBaseVersions,
+  forkFloor,
+  renameManifest,
+  waitForRegistry,
+} from '../scripts/fork-release';
 
 describe('fork release', () => {
   describe('forkFloor', () => {
@@ -167,6 +172,41 @@ describe('fork release', () => {
         nuxt: '>=3.0.0',
       });
       expect(renamed.dependencies).toBeUndefined();
+    });
+  });
+
+  describe('waitForRegistry', () => {
+    const releases = [
+      { name: '@maisonnatm/openapi-ts', version: '0.100.1' },
+      { name: '@maisonnatm/spec-types', version: '0.3.1' },
+    ];
+
+    it('waits for a version npm lists on a later poll', async () => {
+      const polls: Array<string> = [];
+      await waitForRegistry(releases, {
+        intervalMs: 0,
+        lookup: async (name, version) => {
+          polls.push(name);
+          return name.endsWith('spec-types') && polls.length < 4 ? undefined : version;
+        },
+      });
+      expect(polls).toEqual([
+        '@maisonnatm/openapi-ts',
+        '@maisonnatm/spec-types',
+        '@maisonnatm/spec-types',
+        '@maisonnatm/spec-types',
+      ]);
+    });
+
+    it('fails naming each version npm still lacks at the deadline', async () => {
+      await expect(
+        waitForRegistry(releases, {
+          lookup: async (name, version) => (name.endsWith('openapi-ts') ? version : undefined),
+          timeoutMs: 0,
+        }),
+      ).rejects.toThrow(
+        'npm does not list @maisonnatm/spec-types@0.3.1 0s after changeset publish',
+      );
     });
   });
 });
