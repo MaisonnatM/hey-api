@@ -47,7 +47,15 @@ npx @maisonnatm/openapi-ts -i hey-api/backend -o src/client
 
 ## Packages
 
-## Contributing
+| Package                                                     | npm                                                                                                  | Description                                                                         |
+| ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| [`openapi-ts`](packages/openapi-ts)                         | [`@maisonnatm/openapi-ts`](https://npmjs.com/package/@maisonnatm/openapi-ts)                         | TypeScript code generator with plugins for SDKs, Zod schemas, TanStack Query hooks. |
+| [`openapi-python`](packages/openapi-python)                 | [`@maisonnatm/openapi-python`](https://npmjs.com/package/@maisonnatm/openapi-python)                 | Python code generator for SDKs and Pydantic models.                                 |
+| [`vite-plugin`](packages/vite-plugin)                       | [`@maisonnatm/vite-plugin`](https://npmjs.com/package/@maisonnatm/vite-plugin)                       | Runs the generators inside a Vite build.                                            |
+| [`nuxt`](packages/nuxt)                                     | [`@maisonnatm/nuxt`](https://npmjs.com/package/@maisonnatm/nuxt)                                     | Nuxt module for `openapi-ts`.                                                       |
+| [`spec-types`](packages/spec-types)                         | [`@maisonnatm/spec-types`](https://npmjs.com/package/@maisonnatm/spec-types)                         | TypeScript definitions for OpenAPI and JSON Schema specifications.                  |
+| [`codegen-core`](packages/codegen-core)                     | [`@maisonnatm/codegen-core`](https://npmjs.com/package/@maisonnatm/codegen-core)                     | Core code generation utilities.                                                     |
+| [`json-schema-ref-parser`](packages/json-schema-ref-parser) | [`@maisonnatm/json-schema-ref-parser`](https://npmjs.com/package/@maisonnatm/json-schema-ref-parser) | Parses, resolves and dereferences JSON Schema `$ref` pointers.                      |
 
 <!-- template-contributing-start -->
 
