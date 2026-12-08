@@ -22,6 +22,14 @@ for (const zodVersion of zodVersions) {
     const scenarios = [
       {
         config: createConfig({
+          input: 'all-of-one-of-chain.yaml',
+          output: 'all-of-one-of-chain',
+        }),
+        description:
+          'chains intersections when allOf has more than two members and the first is oneOf',
+      },
+      {
+        config: createConfig({
           input: 'array-items-one-of-length-1.yaml',
           output: 'array-items-one-of-length-1',
         }),
@@ -84,6 +92,34 @@ for (const zodVersion of zodVersions) {
           );
         }),
       );
+    });
+
+    it('never passes more than two arguments to z.intersection()', async () => {
+      const config = createConfig({
+        input: 'all-of-one-of-chain.yaml',
+        output: 'all-of-one-of-chain-args',
+      });
+      await createClient(config);
+
+      for (const filePath of getFilePaths(config.output)) {
+        const fileContent = fs.readFileSync(filePath, 'utf-8');
+        let index = fileContent.indexOf('intersection(');
+        while (index !== -1) {
+          let depth = 0;
+          let args = 1;
+          for (let i = index + 'intersection'.length; i < fileContent.length; i++) {
+            const char = fileContent[i];
+            if (char === '(' || char === '[' || char === '{') depth++;
+            else if (char === ')' || char === ']' || char === '}') {
+              depth--;
+              if (!depth) break;
+            } else if (char === ',' && depth === 1 && !/^\s*\)/.test(fileContent.slice(i + 1)))
+              args++;
+          }
+          expect(args).toBeLessThanOrEqual(2);
+          index = fileContent.indexOf('intersection(', index + 1);
+        }
+      }
     });
   });
 }
