@@ -5,17 +5,15 @@
 	import { getPetByIdOptions, addPetMutation } from '../client/@tanstack/svelte-query.gen';
 	import { createQuery, createMutation } from '@tanstack/svelte-query';
 
-	const query = createQuery({
-		...getPetByIdOptions({
+	const query = createQuery(() =>
+		getPetByIdOptions({
 			path: {
 				petId: 3
 			}
 		})
-	});
+	);
 
-	const mutation = createMutation({
-		...addPetMutation()
-	});
+	const mutation = createMutation(() => addPetMutation());
 </script>
 
 <svelte:head>
@@ -35,18 +33,18 @@
 		to your new<br/>SvelteKit app
 	</h1>
 
-	{#if $query.isPending}
+	{#if query.isPending}
 		Loading...
 	{/if}
-	{#if $query.error}
+	{#if query.error}
 		Error...
 	{/if}
-	{#if $query.isSuccess}
-		{$query.data.name}
+	{#if query.isSuccess}
+		{query.data.name}
 	{/if}
 	<button
-		on:click={() => {
-			$mutation.mutate({
+		onclick={() => {
+			mutation.mutate({
 				body: {
 					id: 1,
 					name: 'Foo',

@@ -5,6 +5,8 @@
 	import { client } from '../client/client.gen';
 	import { browser } from '$app/environment';
 
+	let { children } = $props();
+
 	// configure internal service client
 	client.setConfig({
 		// set default base url for requests
@@ -30,7 +32,7 @@
 
 	<main>
 		<QueryClientProvider client={queryClient}>
-			<slot />
+			{@render children()}
 		</QueryClientProvider>
 	</main>
 

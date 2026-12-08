@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "@tanstack/svelte-query": ["./node_modules/@tanstack/svelte-query-v6"]
+    }
+  },
+  "include": ["__snapshots__/**/svelte-query.gen.ts"]
+}
