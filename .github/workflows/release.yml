@@ -26,7 +26,7 @@ jobs:
       TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
     outputs:
       published: ${{ steps.changesets.outputs.published }}
-      published-packages: ${{ steps.changesets.outputs.publishedPackages }}
+      published-packages: ${{ steps.changesets.outputs.published-packages }}
       snapshot-timestamp: ${{ steps.snapshot-timestamp.outputs.value }}
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
@@ -66,14 +66,15 @@ jobs:
 
       - name: Create release pull request
         id: changesets
-        uses: changesets/action@a45c4d594aa4e2c509dc14a9f2b3b67ba3780d0d # v1.9.0
+        uses: changesets/action@66d7d1ddafddf1ef45f98ee51a7496f9cdadb2f4 # v2.1.2
         with:
-          commitMode: github-api
-          commit: 'ci: release'
-          createGithubReleases: false
-          publish: pnpm changeset publish
-          title: 'ci: release'
-          version: pnpm changeset version
+          commit-message: 'ci: release'
+          create-github-releases: false
+          github-token: ${{ steps.app-token.outputs.token }}
+          pr-title: 'ci: release'
+          publish-script: pnpm changeset publish
+          push-git-tags: false
+          version-script: pnpm changeset version
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
           NPM_CONFIG_PROVENANCE: true

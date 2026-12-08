@@ -1,10 +1,19 @@
-import { getInfo, getInfoFromPullRequest } from '@changesets/get-github-info';
+import { getCommitInfo, getPullRequestInfo } from '@changesets/get-github-info';
 
 /**
  * @returns {string}
  */
 function getRepo() {
   return 'hey-api/hey-api';
+}
+
+/**
+ * @param {string} repo
+ * @param {string} commit
+ * @returns {string}
+ */
+function getCommitLink(repo, commit) {
+  return `[\`${commit.slice(0, 7)}\`](https://github.com/${repo}/commit/${commit})`;
 }
 
 /** @type {import("@changesets/types").ChangelogFunctions} */
@@ -51,28 +60,23 @@ export default {
 
     const links = await (async () => {
       if (prFromSummary !== undefined) {
-        let { links } = await getInfoFromPullRequest({
-          pull: prFromSummary,
-          repo,
-        });
-        if (commitFromSummary) {
-          const shortCommitId = commitFromSummary.slice(0, 7);
-          links = {
-            ...links,
-            commit: `[\`${shortCommitId}\`](https://github.com/${repo}/commit/${commitFromSummary})`,
-          };
-        }
-        return links;
+        const info = await getPullRequestInfo({ pull: prFromSummary, repo });
+        return {
+          commit: commitFromSummary
+            ? getCommitLink(repo, commitFromSummary)
+            : (info?.commit?.markdownLink ?? null),
+          pull: info?.pull.markdownLink ?? null,
+          user: info?.author?.markdownLink ?? null,
+        };
       }
       const commitToFetchFrom = commitFromSummary || changeset.commit;
       if (commitToFetchFrom) {
-        let { links } = await getInfo({ commit: commitToFetchFrom, repo });
-        const shortCommitId = commitToFetchFrom.slice(0, 7);
-        links = {
-          ...links,
-          commit: `[\`${shortCommitId}\`](https://github.com/${repo}/commit/${commitToFetchFrom})`,
+        const info = await getCommitInfo({ commit: commitToFetchFrom, repo });
+        return {
+          commit: getCommitLink(repo, commitToFetchFrom),
+          pull: info?.pull?.markdownLink ?? null,
+          user: info?.author?.markdownLink ?? null,
         };
-        return links;
       }
       return {
         commit: null,

@@ -10,38 +10,40 @@ type GetGitHubInfo = typeof getGitHubInfo;
 const data = {
   commit: 'a085003',
   pull: 1613,
-  repo: 'hey-api/openapi-ts',
+  repo: 'hey-api/hey-api',
   user: 'someone',
 };
 
-vi.mock('@changesets/get-github-info', (): GetGitHubInfo => ({
-  async getInfo({ commit, repo }) {
-    const { pull, user } = data;
-    const links = {
-      commit: `[\`${commit}\`](https://github.com/${repo}/commit/${commit})`,
-      pull: `[#${pull}](https://github.com/${repo}/pull/${pull})`,
-      user: `[@${user}](https://github.com/${user})`,
-    };
+vi.mock('@changesets/get-github-info', (): GetGitHubInfo => {
+  const toInfo = (repo: string) => {
+    const { commit, pull, user } = data;
     return {
-      links,
-      pull,
-      user,
+      author: {
+        login: user,
+        markdownLink: `[@${user}](https://github.com/${user})`,
+        url: `https://github.com/${user}`,
+      },
+      commit: {
+        markdownLink: `[\`${commit}\`](https://github.com/${repo}/commit/${commit})`,
+        sha: commit,
+        url: `https://github.com/${repo}/commit/${commit}`,
+      },
+      pull: {
+        markdownLink: `[#${pull}](https://github.com/${repo}/pull/${pull})`,
+        number: pull,
+        url: `https://github.com/${repo}/pull/${pull}`,
+      },
     };
-  },
-  async getInfoFromPullRequest({ pull, repo }) {
-    const { commit, user } = data;
-    const links = {
-      commit: `[\`${commit}\`](https://github.com/${repo}/commit/${commit})`,
-      pull: `[#${pull}](https://github.com/${repo}/pull/${pull})`,
-      user: `[@${user}](https://github.com/${user})`,
-    };
-    return {
-      commit,
-      links,
-      user,
-    };
-  },
-}));
+  };
+  return {
+    async getCommitInfo({ repo }) {
+      return toInfo(repo);
+    },
+    async getPullRequestInfo({ repo }) {
+      return toInfo(repo);
+    },
+  };
+});
 
 const getChangeset = (
   content: string,
@@ -78,11 +80,11 @@ describe('changelog', () => {
       {
         changesets: ['fake-id'],
         dir: '/fake/path',
-        name: '@hey-api/openapi-ts',
+        name: '@hey-api/hey-api',
         newVersion: '0.0.2',
         oldVersion: '0.0.1',
         packageJson: {
-          name: '@hey-api/openapi-ts',
+          name: '@hey-api/hey-api',
           version: '0.0.1',
         },
         type: 'patch',
@@ -93,7 +95,7 @@ describe('changelog', () => {
       repo: 'org/repo',
     });
 
-    expect(line).toEqual('### Updated Dependencies:\n  - @hey-api/openapi-ts@0.0.2');
+    expect(line).toEqual('### Updated Dependencies:\n  - @hey-api/hey-api@0.0.2');
   });
 
   it('formats regular release lines', async () => {
@@ -118,7 +120,7 @@ describe('changelog', () => {
         ...getChangeset(['author: @one', 'author: @two'].join('\n'), data.commit),
       ),
     ).toEqual(
-      `\n- something ([#1613](https://github.com/hey-api/openapi-ts/pull/1613)) ([\`a085003\`](https://github.com/hey-api/openapi-ts/commit/a085003)) by [@one](https://github.com/one), [@two](https://github.com/two)`,
+      `\n- something ([#1613](https://github.com/hey-api/hey-api/pull/1613)) ([\`a085003\`](https://github.com/hey-api/hey-api/commit/a085003)) by [@one](https://github.com/one), [@two](https://github.com/two)`,
     );
   });
 
@@ -149,11 +151,11 @@ describe('changelog', () => {
       summary,
     };
     const line = await changelog.getReleaseLine(changeset, 'minor', {
-      repo: 'hey-api/openapi-ts',
+      repo: 'hey-api/hey-api',
     });
     // Metadata should be on the first line
     expect(line).toMatch(
-      /^\n- refactor\(config\): replace `off` with null to disable options \(\[#1613\]\(https:\/\/github.com\/hey-api\/openapi-ts\/pull\/1613\)\) \(\[`fcdd73b`\]\(https:\/\/github.com\/hey-api\/openapi-ts\/commit\/fcdd73b816d74babf47e6a1f46032f5b8ebb4b48\)\) by \[@someone\]\(https:\/\/github.com\/someone\)/,
+      /^\n- refactor\(config\): replace `off` with null to disable options \(\[#1613\]\(https:\/\/github.com\/hey-api\/hey-api\/pull\/1613\)\) \(\[`fcdd73b`\]\(https:\/\/github.com\/hey-api\/hey-api\/commit\/fcdd73b816d74babf47e6a1f46032f5b8ebb4b48\)\) by \[@someone\]\(https:\/\/github.com\/someone\)/,
     );
     // Should not contain quadruple backticks
     expect(line).not.toContain('````');
@@ -191,7 +193,7 @@ describe('changelog', () => {
       summary,
     };
     const line = await changelog.getReleaseLine(changeset, 'minor', {
-      repo: 'hey-api/openapi-ts',
+      repo: 'hey-api/hey-api',
     });
     expect(line).toContain('```js\nconsole.log(1);\n```');
     expect(line).toContain('```ts\nconsole.log(2);\n```');
@@ -205,7 +207,7 @@ describe('changelog', () => {
           ...getChangeset(`${keyword}: ${kind === 'with @' ? '@' : ''}other`, data.commit),
         ),
       ).toEqual(
-        `\n- something ([#1613](https://github.com/hey-api/openapi-ts/pull/1613)) ([\`a085003\`](https://github.com/hey-api/openapi-ts/commit/a085003)) by [@other](https://github.com/other)`,
+        `\n- something ([#1613](https://github.com/hey-api/hey-api/pull/1613)) ([\`a085003\`](https://github.com/hey-api/hey-api/commit/a085003)) by [@other](https://github.com/other)`,
       );
     });
   });
@@ -223,7 +225,7 @@ describe('changelog', () => {
               ),
             ),
           ).toEqual(
-            `\n- something ([#1613](https://github.com/hey-api/openapi-ts/pull/1613)) ([\`a085003\`](https://github.com/hey-api/openapi-ts/commit/a085003)) by [@someone](https://github.com/someone)`,
+            `\n- something ([#1613](https://github.com/hey-api/hey-api/pull/1613)) ([\`a085003\`](https://github.com/hey-api/hey-api/commit/a085003)) by [@someone](https://github.com/someone)`,
           );
         });
       });
@@ -234,7 +236,7 @@ describe('changelog', () => {
             ...getChangeset(`commit: ${data.commit}`, commitFromChangeset),
           ),
         ).toEqual(
-          `\n- something ([#1613](https://github.com/hey-api/openapi-ts/pull/1613)) ([\`a085003\`](https://github.com/hey-api/openapi-ts/commit/a085003)) by [@someone](https://github.com/someone)`,
+          `\n- something ([#1613](https://github.com/hey-api/hey-api/pull/1613)) ([\`a085003\`](https://github.com/hey-api/hey-api/commit/a085003)) by [@someone](https://github.com/someone)`,
         );
       });
     },
