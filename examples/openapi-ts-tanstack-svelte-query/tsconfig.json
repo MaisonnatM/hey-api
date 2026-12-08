@@ -12,6 +12,5 @@
     "strict": true,
     "types": ["$app/types", "vitest/globals"]
   },
-  "include": ["src", "test", "*"],
-  "exclude": ["src/service-worker"]
+  "include": ["src", "*"]
 }
