@@ -1,5 +1,16 @@
 # @hey-api/vite-plugin
 
+## 0.4.0
+
+### Minor Changes
+
+- **release**: first stable `@maisonnatm/*` release; each fork release opens the minor after upstream's latest `@hey-api/*` release ([#22](https://github.com/MaisonnatM/hey-api/pull/22)) ([`6586f8c`](https://github.com/MaisonnatM/hey-api/commit/6586f8c2a0efd1dc149954ef3e66d1446aa99e10)) by [@MaisonnatM](https://github.com/MaisonnatM)
+
+### Patch Changes
+
+### Updated Dependencies:
+  - @hey-api/openapi-ts@0.100.0
+
 ## 0.3.2
 
 ### Patch Changes

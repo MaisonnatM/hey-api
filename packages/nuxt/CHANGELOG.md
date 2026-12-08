@@ -1,5 +1,12 @@
 # @hey-api/nuxt
 
+## 0.3.0
+
+### Minor Changes
+
+- **release**: first stable `@maisonnatm/*` release; each fork release opens the minor after upstream's latest `@hey-api/*` release ([#22](https://github.com/MaisonnatM/hey-api/pull/22)) ([`6586f8c`](https://github.com/MaisonnatM/hey-api/commit/6586f8c2a0efd1dc149954ef3e66d1446aa99e10)) by [@MaisonnatM](https://github.com/MaisonnatM)
+- **build**: build with `@nuxt/module-builder` 1 and `@nuxt/schema` 4; the package now ships ESM only (`dist/module.mjs`, `dist/types.d.mts`) ([#9](https://github.com/MaisonnatM/hey-api/pull/9)) ([`7b726f1`](https://github.com/MaisonnatM/hey-api/commit/7b726f10a3eaf6ba00fc39ff8aac921b27a006e6)) by [@MaisonnatM](https://github.com/MaisonnatM)
+
 ## 0.2.1
 
 ### Patch Changes

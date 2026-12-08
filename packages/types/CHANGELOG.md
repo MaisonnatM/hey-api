@@ -1,5 +1,11 @@
 # @hey-api/types
 
+## 0.2.0
+
+### Minor Changes
+
+- **release**: first stable `@maisonnatm/*` release; each fork release opens the minor after upstream's latest `@hey-api/*` release ([#22](https://github.com/MaisonnatM/hey-api/pull/22)) ([`6586f8c`](https://github.com/MaisonnatM/hey-api/commit/6586f8c2a0efd1dc149954ef3e66d1446aa99e10)) by [@MaisonnatM](https://github.com/MaisonnatM)
+
 ## 0.1.4
 
 ### Patch Changes

@@ -1,5 +1,17 @@
 # @hey-api/json-schema-ref-parser
 
+## 1.5.0
+
+### Minor Changes
+
+- **release**: first stable `@maisonnatm/*` release; each fork release opens the minor after upstream's latest `@hey-api/*` release ([#22](https://github.com/MaisonnatM/hey-api/pull/22)) ([`6586f8c`](https://github.com/MaisonnatM/hey-api/commit/6586f8c2a0efd1dc149954ef3e66d1446aa99e10)) by [@MaisonnatM](https://github.com/MaisonnatM)
+
+### Patch Changes
+
+- **bundler**: fix: merge multiple Swagger 2.0 definitions ([`28b702f`](https://github.com/MaisonnatM/hey-api/commit/28b702f4cac19590197a07f318a08370c8243486)) by [@mrlubos](https://github.com/mrlubos)
+- **merge**: fix: use synthetic root path ([`2953324`](https://github.com/MaisonnatM/hey-api/commit/2953324c30830a424022da7ff7d2e5bd73d9a9c5)) by [@mrlubos](https://github.com/mrlubos)
+- **fix**: bump js-yaml to 5.3.0 to resolve GHSA-724g-mxrg-4qvm ([`d6ba11f`](https://github.com/MaisonnatM/hey-api/commit/d6ba11fd9ae4f2b707454940121056fdb505235c)) by [@samjoffe](https://github.com/samjoffe)
+
 ## 1.4.4
 
 ### Patch Changes

@@ -1,5 +1,23 @@
 # @hey-api/openapi-python
 
+## 0.1.0
+
+### Minor Changes
+
+- **release**: first stable `@maisonnatm/*` release; each fork release opens the minor after upstream's latest `@hey-api/*` release ([#22](https://github.com/MaisonnatM/hey-api/pull/22)) ([`6586f8c`](https://github.com/MaisonnatM/hey-api/commit/6586f8c2a0efd1dc149954ef3e66d1446aa99e10)) by [@MaisonnatM](https://github.com/MaisonnatM)
+
+### Patch Changes
+
+- **dependencies**: remove ansi-colors and color-support ([`88c346f`](https://github.com/MaisonnatM/hey-api/commit/88c346fc7de4a5f9b6d22481018c8082e6dc2fad)) by [@Norbiros](https://github.com/Norbiros)
+- **config**: expose `output.printer` options ([`cb7e283`](https://github.com/MaisonnatM/hey-api/commit/cb7e283a1c87f32e16639e1d295ed4e7aa1df1a2)) by [@mrlubos](https://github.com/mrlubos)
+### Updated Dependencies:
+  - @hey-api/codegen-core@0.10.0
+  - @hey-api/codegen-cli@0.1.0
+  - @hey-api/shared@0.6.0
+  - @hey-api/json-schema-ref-parser@1.5.0
+  - @hey-api/spec-types@0.3.0
+  - @hey-api/types@0.2.0
+
 ## 0.0.24
 
 ### Patch Changes
