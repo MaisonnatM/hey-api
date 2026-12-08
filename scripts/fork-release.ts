@@ -63,7 +63,7 @@ function isBelow(version: string, floor: string): boolean {
 
 /**
  * Lowest version a fork release may take: the minor after upstream's latest, `0.99.0` → `0.100.0`,
- * so the fork never releases into a minor line upstream has reached.
+ * so each fork release opens a minor line upstream had not reached when it was versioned.
  */
 export function forkFloor(upstreamVersion: string): string {
   const [major, minor] = parseVersion(upstreamVersion);
@@ -168,13 +168,14 @@ function run(command: string, args: ReadonlyArray<string>, env: NodeJS.ProcessEn
   }
 }
 
-async function upstreamLatest(name: string): Promise<string | undefined> {
-  const response = await fetch(`${UPSTREAM_REGISTRY}/${name}/latest`);
+/** The version `versionOrTag` names for `name` on npm, or `undefined` when npm has none. */
+async function npmVersion(name: string, versionOrTag: string): Promise<string | undefined> {
+  const response = await fetch(`${UPSTREAM_REGISTRY}/${name}/${versionOrTag}`);
   if (response.status === 404) {
     return undefined;
   }
   if (!response.ok) {
-    throw new Error(`${name}: ${UPSTREAM_REGISTRY} answered ${response.status}`);
+    throw new Error(`${name}@${versionOrTag}: ${UPSTREAM_REGISTRY} answered ${response.status}`);
   }
   const { version } = (await response.json()) as { version: string };
   return version;
@@ -182,20 +183,17 @@ async function upstreamLatest(name: string): Promise<string | undefined> {
 
 /**
  * Runs `changeset version` with each released fork package raised to at least the minor after
- * upstream's latest npm release, so a fork version never names an upstream release.
+ * upstream's latest npm release.
  */
 async function versionForkPackages(): Promise<void> {
   const packages = readForkPackages();
   const { releases } = await getReleasePlan(ROOT_DIR);
   const planned = releases.filter(({ name, type }) => type !== 'none' && packages.has(name));
-  const floors = new Map<string, string>();
-  await Promise.all(
-    planned.map(async ({ name }) => {
-      const upstream = await upstreamLatest(name);
-      if (upstream) {
-        floors.set(name, forkFloor(upstream));
-      }
-    }),
+  const upstream = await Promise.all(
+    planned.map(async ({ name }) => [name, await npmVersion(name, 'latest')] as const),
+  );
+  const floors = new Map(
+    upstream.flatMap(([name, version]) => (version ? [[name, forkFloor(version)] as const] : [])),
   );
   const bases = floorBaseVersions(planned, floors);
   for (const { file, manifest } of packages.values()) {
@@ -204,24 +202,27 @@ async function versionForkPackages(): Promise<void> {
       writeManifest({ file, manifest: { ...manifest, version: base } });
     }
   }
-
   run('pnpm', ['changeset', 'version']);
-
-  for (const { manifest } of readForkPackages().values()) {
-    const floor = floors.get(manifest.name);
-    if (floor && isBelow(manifest.version, floor)) {
-      throw new Error(
-        `${manifest.name}@${manifest.version} is below upstream's next minor ${floor}`,
-      );
-    }
-    if (floor) {
-      process.stdout.write(`${manifest.name}@${manifest.version}\n`);
-    }
-  }
 }
 
-function renameForkPackages(): void {
-  const packages = [...readForkPackages().values()];
+/**
+ * Versions upstream released that the fork has not, such as a version a sync took from upstream.
+ * Versions the fork already published are left to `changeset publish`, which skips them.
+ */
+async function upstreamTakenVersions(packages: ReadonlyArray<PackageFile>): Promise<Array<string>> {
+  const taken = await Promise.all(
+    packages.map(async ({ manifest: { name, version } }) => {
+      const [upstream, fork] = await Promise.all([
+        npmVersion(name, version),
+        npmVersion(forkName(name), version),
+      ]);
+      return upstream && !fork ? [`${name}@${version}`] : [];
+    }),
+  );
+  return taken.flat();
+}
+
+function renameForkPackages(packages: ReadonlyArray<PackageFile>): void {
   const versions = new Map(packages.map(({ manifest }) => [manifest.name, manifest.version]));
   for (const { file, manifest } of packages) {
     const renamed = renameManifest(manifest, versions);
@@ -230,9 +231,16 @@ function renameForkPackages(): void {
   }
 }
 
-function publishForkPackages(): void {
+async function publishForkPackages(): Promise<void> {
+  const packages = [...readForkPackages().values()];
+  const taken = await upstreamTakenVersions(packages);
+  if (taken.length) {
+    throw new Error(
+      `Upstream already released ${taken.join(', ')}; add a changeset and run fork-release.ts version`,
+    );
+  }
   run('pnpm', ['tb', `${UPSTREAM_SCOPE}**`]);
-  renameForkPackages();
+  renameForkPackages(packages);
   run('pnpm', ['changeset', 'publish'], {
     // renamed manifests no longer match the lockfile; packages were built above
     pnpm_config_ignore_scripts: 'true',
@@ -246,7 +254,7 @@ async function main([command]: Array<string>): Promise<void> {
     return;
   }
   if (command === 'publish') {
-    publishForkPackages();
+    await publishForkPackages();
     return;
   }
   throw new Error('Usage: fork-release.ts version | fork-release.ts publish');

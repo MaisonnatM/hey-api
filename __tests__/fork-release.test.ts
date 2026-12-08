@@ -1,3 +1,8 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+
+import { getReleasePlan } from '@changesets/get-release-plan';
 import { describe, expect, it } from 'vitest';
 
 import { floorBaseVersions, forkFloor, renameManifest } from '../scripts/fork-release';
@@ -54,6 +59,34 @@ describe('fork release', () => {
       );
 
       expect(bases).toEqual(new Map());
+    });
+
+    it('relies on changesets bumping a floor base to the floor, and a major past it', async () => {
+      const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fork-floor-'));
+      const write = (file: string, content: string) => {
+        fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true });
+        fs.writeFileSync(path.join(root, file), content);
+      };
+      try {
+        write('package.json', JSON.stringify({ name: 'root', private: true }));
+        write('pnpm-workspace.yaml', "packages: ['packages/*']\n");
+        write('.changeset/config.json', JSON.stringify({ baseBranch: 'main', changelog: false }));
+        for (const type of ['major', 'minor', 'patch']) {
+          write(
+            `packages/${type}/package.json`,
+            JSON.stringify({ name: type, version: '0.100.0-0' }),
+          );
+          write(`.changeset/${type}.md`, `---\n'${type}': ${type}\n---\n\n${type}\n`);
+        }
+
+        const { releases } = await getReleasePlan(root);
+
+        expect(
+          Object.fromEntries(releases.map(({ name, newVersion }) => [name, newVersion])),
+        ).toEqual({ major: '1.0.0', minor: '0.100.0', patch: '0.100.0' });
+      } finally {
+        fs.rmSync(root, { force: true, recursive: true });
+      }
     });
   });
 

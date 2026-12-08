@@ -11,4 +11,4 @@
 '@hey-api/vite-plugin': minor
 ---
 
-**release**: first stable `@maisonnatm/*` release; fork versions continue one minor above upstream `@hey-api/*` and never reuse an upstream minor line
+**release**: first stable `@maisonnatm/*` release; each fork release opens the minor after upstream's latest `@hey-api/*` release
