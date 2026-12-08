@@ -1,6 +1,7 @@
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { setTimeout as sleep } from 'node:timers/promises';
 
 import { getReleasePlan } from '@changesets/get-release-plan';
 
@@ -13,6 +14,8 @@ const FORK_REPOSITORY_URL = 'git+https://github.com/MaisonnatM/hey-api.git';
 const ROOT_DIR = path.resolve(import.meta.dirname, '..');
 const PACKAGES_DIR = path.join(ROOT_DIR, 'packages');
 const ALIASED_FIELDS = ['dependencies', 'devDependencies', 'optionalDependencies'] as const;
+const REGISTRY_POLL_MS = 10_000;
+const REGISTRY_TIMEOUT_MS = 20 * 60_000;
 
 type Dependencies = Record<string, string>;
 
@@ -224,6 +227,40 @@ async function upstreamTakenVersions(packages: ReadonlyArray<PackageFile>): Prom
   return taken.flat();
 }
 
+/**
+ * `changeset publish` reports success once npm accepts the upload; npm lists the version later.
+ */
+export async function waitForRegistry(
+  releases: ReadonlyArray<Pick<PackageManifest, 'name' | 'version'>>,
+  {
+    intervalMs = REGISTRY_POLL_MS,
+    lookup = npmVersion,
+    timeoutMs = REGISTRY_TIMEOUT_MS,
+  }: {
+    intervalMs?: number;
+    lookup?: (name: string, version: string) => Promise<string | undefined>;
+    timeoutMs?: number;
+  } = {},
+): Promise<void> {
+  const deadline = Date.now() + timeoutMs;
+  let pending = releases;
+  for (;;) {
+    const listed = await Promise.all(
+      pending.map(({ name, version }) => lookup(name, version).catch(() => undefined)),
+    );
+    pending = pending.filter((_, index) => !listed[index]);
+    if (!pending.length) {
+      return;
+    }
+    const missing = pending.map(({ name, version }) => `${name}@${version}`).join(', ');
+    if (Date.now() >= deadline) {
+      throw new Error(`npm still does not list ${missing} after changeset publish`);
+    }
+    process.stdout.write(`Waiting for npm to list ${missing}\n`);
+    await sleep(intervalMs);
+  }
+}
+
 function renameForkPackages(packages: ReadonlyArray<PackageFile>): void {
   const versions = new Map(packages.map(({ manifest }) => [manifest.name, manifest.version]));
   for (const { file, manifest } of packages) {
@@ -248,6 +285,9 @@ async function publishForkPackages(): Promise<void> {
     pnpm_config_ignore_scripts: 'true',
     pnpm_config_verify_deps_before_run: 'false',
   });
+  await waitForRegistry(
+    packages.map(({ manifest }) => ({ name: forkName(manifest.name), version: manifest.version })),
+  );
 }
 
 async function main([command]: Array<string>): Promise<void> {
