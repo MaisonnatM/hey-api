@@ -65,7 +65,8 @@
     "@hey-api/openapi-ts": "workspace:*",
     "@nuxt/module-builder": "0.8.4",
     "@nuxt/schema": "3.21.11",
-    "@nuxt/test-utils": "4.4.0"
+    "@nuxt/test-utils": "4.4.0",
+    "typescript": "6.0.3"
   },
   "peerDependencies": {
     "@hey-api/openapi-ts": "<2",
