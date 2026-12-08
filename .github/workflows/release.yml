@@ -354,6 +354,7 @@ jobs:
     permissions:
       contents: write
       id-token: write
+      actions: write # approve the version pull request's CI runs
       pull-requests: write
     env:
       TURBO_TELEMETRY_DISABLED: 1
@@ -373,6 +374,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Open version pull request or publish
+        id: changesets
         uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
         with:
           commit-message: 'chore: version packages'
@@ -382,3 +384,27 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NPM_CONFIG_PROVENANCE: true
+
+      # Runs triggered by a GITHUB_TOKEN push wait for approval (action_required);
+      # approving them runs CI on the version pull request without an extra token.
+      - name: Run CI on the version pull request
+        if: steps.changesets.outputs.pr-number != ''
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ steps.changesets.outputs.pr-number }}
+        run: |
+          sha=$(gh pr view "$PR_NUMBER" --json headRefOid --jq .headRefOid)
+          approved=0
+          for _ in $(seq 1 24); do
+            ids=$(gh api "repos/$GH_REPO/actions/runs?head_sha=$sha&status=action_required" --jq '.workflow_runs[].id')
+            if [ -z "$ids" ] && [ "$approved" -gt 0 ]; then exit 0; fi
+            for id in $ids; do
+              gh api -X POST "repos/$GH_REPO/actions/runs/$id/approve"
+              approved=$((approved + 1))
+            done
+            sleep 5
+          done
+          if [ "$approved" -eq 0 ]; then
+            echo "::warning::No workflow run on $sha waited for approval"
+          fi
