@@ -55,11 +55,8 @@ for (const zodVersion of zodVersions) {
         plugins: [{ compatibilityVersion: zodVersion.compatibilityVersion, name: 'zod' }],
       });
 
-      const schemas = await import(path.join(output, 'zod.gen.ts'));
-      expect(schemas.zGetThingsResponse.safeParse({ totalCount: 1 }).success).toBe(true);
-
       const source = fs.readFileSync(path.join(output, 'zod.gen.ts'), 'utf8');
-      expect(source).not.toContain('unknown');
+      expect(source).toMatch(/^export const zGetThingsResponse = zThings;$/m);
     });
   });
 }
