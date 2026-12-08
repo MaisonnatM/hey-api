@@ -2,6 +2,7 @@ import { $ } from '../../../../ts-dsl';
 import { identifiers } from '../../constants';
 import type { IntersectionResolverContext } from '../../resolvers';
 import type { Chain } from '../../shared/chain';
+import { intersectionChain } from '../../shared/intersection';
 import type { ZodResult } from '../../shared/types';
 
 function baseNode(ctx: IntersectionResolverContext): Chain {
@@ -12,29 +13,12 @@ function baseNode(ctx: IntersectionResolverContext): Chain {
     return $(z).attr(identifiers.never).call();
   }
 
-  const firstSchema = schemas[0];
-
-  if (
-    firstSchema?.logicalOperator === 'or' ||
-    (firstSchema?.type && firstSchema.type !== 'object')
-  ) {
-    return $(z)
-      .attr(identifiers.intersection)
-      .call(...childResults.map((result) => result.chain));
-  }
-
-  let chain = childResults[0]!.chain;
-  childResults.slice(1).forEach((item) => {
-    chain = chain
-      .attr(identifiers.and)
-      .call(
-        item.meta.hasLazy
-          ? $(z).attr(identifiers.lazy).call($.func().do(item.chain.return()))
-          : item.chain,
-      );
+  return intersectionChain({
+    firstSchema: schemas[0],
+    members: childResults,
+    plugin: ctx.plugin,
+    shouldWrapLazy: (member) => member.meta.hasLazy && !member.meta.isLazy,
   });
-
-  return chain;
 }
 
 function intersectionResolver(ctx: IntersectionResolverContext): Chain {

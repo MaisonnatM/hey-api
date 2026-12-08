@@ -22,6 +22,14 @@ for (const zodVersion of zodVersions) {
     const scenarios = [
       {
         config: createConfig({
+          input: 'all-of-one-of-chain.yaml',
+          output: 'all-of-one-of-chain',
+        }),
+        description:
+          'chains intersections when allOf has more than two members and the first is oneOf',
+      },
+      {
+        config: createConfig({
           input: 'array-items-one-of-length-1.yaml',
           output: 'array-items-one-of-length-1',
         }),
@@ -84,6 +92,23 @@ for (const zodVersion of zodVersions) {
           );
         }),
       );
+    });
+
+    it('never passes more than two arguments to z.intersection()', async () => {
+      const config = createConfig({
+        input: 'all-of-one-of-chain.yaml',
+        output: 'all-of-one-of-chain-args',
+      });
+      await createClient(config);
+
+      const fileContent = fs.readFileSync(path.join(config.output, 'zod.gen.ts'), 'utf-8');
+      for (const name of ['zMyArray', 'zMySchema', 'zMyString']) {
+        const declaration = fileContent.match(new RegExp(`export const ${name} = [^;]*;`))![0];
+        // members after the second must be chained, not passed as extra arguments
+        expect(declaration).toMatch(
+          zodVersion.folder === 'mini' ? /z\.intersection\(\s*z\.intersection\(/ : /\.and\(/,
+        );
+      }
     });
   });
 }

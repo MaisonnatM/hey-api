@@ -33,10 +33,14 @@ function baseNode(ctx: ArrayResolverContext): Chain {
     );
 
     if (normalizedSchema.logicalOperator === 'and') {
+      // z.intersection() accepts exactly two arguments, so nest the remaining members
       return arrayFn.call(
-        $(z)
-          .attr(identifiers.intersection)
-          .call(...itemExpressions),
+        itemExpressions
+          .slice(1)
+          .reduce<Chain>(
+            (chain, item) => $(z).attr(identifiers.intersection).call(chain, item),
+            itemExpressions[0]!,
+          ),
       );
     } else {
       return arrayFn.call(

@@ -4,6 +4,7 @@ import { $ } from '../../../../ts-dsl';
 import { identifiers } from '../../constants';
 import type { ArrayResolverContext } from '../../resolvers';
 import type { Chain, ChainResult } from '../../shared/chain';
+import { intersectionChain } from '../../shared/intersection';
 import type { CompositeHandlerResult, ZodResult } from '../../shared/types';
 import { unknownToAst } from './unknown';
 
@@ -28,35 +29,25 @@ function baseNode(ctx: ArrayResolverContext): Chain {
   }
 
   if (childResults.length > 1) {
-    const itemExpressions: Array<Chain> = childResults.map(
-      (result) => applyModifiers(result, { optional: false }).chain,
-    );
+    const itemResults: Array<ZodResult> = childResults.map((result) => ({
+      ...result,
+      chain: applyModifiers(result, { optional: false }).chain,
+    }));
 
-    const firstSchema = normalizedSchema.items[0];
     if (normalizedSchema.logicalOperator === 'and') {
-      let intersectionExpression: Chain;
-      if (
-        firstSchema?.logicalOperator === 'or' ||
-        (firstSchema?.type && firstSchema.type !== 'object')
-      ) {
-        intersectionExpression = $(z)
-          .attr(identifiers.intersection)
-          .call(...itemExpressions);
-      } else {
-        intersectionExpression = itemExpressions[0]!;
-        for (let i = 1; i < itemExpressions.length; i++) {
-          intersectionExpression = intersectionExpression
-            .attr(identifiers.and)
-            .call(itemExpressions[i]);
-        }
-      }
-
-      return arrayFn.call(intersectionExpression);
+      return arrayFn.call(
+        intersectionChain({
+          firstSchema: normalizedSchema.items[0],
+          members: itemResults,
+          plugin,
+          shouldWrapLazy: (member) => member.meta.hasLazy && !member.meta.isLazy,
+        }),
+      );
     } else {
       return arrayFn.call(
         $(z)
           .attr(identifiers.union)
-          .call($.array(...itemExpressions)),
+          .call($.array(...itemResults.map((result) => result.chain))),
       );
     }
   }

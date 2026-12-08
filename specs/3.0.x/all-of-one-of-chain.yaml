@@ -1,0 +1,56 @@
+openapi: 3.0.3
+info:
+  title: allOf with oneOf first member and more than two members
+  version: 1.0.0
+paths: {}
+components:
+  schemas:
+    Foo:
+      type: object
+      properties:
+        foo:
+          type: string
+    Bar:
+      type: object
+      properties:
+        bar:
+          type: number
+    MySchema:
+      allOf:
+        - oneOf:
+            - $ref: '#/components/schemas/Foo'
+            - $ref: '#/components/schemas/Bar'
+        - type: object
+          properties:
+            a:
+              type: string
+        - type: object
+          properties:
+            b:
+              type: string
+        - type: object
+          properties:
+            c:
+              type: boolean
+    MyArray:
+      type: array
+      items:
+        allOf:
+          - oneOf:
+              - $ref: '#/components/schemas/Foo'
+              - $ref: '#/components/schemas/Bar'
+          - type: object
+            properties:
+              a:
+                type: string
+          - type: object
+            properties:
+              b:
+                type: string
+    MyString:
+      allOf:
+        - type: string
+        - minLength: 1
+          type: string
+        - maxLength: 10
+          type: string
