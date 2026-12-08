@@ -1,13 +1,69 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "dependencyDashboardTitle": "Dependencies 📦",
+  "dependencyDashboard": {
+    "title": "Dependencies 📦"
+  },
   "extends": ["config:recommended"],
   "ignorePaths": ["**/node_modules/**"],
   "minimumReleaseAge": "3 days",
   "packageRules": [
     {
+      "groupName": "oxc",
+      "matchPackageNames": ["oxfmt", "oxlint"]
+    },
+    {
+      "groupName": "tsdown",
+      "matchPackageNames": ["tsdown", "@tsdown/**"]
+    },
+    {
+      "groupName": "vite",
+      "matchPackageNames": ["vite", "@vitejs/**"]
+    },
+    {
+      "groupName": "astro",
+      "matchPackageNames": ["astro", "@astrojs/**"]
+    },
+    {
+      "groupName": "changesets",
+      "matchPackageNames": ["@changesets/**"]
+    },
+    {
+      "groupName": "type definitions",
+      "matchPackageNames": ["@types/**"]
+    },
+    {
+      "groupName": "github actions",
+      "matchManagers": ["github-actions"]
+    },
+    {
+      "matchPackageNames": ["typescript"],
+      "matchFileNames": [
+        "web/package.json",
+        "packages/nuxt/package.json",
+        "examples/openapi-ts-angular/package.json",
+        "examples/openapi-ts-angular-common/package.json",
+        "examples/openapi-ts-tanstack-angular-query-experimental/package.json",
+        "examples/openapi-ts-tanstack-svelte-query/package.json",
+        "examples/openapi-ts-ofetch/package.json",
+        "examples/openapi-ts-pinia-colada/package.json",
+        "examples/openapi-ts-tanstack-vue-query/package.json"
+      ],
+      "allowedVersions": "<7.0.0"
+    },
+    {
       "matchPackageNames": ["zod"],
       "matchFileNames": ["packages/openapi-ts-tests/zod/v3/**"],
+      "allowedVersions": "<4.0.0"
+    },
+    {
+      "matchPackageNames": ["@tanstack/**"],
+      "matchFileNames": ["packages/openapi-ts-tests/tanstack-query/v5/**"],
+      "matchCurrentVersion": "<6.0.0",
+      "allowedVersions": "<6.0.0"
+    },
+    {
+      "matchPackageNames": ["nuxt"],
+      "matchFileNames": ["packages/openapi-ts/package.json"],
       "allowedVersions": "<4.0.0"
     }
   ],
