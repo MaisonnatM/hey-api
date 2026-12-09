@@ -4,11 +4,7 @@ on:
   push:
     branches:
       - main
-    paths-ignore:
-      - web/**
   pull_request:
-    paths-ignore:
-      - web/**
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -16,7 +12,7 @@ concurrency:
 
 jobs:
   upload:
-    name: Upload
+    name: Coverage
     runs-on: ubuntu-latest
     env:
       TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
