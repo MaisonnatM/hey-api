@@ -1,90 +1,12 @@
 import { definePluginConfig } from '@hey-api/shared';
 
 import { handler } from '../../@tanstack/query-core/plugin';
+import { angularQueryConfig } from '../angular-query/config';
 import { tanStackQueryImports } from '../query-core/imports';
-import type { TanStackAngularQueryPlugin } from './types';
+import type { TanStackAngularQueryExperimentalPlugin } from './types';
 
-const defaultMeta = (): Record<string, unknown> => ({});
-
-export const defaultConfig: TanStackAngularQueryPlugin['Config'] = {
-  config: {
-    $cascade: ['case'],
-    case: 'camelCase',
-    comments: true,
-    getQueryData: {
-      $coerceAny: ({ type, value }) => ({
-        enabled: Boolean(value),
-        ...(type === 'string' || type === 'function' ? { name: value } : {}),
-      }),
-      enabled: false,
-      name: '{{name}}GetQueryData',
-    },
-    includeInEntry: false,
-    infiniteQueryKeys: {
-      $coerceAny: ({ type, value }) => ({
-        enabled: Boolean(value),
-        ...(type === 'string' || type === 'function' ? { name: value } : {}),
-      }),
-      enabled: true,
-      name: '{{name}}InfiniteQueryKey',
-      tags: false,
-    },
-    infiniteQueryOptions: {
-      $coerceAny: ({ type, value }) => ({
-        enabled: Boolean(value),
-        ...(type === 'string' || type === 'function' ? { name: value } : {}),
-      }),
-      enabled: true,
-      meta: defaultMeta,
-      name: '{{name}}InfiniteOptions',
-    },
-    mutationKeys: {
-      $coerceAny: ({ type, value }) => ({
-        enabled: Boolean(value),
-        ...(type === 'string' || type === 'function' ? { name: value } : {}),
-      }),
-      enabled: false,
-      name: '{{name}}MutationKey',
-      tags: false,
-    },
-    mutationOptions: {
-      $coerceAny: ({ type, value }) => ({
-        enabled: Boolean(value),
-        ...(type === 'string' || type === 'function' ? { name: value } : {}),
-      }),
-      enabled: true,
-      exported: true,
-      meta: defaultMeta,
-      name: '{{name}}Mutation',
-    },
-    queryKeys: {
-      $coerceAny: ({ type, value }) => ({
-        enabled: Boolean(value),
-        ...(type === 'string' || type === 'function' ? { name: value } : {}),
-      }),
-      enabled: true,
-      name: '{{name}}QueryKey',
-      tags: false,
-    },
-    queryOptions: {
-      $coerceAny: ({ type, value }) => ({
-        enabled: Boolean(value),
-        ...(type === 'string' || type === 'function' ? { name: value } : {}),
-      }),
-      enabled: true,
-      exported: true,
-      meta: defaultMeta,
-      name: '{{name}}Options',
-    },
-    setQueryData: {
-      $coerceAny: ({ type, value }) => ({
-        enabled: Boolean(value),
-        ...(type === 'string' || type === 'function' ? { name: value } : {}),
-      }),
-      enabled: false,
-      name: '{{name}}SetQueryData',
-    },
-  },
+export const defaultConfig: TanStackAngularQueryExperimentalPlugin['Config'] = {
+  config: angularQueryConfig,
   dependencies: ['@hey-api/sdk', '@hey-api/typescript'],
   handler,
   imports: tanStackQueryImports,
@@ -98,5 +20,7 @@ export const defaultConfig: TanStackAngularQueryPlugin['Config'] = {
 
 /**
  * Type helper for `@tanstack/angular-query-experimental` plugin, returns {@link Plugin.Config} object
+ *
+ * @deprecated `@tanstack/angular-query-experimental` is deprecated on npm. Use the `@tanstack/angular-query` plugin.
  */
 export const defineConfig = definePluginConfig(defaultConfig);

@@ -349,7 +349,7 @@ These plugins help reduce boilerplate associated with third-party dependencies. 
 - [`@hey-api/transformers`](https://heyapi.dev/docs/openapi/typescript/plugins/transformers)
 - [`@hey-api/typescript`](https://heyapi.dev/docs/openapi/typescript/plugins/typescript)
 - [`@pinia/colada`](https://heyapi.dev/docs/openapi/typescript/plugins/pinia-colada)
-- [`@tanstack/angular-query-experimental`](https://heyapi.dev/docs/openapi/typescript/plugins/tanstack-query)
+- [`@tanstack/angular-query`](https://heyapi.dev/docs/openapi/typescript/plugins/tanstack-query)
 - [`@tanstack/preact-query`](https://heyapi.dev/docs/openapi/typescript/plugins/tanstack-query)
 - [`@tanstack/react-query`](https://heyapi.dev/docs/openapi/typescript/plugins/tanstack-query)
 - [`@tanstack/solid-query`](https://heyapi.dev/docs/openapi/typescript/plugins/tanstack-query)

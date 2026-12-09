@@ -2,7 +2,7 @@ import { provideHttpClient, withFetch } from '@angular/common/http';
 import type { ApplicationConfig } from '@angular/core';
 import { provideZoneChangeDetection } from '@angular/core';
 import { provideRouter } from '@angular/router';
-import { provideTanStackQuery, QueryClient } from '@tanstack/angular-query-experimental';
+import { provideTanStackQuery, QueryClient } from '@tanstack/angular-query';
 
 import { client } from '../client/client.gen';
 import { provideHeyApiClient } from '../client/client/client.gen';
@@ -15,13 +15,14 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(withFetch()),
     provideHeyApiClient(client),
     provideTanStackQuery(
-      new QueryClient({
-        defaultOptions: {
-          queries: {
-            retry: 0,
+      () =>
+        new QueryClient({
+          defaultOptions: {
+            queries: {
+              retry: 0,
+            },
           },
-        },
-      }),
+        }),
     ),
   ],
 };

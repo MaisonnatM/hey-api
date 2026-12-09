@@ -1,2 +1,2 @@
 export { defaultConfig, defineConfig } from './config';
-export type { TanStackAngularQueryPlugin } from './types';
+export type { TanStackAngularQueryExperimentalPlugin } from './types';

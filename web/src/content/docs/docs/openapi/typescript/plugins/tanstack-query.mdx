@@ -76,10 +76,12 @@ export default {
   output: 'src/client',
   plugins: [
     // ...other plugins
-    '@tanstack/angular-query-experimental',
+    '@tanstack/angular-query',
   ],
 };
 ```
+
+The `@tanstack/angular-query-experimental` plugin is deprecated, as is its npm package. To migrate, install `@tanstack/angular-query`, rename the plugin to `@tanstack/angular-query`, and pass a factory to `provideTanStackQuery(() => new QueryClient())`.
   </TabItem>
   <TabItem label="svelte">
 ```js {6} title="openapi-ts.config.ts"

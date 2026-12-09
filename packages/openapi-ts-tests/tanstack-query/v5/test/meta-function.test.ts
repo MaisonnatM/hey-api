@@ -41,8 +41,8 @@ describe('TanStack Query Meta Function Customization', () => {
     },
     {
       description: 'Angular Query',
-      name: '@tanstack/angular-query-experimental',
-      output: 'angular-query-experimental',
+      name: '@tanstack/angular-query',
+      output: 'angular-query',
     },
     {
       description: 'Preact Query',

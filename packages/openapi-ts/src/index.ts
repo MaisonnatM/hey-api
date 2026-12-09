@@ -67,7 +67,8 @@ declare module '@hey-api/shared' {
     '@hey-api/transformers': Plugins.HeyApiTransformers.Types['Types'];
     '@hey-api/typescript': Plugins.HeyApiTypeScript.Types['Types'];
     '@pinia/colada': Plugins.PiniaColada.Types['Types'];
-    '@tanstack/angular-query-experimental': Plugins.TanStackAngularQuery.Types['Types'];
+    '@tanstack/angular-query': Plugins.TanStackAngularQuery.Types['Types'];
+    '@tanstack/angular-query-experimental': Plugins.TanStackAngularQueryExperimental.Types['Types'];
     '@tanstack/preact-query': Plugins.TanStackPreactQuery.Types['Types'];
     '@tanstack/react-query': Plugins.TanStackReactQuery.Types['Types'];
     '@tanstack/solid-query': Plugins.TanStackSolidQuery.Types['Types'];
@@ -128,7 +129,8 @@ import type {
   HeyApiTypeScriptResolvers,
 } from './plugins/@hey-api/typescript';
 import type { PiniaColadaPlugin } from './plugins/@pinia/colada';
-import type { TanStackAngularQueryPlugin } from './plugins/@tanstack/angular-query-experimental';
+import type { TanStackAngularQueryPlugin } from './plugins/@tanstack/angular-query';
+import type { TanStackAngularQueryExperimentalPlugin } from './plugins/@tanstack/angular-query-experimental';
 import type { TanStackPreactQueryPlugin } from './plugins/@tanstack/preact-query';
 import type { TanStackReactQueryPlugin } from './plugins/@tanstack/react-query';
 import type { TanStackSolidQueryPlugin } from './plugins/@tanstack/solid-query';
@@ -295,6 +297,10 @@ export namespace Plugins {
 
   export namespace TanStackAngularQuery {
     export type Types = TanStackAngularQueryPlugin;
+  }
+
+  export namespace TanStackAngularQueryExperimental {
+    export type Types = TanStackAngularQueryExperimentalPlugin;
   }
 
   export namespace TanStackPreactQuery {

@@ -16,7 +16,13 @@ export const typescript = pluginHelper('@hey-api/typescript');
 export const angularCommon = pluginHelper('@angular/common');
 export const faker = pluginHelper('@faker-js/faker');
 export const piniaColada = pluginHelper('@pinia/colada');
-export const tanstackAngularQuery = pluginHelper('@tanstack/angular-query-experimental');
+export const tanstackAngularQuery = pluginHelper('@tanstack/angular-query');
+/**
+ * @deprecated `@tanstack/angular-query-experimental` is deprecated on npm. Use {@link tanstackAngularQuery}.
+ */
+export const tanstackAngularQueryExperimental = pluginHelper(
+  '@tanstack/angular-query-experimental',
+);
 export const tanstackPreactQuery = pluginHelper('@tanstack/preact-query');
 export const tanstackReactQuery = pluginHelper('@tanstack/react-query');
 export const tanstackSolidQuery = pluginHelper('@tanstack/solid-query');

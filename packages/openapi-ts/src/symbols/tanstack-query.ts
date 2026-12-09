@@ -2,6 +2,7 @@ import type { PluginInstance } from '@hey-api/shared';
 
 export function TANSTACK_QUERY(plugin: PluginInstance) {
   const mutationsType =
+    plugin.name === '@tanstack/angular-query' ||
     plugin.name === '@tanstack/angular-query-experimental' ||
     plugin.name === '@tanstack/svelte-query' ||
     plugin.name === '@tanstack/solid-query'
