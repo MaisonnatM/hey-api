@@ -8,6 +8,7 @@
   "minimumReleaseAge": "3 days",
   "packageRules": [
     {
+      "matchCurrentVersion": "!/^0/",
       "matchDepTypes": ["devDependencies"],
       "matchUpdateTypes": ["minor", "patch"],
       "automerge": true
@@ -78,8 +79,7 @@
     {
       "matchPackageNames": ["vue-router"],
       "matchFileNames": ["examples/openapi-ts-nuxt/package.json"],
-      "matchUpdateTypes": ["major"],
-      "enabled": false
+      "allowedVersions": "<5.0.0"
     }
   ],
   "platformAutomerge": true,
