@@ -191,8 +191,11 @@ jobs:
   main-status:
     name: Report main status
     needs: [setup, ci, executables]
-    if: always() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: always() && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    concurrency:
+      group: main-status
+      cancel-in-progress: false
     permissions:
       contents: read
       issues: write
@@ -202,7 +205,7 @@ jobs:
           FAILED: ${{ contains(needs.*.result, 'failure') }}
           GH_REPO: ${{ github.repository }}
           GH_TOKEN: ${{ github.token }}
-          GREEN: ${{ needs.setup.result == 'success' && needs.ci.result == 'success' && needs.executables.result == 'success' }}
+          GREEN: ${{ !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') && !contains(needs.*.result, 'skipped') }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           if [ "$(gh api "repos/$GH_REPO/commits/main" --jq .sha)" != "$GITHUB_SHA" ]; then
@@ -210,7 +213,7 @@ jobs:
             exit 0
           fi
           title='CI is failing on main'
-          issue=$(gh issue list --state open --search "\"$title\" in:title" --json number,title --jq "map(select(.title == \"$title\"))[0].number // empty")
+          issue=$(gh issue list --state open --author app/github-actions --search "\"$title\" in:title" --json number,title --jq "map(select(.title == \"$title\"))[0].number // empty")
           if [ "$FAILED" = true ]; then
             body="CI failed on main at $GITHUB_SHA ($GITHUB_EVENT_NAME run): $RUN_URL"
             if [ -n "$issue" ]; then
