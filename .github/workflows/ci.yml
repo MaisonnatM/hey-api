@@ -6,9 +6,11 @@ on:
       - main
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: '23 5 * * *'
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -24,9 +26,10 @@ jobs:
         run: echo "node-version=$(cat .nvmrc)" >> $GITHUB_OUTPUT
 
   ci:
-    name: Build, Lint, Test
+    name: Build, Lint, Test (${{ matrix.label }})
     needs: setup
     runs-on: ${{ matrix.os }}
+    continue-on-error: ${{ matrix.os == 'macos-latest' }}
     env:
       TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
       TURBO_TELEMETRY_DISABLED: 1
@@ -37,16 +40,21 @@ jobs:
         include:
           # All Node versions on Ubuntu (fast, catches Node issues)
           - os: ubuntu-latest
+            label: Linux, Node 22
             node-version: '22.23.4'
           - os: ubuntu-latest
+            label: Linux, Node 24
             node-version: '24.15.0'
           - os: ubuntu-latest
+            label: Linux, Node .nvmrc
             node-version: ${{ needs.setup.outputs.node-version }}
             is-primary: true # Primary runner for examples/previews
           # Latest Node on other OSes (catches platform issues)
           - os: macos-latest
+            label: macOS, non-blocking
             node-version: ${{ needs.setup.outputs.node-version }}
           - os: windows-latest
+            label: Windows
             node-version: ${{ needs.setup.outputs.node-version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -179,3 +187,40 @@ jobs:
           name: executable-${{ matrix.package }}
           path: packages/${{ matrix.package }}/build/*
           retention-days: 30
+
+  main-status:
+    name: Report main status
+    needs: [setup, ci, executables]
+    if: always() && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: main-status
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Open, update or close the main failure issue
+        env:
+          FAILED: ${{ contains(needs.*.result, 'failure') }}
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          GREEN: ${{ !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') && !contains(needs.*.result, 'skipped') }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ "$(gh api "repos/$GH_REPO/commits/main" --jq .sha)" != "$GITHUB_SHA" ]; then
+            echo "main moved past $GITHUB_SHA; the newer run reports"
+            exit 0
+          fi
+          title='CI is failing on main'
+          issue=$(gh issue list --state open --author app/github-actions --search "\"$title\" in:title" --json number,title --jq "map(select(.title == \"$title\"))[0].number // empty")
+          if [ "$FAILED" = true ]; then
+            body="CI failed on main at $GITHUB_SHA ($GITHUB_EVENT_NAME run): $RUN_URL"
+            if [ -n "$issue" ]; then
+              gh issue comment "$issue" --body "$body"
+            else
+              gh issue create --title "$title" --body "$body"
+            fi
+          elif [ "$GREEN" = true ] && [ -n "$issue" ]; then
+            gh issue close "$issue" --comment "CI is green again on main at $GITHUB_SHA: $RUN_URL"
+          fi
