@@ -1,5 +1,13 @@
 # @hey-api/openapi-ts
 
+## 0.101.0
+
+### Minor Changes
+
+- **plugin(@tanstack/angular-query)**: add `@tanstack/angular-query` plugin generating imports from `@tanstack/angular-query`, the successor of the deprecated `@tanstack/angular-query-experimental` package. The `tanstackAngularQuery` helper now points to it. The `@tanstack/angular-query-experimental` plugin still works and emits the old imports, but is deprecated; switch the plugin name in your config after installing `@tanstack/angular-query`. ([#36](https://github.com/MaisonnatM/hey-api/pull/36)) ([`46d530d`](https://github.com/MaisonnatM/hey-api/commit/46d530dc0f9e27d36869dabdac763eae7b30abcb)) by [@MaisonnatM](https://github.com/MaisonnatM)
+
+App code moves with TanStack's own migration: for example, `provideTanStackQuery` now takes a `QueryClient` factory.
+
 ## 0.100.1
 
 ### Patch Changes
