@@ -12,9 +12,15 @@ import type { TanStackQueryImports } from '../query-core/imports';
 export type UserConfig = Plugin.Name<'@tanstack/angular-query-experimental'> &
   Omit<AngularQueryUserConfig, 'name'>;
 
+/**
+ * @deprecated `@tanstack/angular-query-experimental` is deprecated on npm. Use the `@tanstack/angular-query` plugin.
+ */
 export type Config = Plugin.Name<'@tanstack/angular-query-experimental'> &
   Omit<AngularQueryConfig, 'name'>;
 
+/**
+ * @deprecated `@tanstack/angular-query-experimental` is deprecated on npm. Use the `@tanstack/angular-query` plugin.
+ */
 export type TanStackAngularQueryExperimentalPlugin = DefinePlugin<
   UserConfig,
   Config,
