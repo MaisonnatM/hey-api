@@ -27,6 +27,7 @@ for (const version of versions) {
           input: 'full.yaml',
           output: 'fetch',
           plugins: [
+            '@tanstack/angular-query',
             '@tanstack/angular-query-experimental',
             '@tanstack/preact-query',
             '@tanstack/react-query',
@@ -43,7 +44,7 @@ for (const version of versions) {
           input: 'full.yaml',
           output: 'axios',
           plugins: [
-            '@tanstack/angular-query-experimental',
+            '@tanstack/angular-query',
             '@tanstack/preact-query',
             '@tanstack/react-query',
             '@tanstack/solid-query',
@@ -59,7 +60,7 @@ for (const version of versions) {
           input: 'sdk-instance.yaml',
           output: 'asClass',
           plugins: [
-            '@tanstack/angular-query-experimental',
+            '@tanstack/angular-query',
             '@tanstack/preact-query',
             '@tanstack/react-query',
             '@tanstack/solid-query',
@@ -90,7 +91,7 @@ for (const version of versions) {
               mutationOptions: {
                 name: '{{name}}C',
               },
-              name: '@tanstack/angular-query-experimental',
+              name: '@tanstack/angular-query',
               queryKeys: {
                 name: '{{name}}D',
               },

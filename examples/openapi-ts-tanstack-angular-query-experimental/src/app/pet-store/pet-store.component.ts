@@ -7,14 +7,14 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { injectMutation, injectQuery } from '@tanstack/angular-query-experimental';
+import { injectMutation, injectQuery } from '@tanstack/angular-query';
 
 import type { Pet } from '../../client';
 import {
   addPetMutation,
   getPetByIdOptions,
   updatePetMutation,
-} from '../../client/@tanstack/angular-query-experimental.gen';
+} from '../../client/@tanstack/angular-query.gen';
 
 @Component({
   imports: [

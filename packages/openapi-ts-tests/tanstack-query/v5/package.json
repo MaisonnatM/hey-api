@@ -8,6 +8,7 @@
   },
   "devDependencies": {
     "@hey-api/openapi-ts": "workspace:*",
+    "@tanstack/angular-query": "5.108.6",
     "@tanstack/angular-query-experimental": "5.107.2",
     "@tanstack/preact-query": "5.108.6",
     "@tanstack/react-query": "5.108.6",

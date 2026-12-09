@@ -15,7 +15,8 @@ import { defaultConfig as heyApiSdk } from './@hey-api/sdk';
 import { defaultConfig as heyApiTransformers } from './@hey-api/transformers';
 import { defaultConfig as heyApiTypeScript } from './@hey-api/typescript';
 import { defaultConfig as piniaColada } from './@pinia/colada';
-import { defaultConfig as tanStackAngularQuery } from './@tanstack/angular-query-experimental';
+import { defaultConfig as tanStackAngularQuery } from './@tanstack/angular-query';
+import { defaultConfig as tanStackAngularQueryExperimental } from './@tanstack/angular-query-experimental';
 import { defaultConfig as tanStackPreactQuery } from './@tanstack/preact-query';
 import { defaultConfig as tanStackReactQuery } from './@tanstack/react-query';
 import { defaultConfig as tanStackSolidQuery } from './@tanstack/solid-query';
@@ -56,7 +57,8 @@ export const defaultPluginConfigs: {
   '@hey-api/transformers': heyApiTransformers,
   '@hey-api/typescript': heyApiTypeScript,
   '@pinia/colada': piniaColada,
-  '@tanstack/angular-query-experimental': tanStackAngularQuery,
+  '@tanstack/angular-query': tanStackAngularQuery,
+  '@tanstack/angular-query-experimental': tanStackAngularQueryExperimental,
   '@tanstack/preact-query': tanStackPreactQuery,
   '@tanstack/react-query': tanStackReactQuery,
   '@tanstack/solid-query': tanStackSolidQuery,
