@@ -8,6 +8,15 @@
   "minimumReleaseAge": "3 days",
   "packageRules": [
     {
+      "matchDepTypes": ["devDependencies"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true
+    },
+    {
+      "groupName": "tanstack query",
+      "matchPackageNames": ["@tanstack/*query*"]
+    },
+    {
       "groupName": "oxc",
       "matchPackageNames": ["oxfmt", "oxlint"]
     },
@@ -65,8 +74,15 @@
       "matchPackageNames": ["nuxt"],
       "matchFileNames": ["packages/openapi-ts/package.json"],
       "allowedVersions": "<4.0.0"
+    },
+    {
+      "matchPackageNames": ["vue-router"],
+      "matchFileNames": ["examples/openapi-ts-nuxt/package.json"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
     }
   ],
+  "platformAutomerge": true,
   "prConcurrentLimit": 4,
   "schedule": ["before 3am on Monday"],
   "toolSettings": {
