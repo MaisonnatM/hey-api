@@ -1,6 +1,5 @@
 <script lang="ts" setup>
 import { useMutation, useQuery, useQueryCache } from '@pinia/colada';
-import { PiniaColadaDevtools } from '@pinia/colada-devtools';
 import { ref, watch } from 'vue';
 
 import type { Pet } from '@/client';
@@ -208,6 +207,4 @@ watch(error, (error) => {
       </form>
     </div>
   </div>
-
-  <pinia-colada-devtools />
 </template>
