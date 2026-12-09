@@ -80,6 +80,11 @@
       "matchPackageNames": ["vue-router"],
       "matchFileNames": ["examples/openapi-ts-nuxt/package.json"],
       "allowedVersions": "<5.0.0"
+    },
+    {
+      "matchPackageNames": ["@vitejs/devtools", "@vitejs/devtools-kit"],
+      "matchFileNames": ["examples/openapi-ts-pinia-colada/package.json"],
+      "allowedVersions": "<0.8.0"
     }
   ],
   "platformAutomerge": true,
