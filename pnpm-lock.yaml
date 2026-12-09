@@ -794,9 +794,6 @@ importers:
 
   examples/openapi-ts-tanstack-angular-query-experimental:
     dependencies:
-      '@angular/animations':
-        specifier: 22.3.2
-        version: 22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.3))
       '@angular/cdk':
         specifier: 22.3.2
         version: 22.3.2(248008cac7e339723cffd2d07f889421)
@@ -13957,6 +13954,7 @@ snapshots:
     dependencies:
       '@angular/core': 22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.3)
       tslib: 2.9.1
+    optional: true
 
   '@angular/build@22.3.0(04ab3331f6cf6b82bbb294fb643e956a)':
     dependencies:
