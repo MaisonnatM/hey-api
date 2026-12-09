@@ -29,7 +29,6 @@ jobs:
     name: Build, Lint, Test (${{ matrix.label }})
     needs: setup
     runs-on: ${{ matrix.os }}
-    # macOS runners can queue for hours: the row reports but never blocks a merge.
     continue-on-error: ${{ matrix.os == 'macos-latest' }}
     env:
       TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
@@ -195,6 +194,7 @@ jobs:
     if: always() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       issues: write
     steps:
       - name: Open, update or close the main failure issue
@@ -205,8 +205,12 @@ jobs:
           GREEN: ${{ needs.setup.result == 'success' && needs.ci.result == 'success' && needs.executables.result == 'success' }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
+          if [ "$(gh api "repos/$GH_REPO/commits/main" --jq .sha)" != "$GITHUB_SHA" ]; then
+            echo "main moved past $GITHUB_SHA; the newer run reports"
+            exit 0
+          fi
           title='CI is failing on main'
-          issue=$(gh issue list --state open --limit 200 --json number,title --jq "map(select(.title == \"$title\"))[0].number // empty")
+          issue=$(gh issue list --state open --search "\"$title\" in:title" --json number,title --jq "map(select(.title == \"$title\"))[0].number // empty")
           if [ "$FAILED" = true ]; then
             body="CI failed on main at $GITHUB_SHA ($GITHUB_EVENT_NAME run): $RUN_URL"
             if [ -n "$issue" ]; then
