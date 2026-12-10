@@ -116,7 +116,7 @@ describe('fork release', () => {
           repository: {
             directory: 'packages/vite-plugin',
             type: 'git',
-            url: 'git+https://github.com/hey-api/hey-api.git',
+            url: 'git+https://github.com/MaisonnatM/hey-api.git',
           },
           version: '0.4.0',
         },
