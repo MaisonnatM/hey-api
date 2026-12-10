@@ -10,7 +10,6 @@ import { isExecutedDirectly } from './changelog/config';
 const UPSTREAM_SCOPE = '@hey-api/';
 const UPSTREAM_REGISTRY = 'https://registry.npmjs.org';
 const FORK_SCOPE = '@maisonnatm/';
-const FORK_REPOSITORY_URL = 'git+https://github.com/MaisonnatM/hey-api.git';
 const ROOT_DIR = path.resolve(import.meta.dirname, '..');
 const PACKAGES_DIR = path.join(ROOT_DIR, 'packages');
 const ALIASED_FIELDS = ['dependencies', 'devDependencies', 'optionalDependencies'] as const;
@@ -119,7 +118,6 @@ export function renameManifest(
   const renamed: PackageManifest = {
     ...manifest,
     name: forkName(manifest.name),
-    repository: { ...manifest.repository, url: FORK_REPOSITORY_URL },
   };
   for (const field of ALIASED_FIELDS) {
     renamed[field] = mapForkDependencies(manifest[field], versions, (name, version, range) => {

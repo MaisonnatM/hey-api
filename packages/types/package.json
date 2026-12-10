@@ -4,12 +4,12 @@
   "description": "Shared utility types.",
   "homepage": "https://heyapi.dev/",
   "bugs": {
-    "url": "https://github.com/hey-api/hey-api/issues"
+    "url": "https://github.com/MaisonnatM/hey-api/issues"
   },
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hey-api/hey-api.git",
+    "url": "git+https://github.com/MaisonnatM/hey-api.git",
     "directory": "packages/types"
   },
   "files": [
