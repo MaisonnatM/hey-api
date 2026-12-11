@@ -242,18 +242,8 @@ jobs:
           path: ~/.cache/tsdown/node
           key: tsdown-sea-${{ hashFiles('.nvmrc') }}
 
-      - name: Pre-extract Windows Node.js binary
-        if: steps.affected.outputs.affected == 'true'
-        run: |
-          NODE_VERSION=$(cat .nvmrc)
-          CACHE_DIR="$HOME/.cache/tsdown/node/v${NODE_VERSION}/win-x64"
-          if [ ! -f "$CACHE_DIR/node.exe" ]; then
-            mkdir -p "$CACHE_DIR"
-            curl -fsSL -o /tmp/node-win.zip \
-              "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-win-x64.zip"
-            unzip -jo /tmp/node-win.zip "node-v${NODE_VERSION}-win-x64/node.exe" -d "$CACHE_DIR"
-            rm /tmp/node-win.zip
-          fi
+      - if: steps.affected.outputs.affected == 'true'
+        uses: ./.github/actions/pre-extract-windows-node
 
       - name: Build executables
         if: steps.affected.outputs.affected == 'true'
@@ -323,17 +313,7 @@ jobs:
           path: ~/.cache/tsdown/node
           key: tsdown-sea-${{ hashFiles('.nvmrc') }}
 
-      - name: Pre-extract Windows Node.js binary
-        run: |
-          NODE_VERSION=$(cat .nvmrc)
-          CACHE_DIR="$HOME/.cache/tsdown/node/v${NODE_VERSION}/win-x64"
-          if [ ! -f "$CACHE_DIR/node.exe" ]; then
-            mkdir -p "$CACHE_DIR"
-            curl -fsSL -o /tmp/node-win.zip \
-              "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-win-x64.zip"
-            unzip -jo /tmp/node-win.zip "node-v${NODE_VERSION}-win-x64/node.exe" -d "$CACHE_DIR"
-            rm /tmp/node-win.zip
-          fi
+      - uses: ./.github/actions/pre-extract-windows-node
 
       - name: Build executables
         run: pnpm tb:exe "@hey-api/openapi-python"
