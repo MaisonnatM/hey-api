@@ -1,5 +1,11 @@
 # @hey-api/codegen-core
 
+## 0.10.2
+
+### Patch Changes
+
+- **symbols**: match array meta values by content in `SymbolRegistry`. A `query()` or `reference()` whose array value (such as `path` or `tags`) equals a registered symbol's but is another array instance no longer misses that symbol, caches an empty result for later lookups, or leaves the stub unresolved. ([#47](https://github.com/MaisonnatM/hey-api/pull/47)) ([`bdca94b`](https://github.com/MaisonnatM/hey-api/commit/bdca94b059658d200d32f68e1b0131811a93db73)) by [@MaisonnatM](https://github.com/MaisonnatM)
+
 ## 0.10.1
 
 ### Patch Changes
