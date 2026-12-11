@@ -1,5 +1,11 @@
 # @hey-api/json-schema-ref-parser
 
+## 1.5.2
+
+### Patch Changes
+
+- Keep an explicit port from a schema `$id` when resolving external references ([#45](https://github.com/MaisonnatM/hey-api/pull/45)) ([`a1b4c4c`](https://github.com/MaisonnatM/hey-api/commit/a1b4c4c967fc55ec25ce198186f9053ef721b988)) by [@MaisonnatM](https://github.com/MaisonnatM)
+
 ## 1.5.1
 
 ### Patch Changes

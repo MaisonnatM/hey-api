@@ -1,5 +1,14 @@
 # @hey-api/openapi-python
 
+## 0.1.2
+
+### Patch Changes
+
+### Updated Dependencies:
+  - @hey-api/json-schema-ref-parser@1.5.2
+  - @hey-api/codegen-core@0.10.2
+  - @hey-api/shared@0.6.2
+
 ## 0.1.1
 
 ### Patch Changes

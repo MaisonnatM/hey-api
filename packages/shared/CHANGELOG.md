@@ -1,5 +1,14 @@
 # @hey-api/shared
 
+## 0.6.2
+
+### Patch Changes
+
+- fix(parser): Swagger 2.0 filters keep operations that reference `#/parameters` or `#/responses`, apply regex `parameters` and `responses` filters, and warn that `requestBodies` filters do not apply ([#46](https://github.com/MaisonnatM/hey-api/pull/46)) ([`44be1f2`](https://github.com/MaisonnatM/hey-api/commit/44be1f21b5b49569e88cc953a9617ddfaeabf8d2)) by [@MaisonnatM](https://github.com/MaisonnatM)
+### Updated Dependencies:
+  - @hey-api/json-schema-ref-parser@1.5.2
+  - @hey-api/codegen-core@0.10.2
+
 ## 0.6.1
 
 ### Patch Changes
