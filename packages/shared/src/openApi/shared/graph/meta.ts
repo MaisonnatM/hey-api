@@ -155,6 +155,23 @@ export function buildResourceMetadata(
       }
       continue;
     }
+
+    if (path.length === 2 && path[0] === 'parameters') {
+      // Parameter: #/parameters/{name}
+      resourceMetadata.parameters.set(addNamespace('parameter', path[1]!), {
+        dependencies: getDependencies(pointer),
+        deprecated: nodeInfo.deprecated ?? false,
+      });
+      continue;
+    }
+
+    if (path.length === 2 && path[0] === 'responses') {
+      // Response: #/responses/{name}
+      resourceMetadata.responses.set(addNamespace('response', path[1]!), {
+        dependencies: getDependencies(pointer),
+        deprecated: nodeInfo.deprecated ?? false,
+      });
+    }
   }
 
   eventBuildResourceMetadata.timeEnd();

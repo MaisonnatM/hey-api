@@ -19,6 +19,7 @@ function createContext(spec: OpenAPIV2.Document, filters?: Filters) {
       // @ts-expect-error - partial config for testing
       parser: {
         filters,
+        pagination: { keywords: [] },
         transforms: {
           enums: { case: 'PascalCase', enabled: false, mode: 'root', name: '{{name}}Enum' },
           propertiesRequiredByDefault: false,
@@ -125,6 +126,7 @@ describe('parseV2_0_X filters', () => {
         },
       },
       responses: {
+        Gone: { description: 'Gone' },
         NotFound: { description: 'Not found' },
       },
       swagger: '2.0',
