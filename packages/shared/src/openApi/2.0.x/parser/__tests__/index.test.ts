@@ -1,10 +1,11 @@
 import { Logger } from '@hey-api/codegen-core';
 import type { OpenAPIV2 } from '@hey-api/spec-types';
 
+import type { Filters } from '../../../../config/parser/filters';
 import { Context } from '../../../../ir/context';
 import { parseV2_0_X } from '../index';
 
-function createContext(spec: OpenAPIV2.Document) {
+function createContext(spec: OpenAPIV2.Document, filters?: Filters) {
   return new Context({
     config: {
       input: [],
@@ -17,6 +18,8 @@ function createContext(spec: OpenAPIV2.Document) {
       },
       // @ts-expect-error - partial config for testing
       parser: {
+        filters,
+        pagination: { keywords: [] },
         transforms: {
           enums: { case: 'PascalCase', enabled: false, mode: 'root', name: '{{name}}Enum' },
           propertiesRequiredByDefault: false,
@@ -92,5 +95,84 @@ describe('parseV2_0_X', () => {
     const context = createContext(spec);
     parseV2_0_X(context);
     expect(context.ir.components?.schemas?.['node/type~special']).toBeDefined();
+  });
+});
+
+describe('parseV2_0_X filters', () => {
+  function createSpec(): OpenAPIV2.Document {
+    return {
+      definitions: {
+        Pet: { type: 'object' },
+      },
+      info: { title: 'Test', version: '1' },
+      parameters: {
+        LimitParam: { in: 'query', name: 'limit', type: 'integer' },
+        PageParam: { in: 'query', name: 'page', type: 'integer' },
+      },
+      paths: {
+        '/pets': {
+          get: {
+            parameters: [{ $ref: '#/parameters/PageParam' }],
+            responses: {
+              '200': { description: 'OK', schema: { $ref: '#/definitions/Pet' } },
+              '404': { $ref: '#/responses/NotFound' },
+            },
+          },
+        },
+        '/plain': {
+          get: {
+            responses: { '200': { description: 'OK' } },
+          },
+        },
+      },
+      responses: {
+        Gone: { description: 'Gone' },
+        NotFound: { description: 'Not found' },
+      },
+      swagger: '2.0',
+    };
+  }
+
+  function parsePaths(filters: Filters): Array<string> {
+    const context = createContext(createSpec(), filters);
+    parseV2_0_X(context);
+    return Object.keys(context.ir.paths ?? {});
+  }
+
+  it('keeps an included operation that references top-level parameters and responses', () => {
+    expect(parsePaths({ operations: { include: ['GET /pets'] } })).toEqual(['/pets']);
+  });
+
+  it.each<[string, Filters, Array<string>]>([
+    ['parameters.exclude matching', { parameters: { exclude: ['/^Page/'] } }, ['/plain']],
+    [
+      'parameters.exclude not matching',
+      { parameters: { exclude: ['/^Limit/'] } },
+      ['/pets', '/plain'],
+    ],
+    ['parameters.include matching', { parameters: { include: ['/Param$/'] } }, ['/pets', '/plain']],
+    ['parameters.include not matching', { parameters: { include: ['/^Limit/'] } }, ['/plain']],
+    ['responses.exclude matching', { responses: { exclude: ['/^Not/'] } }, ['/plain']],
+    [
+      'responses.exclude not matching',
+      { responses: { exclude: ['/^Gone/'] } },
+      ['/pets', '/plain'],
+    ],
+    ['responses.include matching', { responses: { include: ['/Found$/'] } }, ['/pets', '/plain']],
+    ['responses.include not matching', { responses: { include: ['/^Gone/'] } }, ['/plain']],
+    ['exact parameters.exclude', { parameters: { exclude: ['PageParam'] } }, ['/plain']],
+    ['exact responses.exclude', { responses: { exclude: ['NotFound'] } }, ['/plain']],
+  ])('applies %s', (_, filters, paths) => {
+    expect(parsePaths(filters)).toEqual(paths);
+  });
+
+  it('warns that request body filters do not apply to Swagger 2.0', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      expect(parsePaths({ requestBodies: { exclude: ['/Body/'] } })).toEqual(['/pets', '/plain']);
+      expect(warn).toHaveBeenCalledWith(expect.stringContaining('requestBodies'));
+    } finally {
+      warn.mockRestore();
+    }
   });
 });
