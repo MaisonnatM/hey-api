@@ -1,0 +1,21 @@
+name: Pre-extract Windows Node.js binary
+description: >-
+  @tsdown/exe extracts Node.js archives with `tar` on every platform, but the
+  Windows archive is a .zip that GNU tar on Linux cannot read. Unzip node.exe
+  into tsdown's cache so the Windows executable build skips the download.
+
+runs:
+  using: composite
+  steps:
+    - name: Pre-extract Windows Node.js binary
+      shell: bash
+      run: |
+        NODE_VERSION=$(cat .nvmrc)
+        CACHE_DIR="$HOME/.cache/tsdown/node/v${NODE_VERSION}/win-x64"
+        if [ ! -f "$CACHE_DIR/node.exe" ]; then
+          mkdir -p "$CACHE_DIR"
+          curl -fsSL -o /tmp/node-win.zip \
+            "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-win-x64.zip"
+          unzip -jo /tmp/node-win.zip "node-v${NODE_VERSION}-win-x64/node.exe" -d "$CACHE_DIR"
+          rm /tmp/node-win.zip
+        fi
