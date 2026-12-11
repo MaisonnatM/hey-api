@@ -45,7 +45,8 @@ export function getResolvedInput({
     if ('$id' in pathOrUrlOrSchema && pathOrUrlOrSchema.$id) {
       // when schema id has defined an URL should use that hostname to request the references,
       // instead of using the current page URL
-      resolvedInput.path = new URL(pathOrUrlOrSchema.$id as string).origin;
+      const { host, protocol } = new URL(pathOrUrlOrSchema.$id as string);
+      resolvedInput.path = `${protocol}//${host}`;
       resolvedInput.type = 'url';
     } else {
       resolvedInput.schema = pathOrUrlOrSchema;
