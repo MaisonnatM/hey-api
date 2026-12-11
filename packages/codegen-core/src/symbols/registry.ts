@@ -8,6 +8,8 @@ type QueryCacheKey = string;
 type SymbolId = number;
 
 export class SymbolRegistry implements ISymbolRegistry {
+  /** Index value standing for each array content, so equal arrays share an index slot. */
+  private _arrayIndexValues: Map<string, object> = new Map();
   /** Forward index: cache key → index key space it was registered with. */
   private _cacheDependencies: Map<QueryCacheKey, IndexKeySpace> = new Map();
   /** Reverse index: serialized index entry → set of cache keys that depend on it. */
@@ -94,6 +96,15 @@ export class SymbolRegistry implements ISymbolRegistry {
     }
   }
 
+  private arrayIndexValue(serialized: string): object {
+    let indexValue = this._arrayIndexValues.get(serialized);
+    if (!indexValue) {
+      indexValue = {};
+      this._arrayIndexValues.set(serialized, indexValue);
+    }
+    return indexValue;
+  }
+
   private buildIndexKeySpace(
     meta: ISymbolMeta,
     prefix = '',
@@ -105,7 +116,9 @@ export class SymbolRegistry implements ISymbolRegistry {
       if (value && typeof value === 'object' && !Array.isArray(value)) {
         this.buildIndexKeySpace(value as ISymbolMeta, path, entries);
       } else {
-        entries.push([path, value, `${path}:${JSON.stringify(value)}`]);
+        const serialized = `${path}:${JSON.stringify(value)}`;
+        const indexValue = Array.isArray(value) ? this.arrayIndexValue(serialized) : value;
+        entries.push([path, indexValue, serialized]);
       }
     }
     return entries;
