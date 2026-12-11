@@ -40,4 +40,28 @@ describe('getResolvedInput', () => {
     });
     expect(resolvedInput.path).toBe('');
   });
+
+  it('resolves a schema $id to its origin', async () => {
+    const resolvedInput = await getResolvedInput({
+      pathOrUrlOrSchema: { $id: 'https://example.com/schemas/openapi.json' },
+    });
+    expect(resolvedInput.type).toBe('url');
+    expect(resolvedInput.path).toBe('https://example.com/');
+  });
+
+  it('keeps an explicit port from a schema $id', async () => {
+    const resolvedInput = await getResolvedInput({
+      pathOrUrlOrSchema: { $id: 'https://example.com:8443/schemas/openapi.json' },
+    });
+    expect(resolvedInput.type).toBe('url');
+    expect(resolvedInput.path).toBe('https://example.com:8443/');
+  });
+
+  it('keeps an explicit port from an http schema $id', async () => {
+    const resolvedInput = await getResolvedInput({
+      pathOrUrlOrSchema: { $id: 'http://localhost:8080/openapi.json' },
+    });
+    expect(resolvedInput.type).toBe('url');
+    expect(resolvedInput.path).toBe('http://localhost:8080/');
+  });
 });
