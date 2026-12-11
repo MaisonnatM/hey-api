@@ -178,6 +178,7 @@ describe('SymbolRegistry query cache', () => {
 
     expect(r.query({ category: 'schema', path: [...path] })).toEqual([pet]);
     expect(r.query({ category: 'schema', path })).toEqual([pet]);
+    expect(r.query({ category: 'schema', path: path.slice(0, 2) })).toEqual([]);
   });
 
   it('does not serve a stale empty result after an equal array was queried', () => {
@@ -254,12 +255,14 @@ describe('SymbolRegistry stubs', () => {
     const r = new SymbolRegistry();
 
     const stub = r.reference({ category: 'schema', path: ['components', 'schemas', 'Pet'] });
+    const otherPath = r.reference({ category: 'schema', path: ['components', 'schemas', 'User'] });
     const pet = r.register({
       meta: { category: 'schema', path: ['components', 'schemas', 'Pet'], tool: 'zod' },
       name: 'Pet',
     });
 
     expect(stub.canonical).toBe(pet);
+    expect(otherPath.isCanonical).toBe(true);
     expect(r.reference({ category: 'schema', path: ['components', 'schemas', 'Pet'] })).toBe(pet);
   });
 });

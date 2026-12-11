@@ -96,6 +96,15 @@ export class SymbolRegistry implements ISymbolRegistry {
     }
   }
 
+  private arrayIndexValue(serialized: string): object {
+    let indexValue = this._arrayIndexValues.get(serialized);
+    if (!indexValue) {
+      indexValue = {};
+      this._arrayIndexValues.set(serialized, indexValue);
+    }
+    return indexValue;
+  }
+
   private buildIndexKeySpace(
     meta: ISymbolMeta,
     prefix = '',
@@ -104,18 +113,12 @@ export class SymbolRegistry implements ISymbolRegistry {
     for (const key in meta) {
       const value = meta[key];
       const path = prefix ? `${prefix}.${key}` : key;
-      if (Array.isArray(value)) {
-        const serialized = `${path}:${JSON.stringify(value)}`;
-        let indexValue = this._arrayIndexValues.get(serialized);
-        if (!indexValue) {
-          indexValue = {};
-          this._arrayIndexValues.set(serialized, indexValue);
-        }
-        entries.push([path, indexValue, serialized]);
-      } else if (value && typeof value === 'object') {
+      if (value && typeof value === 'object' && !Array.isArray(value)) {
         this.buildIndexKeySpace(value as ISymbolMeta, path, entries);
       } else {
-        entries.push([path, value, `${path}:${JSON.stringify(value)}`]);
+        const serialized = `${path}:${JSON.stringify(value)}`;
+        const indexValue = Array.isArray(value) ? this.arrayIndexValue(serialized) : value;
+        entries.push([path, indexValue, serialized]);
       }
     }
     return entries;
