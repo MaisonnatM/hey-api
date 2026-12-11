@@ -12,19 +12,15 @@ trap 'rm -rf "$tmpdir"' EXIT
 
 failed=0
 for package_json in "$ROOT_DIR"/packages/*/package.json; do
-  dir=$(dirname "$package_json")
-  if [ "$(node -p "require('$package_json').private === true")" = true ]; then
-    continue
-  fi
+  name=$(node -p "const p = require(process.argv[1]); p.private ? '' : p.name" "$package_json")
+  [ -n "$name" ] || continue
 
-  name=$(node -p "require('$package_json').name")
   echo "📦 $name"
-  (
-    cd "$dir"
-    tarball=$(pnpm pack --pack-destination "$tmpdir" | tail -n 1)
-    pnpm -w exec publint run "$dir" --pack pnpm --strict
-    pnpm dlx "$ATTW" "$tarball" --profile esm-only --ignore-rules cjs-resolves-to-esm
-  ) || failed=1
+  # Packages are already built; skip prepack so pack does not rebuild them.
+  tarball=$(pnpm -C "$(dirname "$package_json")" pack --pack-destination "$tmpdir" --json --ignore-scripts | node -p "JSON.parse(require('fs').readFileSync(0, 'utf8')).filename")
+  pnpm -C "$ROOT_DIR" exec publint run "$tarball" --strict || failed=1
+  # Same attw options as the packages' tsdown configs.
+  pnpm dlx "$ATTW" "$tarball" --profile esm-only --ignore-rules cjs-resolves-to-esm || failed=1
 done
 
 if [ "$failed" -ne 0 ]; then
