@@ -1,4 +1,4 @@
-import { log, type Logger } from '@hey-api/codegen-core';
+import type { Logger } from '@hey-api/codegen-core';
 import type { OpenAPIV3_1 } from '@hey-api/spec-types';
 
 import type { Parser } from '../../../config/parser/types';
@@ -107,23 +107,23 @@ function createFiltersSetAndRegExps(
 }
 
 /**
- * Adds the namespaced keys matching the regex filters to their sets.
+ * Adds the namespaced keys of `record` matching the regex filters to their sets.
  */
 function collectRegExpMatches({
   exclude,
   include,
-  keys,
   namespace,
+  record,
 }: {
   exclude: SetAndRegExps;
   include: SetAndRegExps;
-  keys: Iterable<string>;
   namespace: FilterNamespace;
+  record: Record<string, unknown> | undefined;
 }): void {
-  if (!exclude.regexps.length && !include.regexps.length) {
+  if (!record || (!exclude.regexps.length && !include.regexps.length)) {
     return;
   }
-  for (const key of keys) {
+  for (const key of Object.keys(record)) {
     if (exclude.regexps.some((regexp) => regexp.test(key))) {
       exclude.set.add(addNamespace(namespace, key));
     }
@@ -149,12 +149,10 @@ interface CollectFiltersSetFromRegExps {
 function collectFiltersSetFromRegExpsOpenApiV2({
   excludeOperations,
   excludeParameters,
-  excludeRequestBodies,
   excludeResponses,
   excludeSchemas,
   includeOperations,
   includeParameters,
-  includeRequestBodies,
   includeResponses,
   includeSchemas,
   spec,
@@ -182,43 +180,24 @@ function collectFiltersSetFromRegExpsOpenApiV2({
     }
   }
 
-  if (
-    excludeRequestBodies.set.size ||
-    excludeRequestBodies.regexps.length ||
-    includeRequestBodies.set.size ||
-    includeRequestBodies.regexps.length
-  ) {
-    log.warn(
-      'parser.filters.requestBodies is ignored for Swagger 2.0 specs, which have no request body components. Use parser.filters.parameters for body parameters defined under #/parameters.',
-    );
-  }
-
-  if (spec.parameters) {
-    collectRegExpMatches({
-      exclude: excludeParameters,
-      include: includeParameters,
-      keys: Object.keys(spec.parameters),
-      namespace: 'parameter',
-    });
-  }
-
-  if (spec.responses) {
-    collectRegExpMatches({
-      exclude: excludeResponses,
-      include: includeResponses,
-      keys: Object.keys(spec.responses),
-      namespace: 'response',
-    });
-  }
-
-  if (spec.definitions) {
-    collectRegExpMatches({
-      exclude: excludeSchemas,
-      include: includeSchemas,
-      keys: Object.keys(spec.definitions),
-      namespace: 'schema',
-    });
-  }
+  collectRegExpMatches({
+    exclude: excludeParameters,
+    include: includeParameters,
+    namespace: 'parameter',
+    record: spec.parameters,
+  });
+  collectRegExpMatches({
+    exclude: excludeResponses,
+    include: includeResponses,
+    namespace: 'response',
+    record: spec.responses,
+  });
+  collectRegExpMatches({
+    exclude: excludeSchemas,
+    include: includeSchemas,
+    namespace: 'schema',
+    record: spec.definitions,
+  });
 }
 
 function collectFiltersSetFromRegExpsOpenApiV3({
@@ -257,43 +236,30 @@ function collectFiltersSetFromRegExpsOpenApiV3({
     }
   }
 
-  if (spec.components) {
-    if (spec.components.parameters) {
-      collectRegExpMatches({
-        exclude: excludeParameters,
-        include: includeParameters,
-        keys: Object.keys(spec.components.parameters),
-        namespace: 'parameter',
-      });
-    }
-
-    if (spec.components.requestBodies) {
-      collectRegExpMatches({
-        exclude: excludeRequestBodies,
-        include: includeRequestBodies,
-        keys: Object.keys(spec.components.requestBodies),
-        namespace: 'body',
-      });
-    }
-
-    if (spec.components.responses) {
-      collectRegExpMatches({
-        exclude: excludeResponses,
-        include: includeResponses,
-        keys: Object.keys(spec.components.responses),
-        namespace: 'response',
-      });
-    }
-
-    if (spec.components.schemas) {
-      collectRegExpMatches({
-        exclude: excludeSchemas,
-        include: includeSchemas,
-        keys: Object.keys(spec.components.schemas),
-        namespace: 'schema',
-      });
-    }
-  }
+  collectRegExpMatches({
+    exclude: excludeParameters,
+    include: includeParameters,
+    namespace: 'parameter',
+    record: spec.components?.parameters,
+  });
+  collectRegExpMatches({
+    exclude: excludeRequestBodies,
+    include: includeRequestBodies,
+    namespace: 'body',
+    record: spec.components?.requestBodies,
+  });
+  collectRegExpMatches({
+    exclude: excludeResponses,
+    include: includeResponses,
+    namespace: 'response',
+    record: spec.components?.responses,
+  });
+  collectRegExpMatches({
+    exclude: excludeSchemas,
+    include: includeSchemas,
+    namespace: 'schema',
+    record: spec.components?.schemas,
+  });
 }
 
 function collectFiltersSetFromRegExps({
@@ -315,6 +281,14 @@ export function createFilters(
   logger: Logger,
 ): Filters {
   const eventCreateFilters = logger.timeEvent('create-filters');
+  if (
+    'swagger' in spec &&
+    (config?.requestBodies?.exclude?.length || config?.requestBodies?.include?.length)
+  ) {
+    console.warn(
+      'parser.filters.requestBodies is ignored for Swagger 2.0 specs, which have no request body components. Use parser.filters.parameters for body parameters defined under #/parameters.',
+    );
+  }
   const excludeOperations = createFiltersSetAndRegExps('operation', config?.operations?.exclude);
   const includeOperations = createFiltersSetAndRegExps('operation', config?.operations?.include);
   const excludeParameters = createFiltersSetAndRegExps('parameter', config?.parameters?.exclude);
