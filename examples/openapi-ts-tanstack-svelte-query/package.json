@@ -25,7 +25,7 @@
     "@fontsource/fira-mono": "5.3.1",
     "@hey-api/openapi-ts": "workspace:*",
     "@neoconfetti/svelte": "2.2.2",
-    "@sveltejs/adapter-auto": "9.0.0",
+    "@sveltejs/adapter-auto": "10.0.0",
     "@sveltejs/kit": "3.5.0",
     "@sveltejs/vite-plugin-svelte": "7.3.3",
     "oxfmt": "0.81.0",
