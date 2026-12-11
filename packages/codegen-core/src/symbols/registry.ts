@@ -2,7 +2,11 @@ import type { ISymbolMeta } from '../extensions';
 import { Symbol } from './symbol';
 import type { ISymbolIdentifier, ISymbolIn, ISymbolRegistry, RegistryDumpEntry } from './types';
 
-type IndexEntry = readonly [key: string, value: unknown, serialized: string];
+/**
+ * A flattened meta entry, `path:JSON(value)`. Two metas share an entry when
+ * the value at that path serializes the same, so arrays match by content.
+ */
+type IndexEntry = string;
 type IndexKeySpace = ReadonlyArray<IndexEntry>;
 type QueryCacheKey = string;
 type SymbolId = number;
@@ -10,10 +14,10 @@ type SymbolId = number;
 export class SymbolRegistry implements ISymbolRegistry {
   /** Forward index: cache key → index key space it was registered with. */
   private _cacheDependencies: Map<QueryCacheKey, IndexKeySpace> = new Map();
-  /** Reverse index: serialized index entry → set of cache keys that depend on it. */
-  private _dependencyToCache: Map<string, Set<QueryCacheKey>> = new Map();
+  /** Reverse index: index entry → set of cache keys that depend on it. */
+  private _dependencyToCache: Map<IndexEntry, Set<QueryCacheKey>> = new Map();
   private _id: SymbolId = 0;
-  private _indices: Map<IndexEntry[0], Map<IndexEntry[1], Set<SymbolId>>> = new Map();
+  private _indices: Map<IndexEntry, Set<SymbolId>> = new Map();
   private _queryCache: Map<QueryCacheKey, ReadonlyArray<Symbol>> = new Map();
   private _registered: Set<SymbolId> = new Set();
   private _stubs: Set<SymbolId> = new Set();
@@ -105,7 +109,7 @@ export class SymbolRegistry implements ISymbolRegistry {
       if (value && typeof value === 'object' && !Array.isArray(value)) {
         this.buildIndexKeySpace(value as ISymbolMeta, path, entries);
       } else {
-        entries.push([path, value, `${path}:${JSON.stringify(value)}`]);
+        entries.push(`${path}:${JSON.stringify(value)}`);
       }
     }
     return entries;
@@ -116,27 +120,23 @@ export class SymbolRegistry implements ISymbolRegistry {
    * Avoids rebuilding the key space when it's already available.
    */
   private cacheKeyFromKeySpace(indexKeySpace: IndexKeySpace): QueryCacheKey {
-    const serialized: Array<string> = [];
-    for (let i = 0, len = indexKeySpace.length; i < len; i++) {
-      serialized.push(indexKeySpace[i]![2]);
-    }
-    return serialized.sort().join('|');
+    return indexKeySpace.slice().sort().join('|');
   }
 
   private indexSymbol(symbolId: SymbolId, indexKeySpace: IndexKeySpace): void {
-    for (const [key, value] of indexKeySpace) {
-      if (!this._indices.has(key)) this._indices.set(key, new Map());
-      const values = this._indices.get(key)!;
-      const set = values.get(value) ?? new Set();
-      set.add(symbolId);
-      values.set(value, set);
+    for (const indexEntry of indexKeySpace) {
+      const set = this._indices.get(indexEntry);
+      if (set) {
+        set.add(symbolId);
+      } else {
+        this._indices.set(indexEntry, new Set([symbolId]));
+      }
     }
   }
 
   private invalidateCache(indexKeySpace: IndexKeySpace): void {
     for (const indexEntry of indexKeySpace) {
-      const serialized = indexEntry[2];
-      const cacheKeys = this._dependencyToCache.get(serialized);
+      const cacheKeys = this._dependencyToCache.get(indexEntry);
       if (!cacheKeys) continue;
       for (const cacheKey of cacheKeys) {
         this._queryCache.delete(cacheKey);
@@ -145,24 +145,15 @@ export class SymbolRegistry implements ISymbolRegistry {
         const deps = this._cacheDependencies.get(cacheKey);
         if (deps) {
           for (const dep of deps) {
-            if (dep[2] !== serialized) {
-              this._dependencyToCache.get(dep[2])?.delete(cacheKey);
+            if (dep !== indexEntry) {
+              this._dependencyToCache.get(dep)?.delete(cacheKey);
             }
           }
           this._cacheDependencies.delete(cacheKey);
         }
       }
-      this._dependencyToCache.delete(serialized);
+      this._dependencyToCache.delete(indexEntry);
     }
-  }
-
-  private isSubset(sub: IndexKeySpace, supMap: Map<IndexEntry[0], IndexEntry[1]>): boolean {
-    for (const [key, value] of sub) {
-      if (!supMap.has(key) || supMap.get(key) !== value) {
-        return false;
-      }
-    }
-    return true;
   }
 
   private queryByKeySpace(
@@ -178,30 +169,21 @@ export class SymbolRegistry implements ISymbolRegistry {
 
     // Build index sets and register cache dependencies inline within a single pass.
     for (const indexEntry of indexKeySpace) {
-      const serialized = indexEntry[2];
-      let cacheKeys: Set<string>;
-
-      if (this._dependencyToCache.has(serialized)) {
-        cacheKeys = this._dependencyToCache.get(serialized)!;
-      } else {
+      let cacheKeys = this._dependencyToCache.get(indexEntry);
+      if (!cacheKeys) {
         cacheKeys = new Set();
-        this._dependencyToCache.set(serialized, cacheKeys);
+        this._dependencyToCache.set(indexEntry, cacheKeys);
       }
 
       cacheKeys.add(cacheKey);
 
       if (!missed) {
-        const values = this._indices.get(indexEntry[0]);
-        if (!values) {
+        const set = this._indices.get(indexEntry);
+        if (set) {
+          sets.push(set);
+        } else {
           missed = true;
-          continue;
         }
-        const set = values.get(indexEntry[1]);
-        if (!set) {
-          missed = true;
-          continue;
-        }
-        sets.push(set);
       }
     }
 
@@ -234,12 +216,12 @@ export class SymbolRegistry implements ISymbolRegistry {
 
   private replaceStubs(symbol: Symbol, indexKeySpace: IndexKeySpace): void {
     if (!this._stubs.size) return;
-    const supMap = new Map(indexKeySpace.map((e) => [e[0], e[1]] as const));
+    const entries = new Set(indexKeySpace);
     for (const stubId of this._stubs.values()) {
       const stub = this._values.get(stubId);
       if (stub?.meta) {
         const stubKeySpace = this._stubKeySpaces.get(stubId) ?? this.buildIndexKeySpace(stub.meta);
-        if (this.isSubset(stubKeySpace, supMap)) {
+        if (stubKeySpace.every((indexEntry) => entries.has(indexEntry))) {
           const cacheKey = this.cacheKeyFromKeySpace(stubKeySpace);
           this._stubCache.delete(cacheKey);
           this._stubs.delete(stubId);
