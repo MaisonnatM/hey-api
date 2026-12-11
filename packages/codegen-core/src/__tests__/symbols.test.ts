@@ -125,3 +125,140 @@ describe('SymbolRegistry', () => {
     expect(results.find((s) => s.name === 'FlakeIdString')).toBe(b);
   });
 });
+
+describe('SymbolRegistry query cache', () => {
+  it('a cached query picks up each later matching registration', () => {
+    const r = new SymbolRegistry();
+    const filter = { category: 'schema', role: 'response' };
+
+    expect(r.query(filter)).toEqual([]);
+
+    const a = r.register({ meta: { ...filter, resourceId: 'a' }, name: 'A' });
+    expect(r.query(filter)).toEqual([a]);
+
+    const b = r.register({ meta: { ...filter, resourceId: 'b' }, name: 'B' });
+    expect(r.query(filter)).toEqual([a, b]);
+
+    r.register({ meta: { category: 'schema', role: 'request' }, name: 'C' });
+    expect(r.query(filter)).toEqual([a, b]);
+  });
+
+  it('cached queries sharing a meta entry are all refreshed', () => {
+    const r = new SymbolRegistry();
+    const zodFilter = { category: 'schema', tool: 'zod' };
+    const valibotFilter = { category: 'schema', tool: 'valibot' };
+
+    expect(r.query(zodFilter)).toEqual([]);
+    expect(r.query(valibotFilter)).toEqual([]);
+
+    const zod = r.register({ meta: { ...zodFilter, resourceId: 'Pet' }, name: 'zPet' });
+    expect(r.query(zodFilter)).toEqual([zod]);
+    expect(r.query(valibotFilter)).toEqual([]);
+
+    const valibot = r.register({ meta: { ...valibotFilter, resourceId: 'Pet' }, name: 'vPet' });
+    expect(r.query(valibotFilter)).toEqual([valibot]);
+    expect(r.query(zodFilter)).toEqual([zod]);
+  });
+
+  it('a cached nested query is refreshed by a registration with more nested keys', () => {
+    const r = new SymbolRegistry();
+    const filter = { resource: { id: 'Pet' } };
+
+    expect(r.query(filter)).toEqual([]);
+
+    const pet = r.register({ meta: { resource: { id: 'Pet', kind: 'definition' } }, name: 'Pet' });
+    expect(r.query(filter)).toEqual([pet]);
+  });
+
+  it('matches array meta values by content, whichever equal array is queried first', () => {
+    const r = new SymbolRegistry();
+    const path = ['components', 'schemas', 'Pet'];
+
+    const pet = r.register({ meta: { category: 'schema', path }, name: 'Pet' });
+
+    expect(r.query({ category: 'schema', path: [...path] })).toEqual([pet]);
+    expect(r.query({ category: 'schema', path })).toEqual([pet]);
+  });
+
+  it('does not serve a stale empty result after an equal array was queried', () => {
+    const r = new SymbolRegistry();
+    const tags = ['pets'];
+
+    expect(r.query({ tags: ['pets'] })).toEqual([]);
+
+    const pet = r.register({ meta: { tags }, name: 'Pet' });
+
+    expect(r.query({ tags })).toEqual([pet]);
+    expect(r.query({ tags: ['pets'] })).toEqual([pet]);
+  });
+});
+
+describe('SymbolRegistry stubs', () => {
+  it('returns the same stub for the same meta in any key order', () => {
+    const r = new SymbolRegistry();
+
+    const stub = r.reference({ resource: 'definition', resourceId: 'Pet', tool: 'zod' });
+
+    expect(r.reference({ resource: 'definition', resourceId: 'Pet', tool: 'zod' })).toBe(stub);
+    expect(r.reference({ resource: 'definition', resourceId: 'User', tool: 'zod' })).not.toBe(stub);
+  });
+
+  it('a registration resolves every stub its meta covers, and only those', () => {
+    const r = new SymbolRegistry();
+    const byId = r.reference({ resource: 'definition', resourceId: 'Pet' });
+    const byIdAndTool = r.reference({ resource: 'definition', resourceId: 'Pet', tool: 'zod' });
+    const otherTool = r.reference({ resource: 'definition', resourceId: 'Pet', tool: 'valibot' });
+    const otherId = r.reference({ resource: 'definition', resourceId: 'User' });
+
+    const pet = r.register({
+      meta: { resource: 'definition', resourceId: 'Pet', tool: 'zod' },
+      name: 'Pet',
+    });
+
+    expect(byId.canonical).toBe(pet);
+    expect(byIdAndTool.canonical).toBe(pet);
+    expect(otherTool.isCanonical).toBe(true);
+    expect(otherId.isCanonical).toBe(true);
+
+    const user = r.register({ meta: { resource: 'definition', resourceId: 'User' }, name: 'User' });
+
+    expect(otherId.canonical).toBe(user);
+    expect(otherTool.isCanonical).toBe(true);
+  });
+
+  it('reference() returns the registered symbol once its stub resolved', () => {
+    const r = new SymbolRegistry();
+    const meta = { resource: 'definition', resourceId: 'Pet' };
+
+    const stub = r.reference(meta);
+    const pet = r.register({ meta: { ...meta, tool: 'zod' }, name: 'Pet' });
+
+    expect(stub.canonical).toBe(pet);
+    expect(r.reference(meta)).toBe(pet);
+  });
+
+  it('a resolved stub keeps the first matching registration', () => {
+    const r = new SymbolRegistry();
+    const meta = { resource: 'definition', resourceId: 'Pet' };
+
+    const stub = r.reference(meta);
+    const zod = r.register({ meta: { ...meta, tool: 'zod' }, name: 'zPet' });
+    r.register({ meta: { ...meta, tool: 'valibot' }, name: 'vPet' });
+
+    expect(stub.canonical).toBe(zod);
+    expect(r.reference(meta)).toBe(zod);
+  });
+
+  it('a stub referenced with an array meta value resolves when an equal array registers', () => {
+    const r = new SymbolRegistry();
+
+    const stub = r.reference({ category: 'schema', path: ['components', 'schemas', 'Pet'] });
+    const pet = r.register({
+      meta: { category: 'schema', path: ['components', 'schemas', 'Pet'], tool: 'zod' },
+      name: 'Pet',
+    });
+
+    expect(stub.canonical).toBe(pet);
+    expect(r.reference({ category: 'schema', path: ['components', 'schemas', 'Pet'] })).toBe(pet);
+  });
+});
