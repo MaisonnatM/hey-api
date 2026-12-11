@@ -188,8 +188,8 @@ describe('SymbolRegistry query cache', () => {
 
     const pet = r.register({ meta: { tags }, name: 'Pet' });
 
-    expect(r.query({ tags })).toEqual([pet]);
     expect(r.query({ tags: ['pets'] })).toEqual([pet]);
+    expect(r.query({ tags })).toEqual([pet]);
   });
 });
 
@@ -199,7 +199,8 @@ describe('SymbolRegistry stubs', () => {
 
     const stub = r.reference({ resource: 'definition', resourceId: 'Pet', tool: 'zod' });
 
-    expect(r.reference({ resource: 'definition', resourceId: 'Pet', tool: 'zod' })).toBe(stub);
+    // oxlint-disable-next-line sort-keys
+    expect(r.reference({ resourceId: 'Pet', tool: 'zod', resource: 'definition' })).toBe(stub);
     expect(r.reference({ resource: 'definition', resourceId: 'User', tool: 'zod' })).not.toBe(stub);
   });
 
@@ -228,25 +229,25 @@ describe('SymbolRegistry stubs', () => {
 
   it('reference() returns the registered symbol once its stub resolved', () => {
     const r = new SymbolRegistry();
-    const meta = { resource: 'definition', resourceId: 'Pet' };
+    const petMeta = { resource: 'definition', resourceId: 'Pet' };
 
-    const stub = r.reference(meta);
-    const pet = r.register({ meta: { ...meta, tool: 'zod' }, name: 'Pet' });
+    const stub = r.reference(petMeta);
+    const pet = r.register({ meta: { ...petMeta, tool: 'zod' }, name: 'Pet' });
 
     expect(stub.canonical).toBe(pet);
-    expect(r.reference(meta)).toBe(pet);
+    expect(r.reference(petMeta)).toBe(pet);
   });
 
   it('a resolved stub keeps the first matching registration', () => {
     const r = new SymbolRegistry();
-    const meta = { resource: 'definition', resourceId: 'Pet' };
+    const petMeta = { resource: 'definition', resourceId: 'Pet' };
 
-    const stub = r.reference(meta);
-    const zod = r.register({ meta: { ...meta, tool: 'zod' }, name: 'zPet' });
-    r.register({ meta: { ...meta, tool: 'valibot' }, name: 'vPet' });
+    const stub = r.reference(petMeta);
+    const zod = r.register({ meta: { ...petMeta, tool: 'zod' }, name: 'zPet' });
+    r.register({ meta: { ...petMeta, tool: 'valibot' }, name: 'vPet' });
 
     expect(stub.canonical).toBe(zod);
-    expect(r.reference(meta)).toBe(zod);
+    expect(r.reference(petMeta)).toBe(zod);
   });
 
   it('a stub referenced with an array meta value resolves when an equal array registers', () => {
