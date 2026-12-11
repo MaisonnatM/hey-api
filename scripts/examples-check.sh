@@ -14,15 +14,15 @@ echo "Checking if generated code is up-to-date..."
 # Generate fresh code
 "$SCRIPT_DIR/examples-update.sh"
 
-# Check if there are any changes
-if ! git diff --quiet; then
+# Check if there are any changes, including new untracked files
+if [ -n "$(git status --porcelain)" ]; then
   echo ""
   echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
   echo "❌ ERROR: Generated code is out of sync!"
   echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
   echo ""
   echo "The following files have changed:"
-  git diff --name-only
+  git status --porcelain
   echo ""
   echo "To fix this, run:"
   echo "  pnpm examples:update"

@@ -13,6 +13,8 @@ concurrency:
 jobs:
   upload:
     name: Coverage
+    # Coverage only feeds the codecov.io upload below; forks run the suite in ci.yml.
+    if: github.repository == 'hey-api/hey-api'
     runs-on: ubuntu-latest
     env:
       TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
