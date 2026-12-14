@@ -1,5 +1,13 @@
 # @hey-api/custom-client
 
+## 0.1.6
+
+### Patch Changes
+
+### Updated Dependencies:
+  - @hey-api/codegen-core@0.10.3
+  - @hey-api/openapi-ts@0.101.2
+
 ## 0.1.5
 
 ### Patch Changes

@@ -1,5 +1,13 @@
 # @hey-api/vite-plugin
 
+## 0.4.4
+
+### Patch Changes
+
+- **docs**: remove upstream sponsor sections and `funding` links from the published package metadata and READMEs. ([#49](https://github.com/MaisonnatM/hey-api/pull/49)) ([`d283aa9`](https://github.com/MaisonnatM/hey-api/commit/d283aa9c80d95d972eeb488ed4ba1d6da288dccd)) by [@MaisonnatM](https://github.com/MaisonnatM)
+### Updated Dependencies:
+  - @hey-api/openapi-ts@0.101.2
+
 ## 0.4.3
 
 ### Patch Changes

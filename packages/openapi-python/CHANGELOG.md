@@ -1,5 +1,18 @@
 # @hey-api/openapi-python
 
+## 0.1.3
+
+### Patch Changes
+
+- **pypi**: point the project URLs at MaisonnatM/hey-api and the missing-binary hint at `npx @maisonnatm/openapi-python`. ([#51](https://github.com/MaisonnatM/hey-api/pull/51)) ([`8cef9c9`](https://github.com/MaisonnatM/hey-api/commit/8cef9c977225b2c5252c50c700f8b0b26fe6e59e)) by [@MaisonnatM](https://github.com/MaisonnatM)
+- **docs**: remove upstream sponsor sections and `funding` links from the published package metadata and READMEs. ([#49](https://github.com/MaisonnatM/hey-api/pull/49)) ([`d283aa9`](https://github.com/MaisonnatM/hey-api/commit/d283aa9c80d95d972eeb488ed4ba1d6da288dccd)) by [@MaisonnatM](https://github.com/MaisonnatM)
+### Updated Dependencies:
+  - @hey-api/codegen-cli@0.1.1
+  - @hey-api/codegen-core@0.10.3
+  - @hey-api/json-schema-ref-parser@1.5.3
+  - @hey-api/shared@0.6.3
+  - @hey-api/spec-types@0.3.2
+
 ## 0.1.2
 
 ### Patch Changes
