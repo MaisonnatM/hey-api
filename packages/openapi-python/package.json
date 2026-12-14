@@ -37,10 +37,6 @@
     "url": "git+https://github.com/MaisonnatM/hey-api.git",
     "directory": "packages/openapi-python"
   },
-  "funding": [
-    "https://heyapi.dev/sponsors",
-    "https://github.com/sponsors/hey-api"
-  ],
   "bin": {
     "openapi-python": "./bin/run.js"
   },

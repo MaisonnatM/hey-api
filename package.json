@@ -17,10 +17,6 @@
     "type": "git",
     "url": "git+https://github.com/MaisonnatM/hey-api.git"
   },
-  "funding": [
-    "https://heyapi.dev/sponsors",
-    "https://github.com/sponsors/hey-api"
-  ],
   "type": "module",
   "scripts": {
     "build": "turbo run build",

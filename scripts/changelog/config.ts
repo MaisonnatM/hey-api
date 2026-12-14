@@ -8,13 +8,6 @@ export const AGENT_USERS = new Set(['copilot-swe-agent', 'claude']);
 export const REPOSITORY_ROOT = path.resolve(import.meta.dirname, '..', '..');
 export const CONFIG_PATH = path.resolve(REPOSITORY_ROOT, '.heyapi.json');
 
-export const SPONSORS_TABLE_GOLD_PATH = path.resolve(
-  REPOSITORY_ROOT,
-  'scripts',
-  'templates',
-  'sponsors-table-gold.md',
-);
-
 /** The package used for legacy tag patterns (e.g., v0.27.39) */
 export const LEGACY_TAG_PACKAGE = '@hey-api/openapi-ts';
 
