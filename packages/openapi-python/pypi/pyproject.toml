@@ -40,7 +40,6 @@ Documentation = "https://heyapi.dev/docs/openapi/python/get-started"
 Repository = "https://github.com/hey-api/hey-api"
 Issues = "https://github.com/hey-api/hey-api/issues"
 Changelog = "https://github.com/hey-api/hey-api/releases"
-Funding = "https://github.com/sponsors/hey-api"
 
 [project.scripts]
 hey-api = "hey_api.__main__:main"

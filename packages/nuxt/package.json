@@ -30,10 +30,6 @@
     "url": "git+https://github.com/MaisonnatM/hey-api.git",
     "directory": "packages/nuxt"
   },
-  "funding": [
-    "https://heyapi.dev/sponsors",
-    "https://github.com/sponsors/hey-api"
-  ],
   "files": [
     "dist",
     "LICENSE",

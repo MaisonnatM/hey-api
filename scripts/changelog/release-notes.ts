@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 
 import { formatReleasePackage } from './assemble';
-import { isExecutedDirectly, repo, SPONSORS_TABLE_GOLD_PATH, writeDebugFile } from './config';
+import { isExecutedDirectly, repo, writeDebugFile } from './config';
 import { getContributorsFromPullRequests } from './contributors';
 import { getDateRangeFilterFromEnv } from './date-filter';
 import { getPullRequestsFromRelease } from './pull-request';
@@ -10,26 +10,6 @@ import { createReleases } from './releases';
 import type { Contributor, Release } from './types';
 
 const SPOTLIGHT_PATH = '.release/spotlight.md';
-
-function getSponsorsBlock(): string | undefined {
-  try {
-    const sponsorsTable = fs.readFileSync(SPONSORS_TABLE_GOLD_PATH, 'utf-8').trim();
-    if (!sponsorsTable) return;
-
-    return [
-      '## Sponsors',
-      '',
-      'Partners behind the future of API tooling.',
-      '',
-      sponsorsTable,
-      '',
-      '[Become a sponsor →](https://heyapi.dev/sponsors)',
-      '',
-    ].join('\n');
-  } catch {
-    return;
-  }
-}
 
 function formatReleaseNotes(release: Release, contributors: Array<Contributor>): string {
   const lines: Array<string> = [];
@@ -55,9 +35,6 @@ function formatReleaseNotes(release: Release, contributors: Array<Contributor>):
     formatReleasePackage(pkg, lines);
     lines.push('---', '');
   }
-
-  const sponsorsBlock = getSponsorsBlock();
-  if (sponsorsBlock) lines.push(sponsorsBlock);
 
   lines.push('## Contributors', '');
   if (contributors.length) {

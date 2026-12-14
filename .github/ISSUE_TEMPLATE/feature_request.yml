@@ -34,14 +34,6 @@ body:
     id: help
     attributes:
       label: How you can help
-      description: Neither is a commitment, and leaving both unticked is fine.
+      description: Not a commitment, and leaving it unticked is fine.
       options:
-        - label: My team would fund this work.
         - label: I intend to open a pull request for this.
-
-  - type: markdown
-    attributes:
-      value: |
-        ---
-
-        While votes indicate interest, funding pays for the work. If you ticked the funding box above, see [fund Hey API](https://heyapi.dev/sponsors) and we'll get in touch to work out scope and timing.

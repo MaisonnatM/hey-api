@@ -41,6 +41,5 @@ hey-api --help
 ## Resources
 
 - [Manual](https://heyapi.dev/docs/openapi/python/get-started)
-- [GitHub](https://github.com/hey-api/hey-api)
-- [npm](https://npmjs.com/package/@hey-api/openapi-python)
-- [Sponsor](https://heyapi.dev/sponsors)
+- [GitHub](https://github.com/MaisonnatM/hey-api)
+- [npm](https://npmjs.com/package/@maisonnatm/openapi-python)
