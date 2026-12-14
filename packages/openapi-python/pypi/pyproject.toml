@@ -37,9 +37,9 @@ classifiers = [
 [project.urls]
 Homepage = "https://heyapi.dev/docs/openapi/python/get-started"
 Documentation = "https://heyapi.dev/docs/openapi/python/get-started"
-Repository = "https://github.com/hey-api/hey-api"
-Issues = "https://github.com/hey-api/hey-api/issues"
-Changelog = "https://github.com/hey-api/hey-api/releases"
+Repository = "https://github.com/MaisonnatM/hey-api"
+Issues = "https://github.com/MaisonnatM/hey-api/issues"
+Changelog = "https://github.com/MaisonnatM/hey-api/releases"
 
 [project.scripts]
 hey-api = "hey_api.__main__:main"
