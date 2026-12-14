@@ -35,7 +35,7 @@ def _get_binary_path() -> str:
         raise FileNotFoundError(
             f"Binary not found at {path}. "
             f"This pre-release does not include bundled binaries. "
-            f"Install a stable release or use npx @hey-api/openapi-python instead. "
+            f"Install a stable release or use npx @maisonnatm/openapi-python instead. "
             f"https://heyapi.dev/docs/openapi/python/get-started"
         )
     return str(path)
