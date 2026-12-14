@@ -1,6 +1,6 @@
 {
   "name": "@hey-api/vite-plugin",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "description": "🚀 Vite plugin for `@hey-api/openapi-ts` codegen.",
   "keywords": [
     "codegen",
