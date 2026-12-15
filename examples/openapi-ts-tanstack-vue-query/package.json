@@ -15,30 +15,30 @@
     "typecheck": "vue-tsc --build --force"
   },
   "dependencies": {
-    "@tanstack/vue-query": "5.108.6",
-    "@tanstack/vue-query-devtools": "6.4.9",
+    "@tanstack/vue-query": "5.108.7",
+    "@tanstack/vue-query-devtools": "6.4.10",
     "pinia": "4.1.0",
     "vue": "3.5.47",
-    "vue-router": "5.6.1"
+    "vue-router": "5.7.1"
   },
   "devDependencies": {
     "@hey-api/openapi-ts": "workspace:*",
     "@tailwindcss/vite": "4.3.5",
-    "@tsconfig/node24": "24.0.6",
+    "@tsconfig/node26": "26.0.0",
     "@types/jsdom": "30.0.0",
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "@vitejs/plugin-vue": "6.1.1",
     "@vitejs/plugin-vue-jsx": "5.1.7",
     "@vue/test-utils": "2.6.0",
     "@vue/tsconfig": "0.9.1",
-    "jsdom": "31.0.1",
+    "jsdom": "31.2.0",
     "npm-run-all2": "9.1.0",
-    "oxfmt": "0.81.0",
+    "oxfmt": "0.82.0",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
-    "vite": "8.4.1",
+    "vite": "8.4.2",
     "vite-plugin-vue-devtools": "8.2.1",
     "vitest": "5.1.2",
-    "vue-tsc": "3.4.0"
+    "vue-tsc": "3.4.1"
   }
 }

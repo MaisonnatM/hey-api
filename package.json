@@ -57,26 +57,26 @@
   },
   "devDependencies": {
     "@arethetypeswrong/core": "0.18.5",
-    "@changesets/cli": "3.1.0",
+    "@changesets/cli": "3.2.0",
     "@changesets/get-github-info": "1.0.1",
     "@changesets/get-release-plan": "5.0.3",
     "@changesets/parse": "1.1.0",
     "@changesets/types": "7.1.0",
     "@hey-api/custom-client": "workspace:*",
     "@hey-api/openapi-ts": "workspace:*",
-    "@tsdown/exe": "0.23.8",
-    "@types/node": "26.6.11",
+    "@tsdown/exe": "0.23.10",
+    "@types/node": "26.6.12",
     "@vitest/coverage-v8": "5.1.2",
     "eslint-plugin-simple-import-sort": "14.0.0",
     "eslint-plugin-sort-destructure-keys": "3.0.0",
     "eslint-plugin-typescript-sort-keys": "3.3.0",
     "husky": "9.1.7",
     "lint-staged": "17.7.0",
-    "oxfmt": "0.81.0",
-    "oxlint": "1.96.0",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
     "publint": "0.3.25",
-    "tsdown": "0.23.8",
-    "tsx": "4.23.15",
+    "tsdown": "0.23.10",
+    "tsx": "4.23.16",
     "turbo": "2.11.14",
     "typescript": "7.0.2",
     "vitest": "5.1.2"
@@ -84,5 +84,5 @@
   "engines": {
     "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
   },
-  "packageManager": "pnpm@12.27.0"
+  "packageManager": "pnpm@12.29.0"
 }
