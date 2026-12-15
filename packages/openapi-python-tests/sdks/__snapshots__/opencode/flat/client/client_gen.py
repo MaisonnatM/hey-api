@@ -27,14 +27,14 @@ def build_client_params(fields: list[dict[str, Any]], /, **kwargs) -> dict[str, 
     result: dict[str, Any] = {}
 
     key_map = {}
-    for field in fields:
-        key = field.get("key")
+    for field_config in fields:
+        key = field_config.get("key")
         if key:
             key_map[key] = {
-                "in": field.get("in"),
-                "map": field.get("map", key),
-                "array": field.get("array", False),
-                "binary": field.get("binary", False),
+                "in": field_config.get("in"),
+                "map": field_config.get("map", key),
+                "array": field_config.get("array", False),
+                "binary": field_config.get("binary", False),
             }
 
     for key, value in kwargs.items():
@@ -118,7 +118,7 @@ class BaseClient:
         for key, value in path.items():
             url = url.replace(f"{{{key}}}", quote(str(value), safe=""))
 
-        body = request_options.get("json")
+        body: Any = request_options.get("json")
         if hasattr(body, "model_dump"):
             request_options["json"] = body.model_dump(mode="json", by_alias=True)
 
