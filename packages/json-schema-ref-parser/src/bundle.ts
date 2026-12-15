@@ -366,18 +366,9 @@ const crawl = <S extends object = JSONSchema>({
       // Mark this object as visited BEFORE processing its children
       visitedObjects.add(obj);
 
-      if (
-        'discriminator' in obj &&
-        obj.discriminator &&
-        typeof obj.discriminator === 'object' &&
-        'mapping' in obj.discriminator &&
-        obj.discriminator.mapping &&
-        typeof obj.discriminator.mapping === 'object'
-      ) {
-        discriminatorMappings.push({
-          file: url.stripHash(path),
-          mapping: obj.discriminator.mapping as Record<string, unknown>,
-        });
+      const mapping = getDiscriminatorMapping(obj);
+      if (mapping) {
+        discriminatorMappings.push({ file: url.stripHash(path), mapping });
       }
 
       // Crawl the object in a specific order that's optimized for bundling.
@@ -739,6 +730,17 @@ function targetKey(ref: string): string {
 function removeFromInventory(inventory: Array<InventoryEntry>, entry: any) {
   const index = inventory.indexOf(entry);
   inventory.splice(index, 1);
+}
+
+/**
+ * Returns the `mapping` of an object's `discriminator`, if it has one.
+ */
+export function getDiscriminatorMapping(obj: unknown): Record<string, unknown> | undefined {
+  if (!obj || typeof obj !== 'object' || !('discriminator' in obj)) return;
+  const { discriminator } = obj;
+  if (!discriminator || typeof discriminator !== 'object' || !('mapping' in discriminator)) return;
+  const { mapping } = discriminator;
+  return mapping && typeof mapping === 'object' ? (mapping as Record<string, unknown>) : undefined;
 }
 
 /**

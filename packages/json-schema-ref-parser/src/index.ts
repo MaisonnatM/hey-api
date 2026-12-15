@@ -1,6 +1,6 @@
 import { ono } from '@jsdevtools/ono';
 
-import { bundle as _bundle } from './bundle';
+import { bundle as _bundle, getDiscriminatorMapping } from './bundle';
 import { getJsonSchemaRefParserDefaultOptions } from './options';
 import { newFile, parseFile } from './parse';
 import $Refs from './refs';
@@ -456,27 +456,23 @@ export class $RefParser {
       };
 
       const out: any = {};
+      const discriminatorMapping = getDiscriminatorMapping(obj);
       for (const [k, v] of Object.entries(obj)) {
         if (k === '$ref' && typeof v === 'string') {
           out[k] = rewriteRefString(v);
-        } else if (
-          k === 'discriminator' &&
-          v &&
-          typeof v === 'object' &&
-          'mapping' in v &&
-          v.mapping &&
-          typeof v.mapping === 'object'
-        ) {
+        } else if (k === 'discriminator' && discriminatorMapping) {
           // mapping values are references too, or bare names of this input's
           // schemas, which are renamed like the schemas themselves
           const mapping: Record<string, unknown> = {};
-          for (const [key, value] of Object.entries(v.mapping)) {
+          for (const [key, value] of Object.entries(discriminatorMapping)) {
             if (typeof value !== 'string') {
               mapping[key] = value;
             } else if (value.includes('#')) {
               mapping[key] = rewriteRefString(value);
             } else {
-              mapping[key] = refMap.get(`#/components/schemas/${value}`) ?? rewriteRefString(value);
+              const renamed = refMap.get(`#/components/schemas/${value}`);
+              // only values that look like a path or URL are relative references
+              mapping[key] = renamed ?? (/[./]/.test(value) ? rewriteRefString(value) : value);
             }
           }
           out[k] = { ...cloneAndRewrite(v, refMap, tagMap, opIdPrefix, basePath), mapping };

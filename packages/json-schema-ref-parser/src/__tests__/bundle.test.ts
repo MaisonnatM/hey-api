@@ -898,7 +898,7 @@ describe('bundle', () => {
             Cat: { properties: { petType: { type: 'string' } }, type: 'object' },
             Pet: {
               discriminator: {
-                mapping: { cat: 'Cat', dog: './dog.json' },
+                mapping: { bird: 'Bird', cat: 'Cat', dog: './dog.json' },
                 propertyName: 'petType',
               },
               oneOf: [{ $ref: './dog.json' }, { $ref: '#/components/schemas/Cat' }],
@@ -933,6 +933,8 @@ describe('bundle', () => {
           expect(pet.oneOf[0].$ref).toMatch(/^#\//);
           expect(pet.discriminator.mapping.dog).toBe(pet.oneOf[0].$ref);
           expect(pet.discriminator.mapping.cat).toBe(pet.oneOf[1].$ref);
+          // a bare name that isn't one of the input's schemas stays as is
+          expect(pet.discriminator.mapping.bird).toBe('Bird');
         }
       } finally {
         fs.rmSync(tempDir, { force: true, recursive: true });
