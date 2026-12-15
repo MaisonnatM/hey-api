@@ -1722,7 +1722,7 @@ importers:
         specifier: 7.0.2
         version: 7.0.2
       vite:
-        specifier: ^8.4.3
+        specifier: ^8.4.2
         version: 8.4.3(@devframes/json-render@1.4.0(@devframes/agentic@1.4.0)(@devframes/hub@1.4.0(@devframes/agentic@1.4.0)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0)(srvx@1.0.8))(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0)(srvx@1.0.8))(@types/node@26.6.12)(@vitejs/devtools@0.7.6)(crossws@0.4.17(srvx@1.0.8))(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(srvx@1.0.8)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
 
   web:
