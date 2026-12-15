@@ -127,7 +127,7 @@ function insertSplitSchemasIntoSpec({
  * @param scope - The scope to exclude ('readOnly' or 'writeOnly')
  * @returns boolean - Whether the schema should be removed from its parent
  */
-function pruneSchemaByScope(
+export function pruneSchemaByScope(
   graph: Graph,
   schema: unknown,
   scope: 'readOnly' | 'writeOnly',
@@ -270,6 +270,8 @@ function pruneSchemaByScope(
     // After all removals, if this is type: object and has no structural fields, remove it
     if (
       (schema as Record<string, unknown>).type === 'object' &&
+      // a `$ref` left here points to a schema outside the excluded scope
+      !('$ref' in schema) &&
       !childSchemaRelationships.some(([keyword]) => keyword in schema)
     ) {
       return true;

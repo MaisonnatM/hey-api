@@ -976,6 +976,11 @@ function parseEnum({
     schemaItems.push(irTypeSchema);
   }
 
+  // a `null` type makes the enum nullable even when `enum` lists no `null` value
+  if (schemaTypes.includes('null') && !schemaItems.some((item) => item.type === 'null')) {
+    schemaItems.push({ const: null, type: 'null' });
+  }
+
   irSchema = addItemsToSchema({
     items: schemaItems,
     schema: irSchema,

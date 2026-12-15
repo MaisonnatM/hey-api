@@ -177,4 +177,24 @@ describe('parseV3_1_X', () => {
       });
     },
   );
+
+  it('keeps enum nullability when `type` includes `null` and `enum` has no `null` value', () => {
+    const spec: OpenAPIV3_1.Document = {
+      components: {
+        schemas: {
+          Foo: {
+            enum: ['foo', 'bar'],
+            type: ['string', 'null'],
+          },
+        },
+      },
+      info: { title: 'Test', version: '1' },
+      openapi: '3.1.0',
+    };
+    const context = createContext(spec);
+    parseV3_1_X(context);
+    const items = context.ir.components?.schemas?.Foo?.items;
+    expect(items).toContainEqual({ const: null, type: 'null' });
+    expect(items?.filter((item) => item.type === 'null')).toHaveLength(1);
+  });
 });

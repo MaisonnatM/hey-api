@@ -54,24 +54,30 @@ function resolveEnumKey({
   return key;
 }
 
-function resolveItemsWithKeys(
+export function resolveItemsWithKeys(
   items: Required<TypeScriptFinal>['enumData']['items'],
   plugin: HeyApiTypeScriptPlugin['Instance'],
 ): Array<{ item: (typeof items)[number]; key: string }> {
-  const duplicateCounts: Record<string, number> = {};
+  const usedKeys = new Set<string>();
 
   return items.map((item) => {
-    const baseKey = resolveEnumKey({ baseName: item.key, duplicateAttempt: 0, plugin });
-    const duplicateAttempt = duplicateCounts[baseKey] ?? 0;
-    duplicateCounts[baseKey] = duplicateAttempt + 1;
+    let duplicateAttempt = 0;
+    let key = resolveEnumKey({ baseName: item.key, duplicateAttempt, plugin });
 
-    return {
-      item,
-      key:
-        duplicateAttempt === 0
-          ? baseKey
-          : resolveEnumKey({ baseName: item.key, duplicateAttempt, plugin }),
-    };
+    // a renamed key can collide with the key of another base name
+    // (Etc/GMT-1 renamed to ETC_GMT_12, which Etc/GMT+12 owns)
+    while (usedKeys.has(key)) {
+      duplicateAttempt += 1;
+      const nextKey = resolveEnumKey({ baseName: item.key, duplicateAttempt, plugin });
+      if (nextKey === key) {
+        throw new Error(`Unresolvable enum key conflict: ${item.key}`);
+      }
+      key = nextKey;
+    }
+
+    usedKeys.add(key);
+
+    return { item, key };
   });
 }
 

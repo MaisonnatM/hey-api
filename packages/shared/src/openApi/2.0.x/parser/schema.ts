@@ -516,6 +516,11 @@ function parseEnum({
     schemaItems.push(irTypeSchema);
   }
 
+  // `x-nullable` makes the enum nullable even when `enum` lists no `null` value
+  if (schema['x-nullable'] && !schemaItems.some((item) => item.type === 'null')) {
+    schemaItems.push({ const: null, type: 'null' });
+  }
+
   irSchema = addItemsToSchema({
     items: schemaItems,
     schema: irSchema,
@@ -764,6 +769,21 @@ export function schemaToIrSchema({
   }
 
   if (schema.$ref) {
+    // an `x-nullable` sibling makes `$ref` nullable, like `{ allOf: [{ $ref }], 'x-nullable': true }`
+    if (schema['x-nullable']) {
+      const { $ref, ...remaining } = schema;
+      return parseAllOf({
+        context,
+        schema: {
+          ...remaining,
+          allOf: [{ $ref }],
+        } as SchemaWithRequired<OpenAPIV2.SchemaObject, 'allOf'>,
+        // the wrapper is not inheritance: the containing schema must not
+        // receive discriminator values from the referenced schema
+        state: { ...state, $ref: undefined },
+      });
+    }
+
     return parseRef({
       context,
       schema: schema as SchemaWithRequired<OpenAPIV2.SchemaObject, '$ref'>,

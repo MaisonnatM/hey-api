@@ -66,6 +66,13 @@ describe(`OpenAPI ${version}`, () => {
     },
     {
       config: createConfig({
+        input: 'nullable-ref.json',
+        output: 'nullable-ref',
+      }),
+      description: 'handles x-nullable sibling on $ref',
+    },
+    {
+      config: createConfig({
         input: 'enum-names-values.json',
         output: 'enum-names-values',
       }),
@@ -246,6 +253,13 @@ describe(`OpenAPI ${version}`, () => {
         ],
       }),
       description: 'handles TypeScript const enum modifier',
+    },
+    {
+      config: createConfig({
+        input: 'nullable-enum.yaml',
+        output: 'nullable-enum',
+      }),
+      description: 'handles a nullable enum (x-nullable alongside enum)',
     },
     {
       config: createConfig({
