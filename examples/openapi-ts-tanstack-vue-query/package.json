@@ -24,7 +24,7 @@
   "devDependencies": {
     "@hey-api/openapi-ts": "workspace:*",
     "@tailwindcss/vite": "4.3.5",
-    "@tsconfig/node26": "26.0.0",
+    "@tsconfig/node26": "26.0.2",
     "@types/jsdom": "30.0.0",
     "@types/node": "26.6.12",
     "@vitejs/plugin-vue": "6.1.1",
