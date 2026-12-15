@@ -139,8 +139,7 @@ export function createVisitor(
     },
     intersection(items, schemas, parentSchema, ctx) {
       const hasAnyLazy = items.some((item) => item.meta.hasLazy);
-
-      const { chain } = intersectionToAst({
+      const { chain, isObject } = intersectionToAst({
         childResults: items,
         parentSchema,
         path: ctx.path,
@@ -154,8 +153,9 @@ export function createVisitor(
           default: parentSchema.default,
           format: parentSchema.format,
           hasLazy: hasAnyLazy,
-          isIntersection: true,
+          isIntersection: !isObject,
           isLazy: false,
+          isObject,
           nullable: items.some((i) => i.meta.nullable),
           readonly: items.some((i) => i.meta.readonly),
         },

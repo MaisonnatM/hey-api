@@ -2,14 +2,30 @@ import { $ } from '../../../../ts-dsl';
 import { identifiers } from '../../constants';
 import type { IntersectionResolverContext } from '../../resolvers';
 import type { Chain } from '../../shared/chain';
+import {
+  extendObjectChain,
+  isExtendedObjectChain,
+  shouldExtendObjectIntersection,
+} from '../../shared/object-intersection';
 import type { ZodResult } from '../../shared/types';
 
 function baseNode(ctx: IntersectionResolverContext): Chain {
-  const { childResults } = ctx;
+  const { childResults, schemas } = ctx;
   const { z } = ctx.plugin.imports;
 
   if (!childResults.length) {
     return $(z).attr(identifiers.never).call();
+  }
+
+  if (
+    shouldExtendObjectIntersection({
+      items: childResults,
+      path: ctx.path,
+      plugin: ctx.plugin,
+      schemas,
+    })
+  ) {
+    return extendObjectChain({ members: childResults, mini: true, plugin: ctx.plugin });
   }
 
   let chain = childResults[0]!.chain;
@@ -45,6 +61,8 @@ export function intersectionToAst({
 >): {
   chain: Chain;
   childResults: Array<ZodResult>;
+  /** Whether the chain is the extended object of the default base node, unwrapped. */
+  isObject: boolean;
 } {
   const z = plugin.imports.z;
 
@@ -74,5 +92,6 @@ export function intersectionToAst({
   return {
     chain,
     childResults,
+    isObject: isExtendedObjectChain(chain),
   };
 }

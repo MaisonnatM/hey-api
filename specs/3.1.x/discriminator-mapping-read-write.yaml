@@ -1,0 +1,59 @@
+openapi: 3.1.0
+info:
+  title: OpenAPI 3.1.0 discriminator mapping with read-only members example
+  version: 1
+paths:
+  /pets:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Pet'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pet'
+          description: OK
+components:
+  schemas:
+    Pet:
+      oneOf:
+        - $ref: '#/components/schemas/Dog'
+        - $ref: '#/components/schemas/Cat'
+      discriminator:
+        propertyName: petType
+        mapping:
+          dog: '#/components/schemas/Dog'
+          cat: '#/components/schemas/Cat'
+    Dog:
+      type: object
+      required:
+        - petType
+        - id
+        - bark
+      properties:
+        petType:
+          type: string
+        id:
+          type: string
+          readOnly: true
+        bark:
+          type: boolean
+    Cat:
+      type: object
+      required:
+        - petType
+        - id
+        - meow
+      properties:
+        petType:
+          type: string
+        id:
+          type: string
+          readOnly: true
+        meow:
+          type: boolean

@@ -57,6 +57,7 @@ export const identifiers = {
   record: 'record',
   regex: 'regex',
   register: 'register',
+  shape: 'shape',
   strictObject: 'strictObject',
   string: 'string',
   time: 'time',

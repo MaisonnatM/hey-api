@@ -168,8 +168,36 @@ for (const zodVersion of zodVersions) {
           input: 'discriminator-allof-member.yaml',
           output: 'discriminator-allof-member',
         }),
+        description: 'generates z.discriminatedUnion() when discriminated union members have allOf',
+      },
+      {
+        config: createConfig({
+          input: 'discriminator-allof-variants.yaml',
+          output: 'discriminator-allof-variants',
+        }),
+        description: 'generates discriminated union for allOf-composed object members',
+      },
+      {
+        config: createConfig({
+          input: 'discriminator-allof-extend-guards.yaml',
+          output: 'discriminator-allof-extend-guards',
+        }),
         description:
-          'falls back to z.union() when discriminated union members have allOf (intersection)',
+          'keeps allOf intersections that extending would change, and extends members of inline discriminated unions',
+      },
+      {
+        config: createConfig({
+          input: 'discriminator-mapping-external.yaml',
+          output: 'discriminator-mapping-external',
+        }),
+        description: 'uses discriminator mapping keys for members bundled from external files',
+      },
+      {
+        config: createConfig({
+          input: 'discriminator-mapping-read-write.yaml',
+          output: 'discriminator-mapping-read-write',
+        }),
+        description: 'uses discriminator mapping keys for read/write split members',
       },
       {
         config: createConfig({
