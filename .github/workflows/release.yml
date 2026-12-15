@@ -274,14 +274,10 @@ jobs:
 
   publish-pypi:
     name: Publish to PyPI
-    needs: [release, publish-fork]
+    needs: publish-fork
     if: |
-      !cancelled() && (
-        (needs.release.outputs.published == 'true' &&
-          contains(needs.release.outputs.published-packages, '"name":"@hey-api/openapi-python"')) ||
-        (needs.publish-fork.outputs.published == 'true' &&
-          contains(needs.publish-fork.outputs.published-packages, '"name":"@maisonnatm/openapi-python"'))
-      )
+      needs.publish-fork.outputs.published == 'true' &&
+      contains(needs.publish-fork.outputs.published-packages, '"name":"@maisonnatm/openapi-python"')
     runs-on: ubuntu-latest
     environment:
       name: pypi
