@@ -22,7 +22,7 @@
     "mdast-util-mdx-jsx": "3.2.2",
     "resend": "6.44.0",
     "starlight-theme-flexoki": "0.3.0",
-    "vite": "8.4.2"
+    "vite": "8.4.3"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
