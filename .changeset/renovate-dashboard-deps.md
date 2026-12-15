@@ -5,4 +5,4 @@
 "@hey-api/vite-plugin": patch
 ---
 
-**deps**: update `get-tsconfig` to 4.14.7, `js-yaml` to 5.6.0 and `verkit` to 0.5.0; `@hey-api/vite-plugin` accepts Vite 5 to 8 again instead of only Vite 8.4.1
+**deps**: update `get-tsconfig` to 4.14.7 and `js-yaml` to 5.6.0; `@hey-api/vite-plugin` accepts Vite 5 to 8 again instead of only Vite 8.4.1
