@@ -1,0 +1,69 @@
+openapi: 3.1.0
+info:
+  title: OpenAPI 3.1.0 discriminator with allOf-composed variants example
+  version: 1
+paths:
+  /shapes:
+    get:
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Shape'
+          description: OK
+components:
+  schemas:
+    Shape:
+      oneOf:
+        - $ref: '#/components/schemas/Circle'
+        - $ref: '#/components/schemas/Square'
+      discriminator:
+        propertyName: type
+        mapping:
+          circle: '#/components/schemas/Circle'
+          square: '#/components/schemas/Square'
+    ShapeBase:
+      type: object
+      required:
+        - id
+        - type
+      properties:
+        id:
+          type: string
+        type:
+          type: string
+    Named:
+      type: object
+      properties:
+        name:
+          type: string
+    Circle:
+      allOf:
+        - $ref: '#/components/schemas/ShapeBase'
+        - type: object
+          required:
+            - type
+            - radius
+          properties:
+            type:
+              type: string
+              enum:
+                - circle
+            radius:
+              type: number
+    Square:
+      allOf:
+        - $ref: '#/components/schemas/ShapeBase'
+        - $ref: '#/components/schemas/Named'
+        - type: object
+          required:
+            - type
+            - side
+          properties:
+            type:
+              type: string
+              enum:
+                - square
+            side:
+              type: number

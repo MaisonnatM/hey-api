@@ -173,6 +173,13 @@ for (const zodVersion of zodVersions) {
       },
       {
         config: createConfig({
+          input: 'discriminator-allof-variants.yaml',
+          output: 'discriminator-allof-variants',
+        }),
+        description: 'generates discriminated union for allOf-composed object members',
+      },
+      {
+        config: createConfig({
           input: 'discriminator-mapping-external.yaml',
           output: 'discriminator-mapping-external',
         }),
