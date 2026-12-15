@@ -108,7 +108,7 @@ export default defineConfig({
           apiKey: '2565c35b4ad91c2f8f8ae32cf9bbe899',
           appId: 'OWEH2O8E50',
           disableUserPersonalization: false,
-          indexName: 'openapi-ts docs',
+          indices: ['openapi-ts docs'],
           insights: true,
         }),
         starlightLlmsTxt(),
