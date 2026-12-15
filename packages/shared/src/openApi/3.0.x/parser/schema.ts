@@ -1233,7 +1233,9 @@ export function schemaToIrSchema({
           ...remaining,
           allOf: [{ $ref }],
         } as SchemaWithRequired<OpenAPIV3.SchemaObject, 'allOf'>,
-        state,
+        // the wrapper is not inheritance: the containing schema must not
+        // receive discriminator values from the referenced schema
+        state: { ...state, $ref: undefined },
       });
     }
 

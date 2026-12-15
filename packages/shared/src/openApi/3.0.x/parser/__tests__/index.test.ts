@@ -226,4 +226,39 @@ describe('parseV3_0_X', () => {
     });
     expect(properties?.plain).toEqual({ $ref: '#/components/schemas/Bar' });
   });
+
+  it('keeps the discriminator of a `$ref` with a `nullable` sibling', () => {
+    const spec: OpenAPIV3.Document = {
+      components: {
+        schemas: {
+          Holder: {
+            properties: {
+              pet: {
+                $ref: '#/components/schemas/Pet',
+                nullable: true,
+              } as OpenAPIV3.ReferenceObject,
+            },
+            type: 'object',
+          },
+          Pet: {
+            discriminator: { propertyName: 'kind' },
+            properties: {
+              kind: { type: 'string' },
+            },
+            required: ['kind'],
+            type: 'object',
+          },
+        },
+      },
+      info: { title: 'Test', version: '1' },
+      openapi: '3.0.3',
+      paths: {},
+    };
+    const context = createContext(spec);
+    parseV3_0_X(context);
+    expect(context.ir.components?.schemas?.Holder?.properties?.pet).toEqual({
+      items: [{ $ref: '#/components/schemas/Pet' }, { type: 'null' }],
+      logicalOperator: 'or',
+    });
+  });
 });
