@@ -444,21 +444,36 @@ export class $RefParser {
         return obj;
       }
 
+      const rewriteRefString = (s: string): string => {
+        if (s.startsWith('#')) {
+          return rewriteRef(s, refMap);
+        }
+        if (url.getProtocol(s) === undefined) {
+          // relative external ref -> absolutize against source base path
+          return url.resolve(basePath + '#', s);
+        }
+        return s;
+      };
+
       const out: any = {};
       for (const [k, v] of Object.entries(obj)) {
         if (k === '$ref' && typeof v === 'string') {
-          const s = v as string;
-          if (s.startsWith('#')) {
-            out[k] = rewriteRef(s, refMap);
-          } else {
-            const proto = url.getProtocol(s);
-            if (proto === undefined) {
-              // relative external ref -> absolutize against source base path
-              out[k] = url.resolve(basePath + '#', s);
-            } else {
-              out[k] = s;
-            }
+          out[k] = rewriteRefString(v);
+        } else if (
+          k === 'discriminator' &&
+          v &&
+          typeof v === 'object' &&
+          'mapping' in v &&
+          v.mapping &&
+          typeof v.mapping === 'object'
+        ) {
+          // mapping values are references too; bare schema names (no `#`) stay as-is
+          const mapping: Record<string, unknown> = {};
+          for (const [key, value] of Object.entries(v.mapping)) {
+            mapping[key] =
+              typeof value === 'string' && value.includes('#') ? rewriteRefString(value) : value;
           }
+          out[k] = { ...cloneAndRewrite(v, refMap, tagMap, opIdPrefix, basePath), mapping };
         } else if (k === 'tags' && Array.isArray(v) && v.every((x) => typeof x === 'string')) {
           out[k] = v.map((t) => tagMap.get(t) || t);
         } else if (k === 'operationId' && typeof v === 'string') {

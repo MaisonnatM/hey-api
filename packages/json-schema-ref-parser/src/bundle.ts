@@ -20,7 +20,17 @@ export interface InventoryEntry {
   originalContainerType?: 'schemas' | 'parameters' | 'requestBodies' | 'responses' | 'headers';
   parent: any;
   pathFromRoot: any;
+  refPath: string;
   value: any;
+}
+
+/**
+ * A discriminator `mapping` object and the file it was found in. Mapping
+ * values are references relative to that file.
+ */
+interface DiscriminatorMappingEntry {
+  file: string;
+  mapping: Record<string, unknown>;
 }
 
 /**
@@ -99,6 +109,7 @@ const inventory$Ref = <S extends object = JSONSchema>({
   $refKey,
   $refParent,
   $refs,
+  discriminatorMappings,
   indirections,
   inventory,
   inventoryLookup,
@@ -117,6 +128,10 @@ const inventory$Ref = <S extends object = JSONSchema>({
    */
   $refParent: any;
   $refs: $Refs<S>;
+  /**
+   * Discriminator mappings found while crawling, with the file they belong to
+   */
+  discriminatorMappings: Array<DiscriminatorMappingEntry>;
   /**
    * unknown
    */
@@ -232,6 +247,7 @@ const inventory$Ref = <S extends object = JSONSchema>({
     // The object that contains this $ref pointer
     pathFromRoot,
     // The path to the $ref pointer, from the JSON Schema root
+    refPath: $refPath, // The absolute path the $ref pointer requested, before resolving $ref chains
     value: pointer.value, // The original container type in the external file
   };
 
@@ -253,6 +269,7 @@ const inventory$Ref = <S extends object = JSONSchema>({
 
     crawl({
       $refs,
+      discriminatorMappings,
       indirections: indirections + 1,
       inventory,
       inventoryLookup,
@@ -272,6 +289,7 @@ const inventory$Ref = <S extends object = JSONSchema>({
  */
 const crawl = <S extends object = JSONSchema>({
   $refs,
+  discriminatorMappings,
   indirections,
   inventory,
   inventoryLookup,
@@ -284,6 +302,10 @@ const crawl = <S extends object = JSONSchema>({
   visitedObjects = new WeakSet(),
 }: {
   $refs: $Refs<S>;
+  /**
+   * Discriminator mappings found while crawling, with the file they belong to
+   */
+  discriminatorMappings: Array<DiscriminatorMappingEntry>;
   indirections: number;
   /**
    * An array of already-inventoried $ref pointers
@@ -330,6 +352,7 @@ const crawl = <S extends object = JSONSchema>({
         $refKey: key,
         $refParent: parent,
         $refs,
+        discriminatorMappings,
         indirections,
         inventory,
         inventoryLookup,
@@ -342,6 +365,20 @@ const crawl = <S extends object = JSONSchema>({
     } else {
       // Mark this object as visited BEFORE processing its children
       visitedObjects.add(obj);
+
+      if (
+        'discriminator' in obj &&
+        obj.discriminator &&
+        typeof obj.discriminator === 'object' &&
+        'mapping' in obj.discriminator &&
+        obj.discriminator.mapping &&
+        typeof obj.discriminator.mapping === 'object'
+      ) {
+        discriminatorMappings.push({
+          file: url.stripHash(path),
+          mapping: obj.discriminator.mapping as Record<string, unknown>,
+        });
+      }
 
       // Crawl the object in a specific order that's optimized for bundling.
       // This is important because it determines how `pathFromRoot` gets built,
@@ -370,6 +407,7 @@ const crawl = <S extends object = JSONSchema>({
             $refKey: key,
             $refParent: obj,
             $refs,
+            discriminatorMappings,
             indirections,
             inventory,
             inventoryLookup,
@@ -382,6 +420,7 @@ const crawl = <S extends object = JSONSchema>({
         } else {
           crawl({
             $refs,
+            discriminatorMappings,
             indirections,
             inventory,
             inventoryLookup,
@@ -403,7 +442,11 @@ const crawl = <S extends object = JSONSchema>({
  * Remap external refs by hoisting resolved values into a shared container in the root schema
  * and pointing all occurrences to those internal definitions. Internal refs remain internal.
  */
-function remap(parser: $RefParser, inventory: Array<InventoryEntry>) {
+function remap(
+  parser: $RefParser,
+  inventory: Array<InventoryEntry>,
+  discriminatorMappings: ReadonlyArray<DiscriminatorMappingEntry>,
+) {
   const root = parser.schema as any;
 
   // Group & sort all the $ref pointers, so they're in the order that we need to dereference/remap them
@@ -564,6 +607,14 @@ function remap(parser: $RefParser, inventory: Array<InventoryEntry>) {
     used.add(name);
     return name;
   };
+  // Bundled $ref by target, so discriminator mapping values pointing at the
+  // same target can be rewritten to the same internal reference
+  const bundledRefByTarget = new Map<string, string>();
+  const setBundledRef = (entry: InventoryEntry, ref: string) => {
+    bundledRefByTarget.set(targetKey(entry.refPath), ref);
+    bundledRefByTarget.set(targetKey(entry.file + entry.hash), ref);
+  };
+
   for (const entry of inventory) {
     // Safety check: ensure entry and entry.$ref are valid objects
     if (!entry || !entry.$ref || typeof entry.$ref !== 'object') {
@@ -577,6 +628,7 @@ function remap(parser: $RefParser, inventory: Array<InventoryEntry>) {
       if (!entry.extended && entry.$ref && typeof entry.$ref === 'object') {
         entry.$ref.$ref = decodeURI(entry.hash);
       }
+      setBundledRef(entry, decodeURI(entry.hash));
       continue;
     }
 
@@ -585,6 +637,7 @@ function remap(parser: $RefParser, inventory: Array<InventoryEntry>) {
       if (entry.$ref && typeof entry.$ref === 'object') {
         entry.$ref.$ref = decodeURI(entry.pathFromRoot);
       }
+      setBundledRef(entry, decodeURI(entry.pathFromRoot));
       continue;
     }
 
@@ -649,6 +702,39 @@ function remap(parser: $RefParser, inventory: Array<InventoryEntry>) {
     } else {
       entry.parent[entry.key] = { $ref: refPath };
     }
+    if (!entry.extended) {
+      setBundledRef(entry, refPath);
+    }
+  }
+
+  // Discriminator mapping values are references stored as plain strings, so
+  // the remapping above doesn't reach them. Point each one to the same
+  // internal definition as the `$ref` it names. Values that name no bundled
+  // target (e.g. bare schema names) are left untouched.
+  for (const { file, mapping } of discriminatorMappings) {
+    for (const key in mapping) {
+      const value = mapping[key];
+      if (typeof value !== 'string') {
+        continue;
+      }
+      const bundledRef = bundledRefByTarget.get(targetKey(url.resolve(file, value)));
+      if (bundledRef !== undefined && bundledRef !== value) {
+        mapping[key] = bundledRef;
+      }
+    }
+  }
+}
+
+/**
+ * Normalizes an absolute reference so the same target compares equal
+ * whether its JSON Pointer is percent-encoded or not.
+ */
+function targetKey(ref: string): string {
+  const hash = url.getHash(ref);
+  try {
+    return url.stripHash(ref) + decodeURI(hash);
+  } catch {
+    return url.stripHash(ref) + hash;
   }
 }
 
@@ -672,8 +758,11 @@ export function bundle(parser: $RefParser, options: ParserOptions): void {
   const visitedObjects = new WeakSet<object>();
   const resolvedRefs = new Map<string, any>();
 
+  const discriminatorMappings: Array<DiscriminatorMappingEntry> = [];
+
   crawl<JSONSchema>({
     $refs: parser.$refs,
+    discriminatorMappings,
     indirections: 0,
     inventory,
     inventoryLookup,
@@ -686,5 +775,5 @@ export function bundle(parser: $RefParser, options: ParserOptions): void {
     visitedObjects,
   });
 
-  remap(parser, inventory);
+  remap(parser, inventory, discriminatorMappings);
 }
