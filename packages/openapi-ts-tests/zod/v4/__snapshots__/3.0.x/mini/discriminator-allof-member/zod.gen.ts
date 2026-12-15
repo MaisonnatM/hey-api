@@ -6,29 +6,23 @@ export const zUserNotificationDeleteContentBase = z.object({
   name: z.string()
 });
 
-export const zUserNotificationDeleteContentError = z.intersection(zUserNotificationDeleteContentBase, z.object({
+export const zUserNotificationDeleteContentError = z.extend(zUserNotificationDeleteContentBase, z.object({
   finishedAt: z.iso.datetime(),
   error: z.string()
-}));
+}).shape);
 
-export const zUserNotificationDeleteContentRunning = z.intersection(zUserNotificationDeleteContentBase, z.object({
+export const zUserNotificationDeleteContentRunning = z.extend(zUserNotificationDeleteContentBase, z.object({
   startedAt: z.iso.datetime()
-}));
+}).shape);
 
-export const zUserNotificationDeleteContentSuccess = z.intersection(zUserNotificationDeleteContentBase, z.object({
+export const zUserNotificationDeleteContentSuccess = z.extend(zUserNotificationDeleteContentBase, z.object({
   finishedAt: z.iso.datetime()
-}));
+}).shape);
 
-export const zUserNotificationDeleteContent = z.union([
-  z.intersection(z.object({
-    status: z.literal('running')
-  }), zUserNotificationDeleteContentRunning),
-  z.intersection(z.object({
-    status: z.literal('success')
-  }), zUserNotificationDeleteContentSuccess),
-  z.intersection(z.object({
-    status: z.literal('error')
-  }), zUserNotificationDeleteContentError)
+export const zUserNotificationDeleteContent = z.discriminatedUnion('status', [
+  z.extend(zUserNotificationDeleteContentRunning, { status: z.literal('running') }),
+  z.extend(zUserNotificationDeleteContentSuccess, { status: z.literal('success') }),
+  z.extend(zUserNotificationDeleteContentError, { status: z.literal('error') })
 ]);
 
 /**

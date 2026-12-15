@@ -168,8 +168,7 @@ for (const zodVersion of zodVersions) {
           input: 'discriminator-allof-member.yaml',
           output: 'discriminator-allof-member',
         }),
-        description:
-          'falls back to z.union() when discriminated union members have allOf (intersection)',
+        description: 'generates z.discriminatedUnion() when discriminated union members have allOf',
       },
       {
         config: createConfig({
