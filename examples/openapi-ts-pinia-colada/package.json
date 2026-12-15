@@ -24,7 +24,7 @@
     "@hey-api/openapi-ts": "workspace:*",
     "@pinia/colada-devtools": "2.1.0",
     "@tailwindcss/vite": "4.3.5",
-    "@tsconfig/node26": "26.0.0",
+    "@tsconfig/node26": "26.0.2",
     "@types/jsdom": "30.0.0",
     "@types/node": "26.6.12",
     "@vitejs/devtools": "0.7.6",
