@@ -56,24 +56,26 @@ export function getSignatureParameters({
     }
   }
 
-  const bodySchema =
-    operation.body?.type === 'form-data'
+  const isMultipart = operation.body?.type === 'form-data';
+  const bodySchema = operation.body
+    ? isMultipart
       ? resolveSchema(operation.body.schema)
-      : operation.body?.schema;
+      : operation.body.schema
+    : undefined;
+  const bodyProperties =
+    bodySchema && !bodySchema.logicalOperator && bodySchema.type === 'object'
+      ? bodySchema.properties
+      : undefined;
 
-  if (
-    operation.body?.type === 'form-data' &&
-    (bodySchema?.logicalOperator || bodySchema?.type !== 'object' || !bodySchema.properties)
-  ) {
+  if (isMultipart && !bodyProperties) {
     throw new Error(
       `Unsupported multipart body for ${operation.method.toUpperCase()} ${operation.path}: expected an object schema with properties.`,
     );
   }
 
   if (operation.body && bodySchema) {
-    if (!bodySchema.logicalOperator && bodySchema.type === 'object' && bodySchema.properties) {
-      const properties = bodySchema.properties;
-      for (const key in properties) {
+    if (bodyProperties) {
+      for (const key in bodyProperties) {
         addParameter(key, 'body');
       }
     } else if (bodySchema.$ref) {
@@ -125,10 +127,9 @@ export function getSignatureParameters({
 
   if (operation.body && bodySchema) {
     const location = 'body';
-    if (!bodySchema.logicalOperator && bodySchema.type === 'object' && bodySchema.properties) {
-      const properties = bodySchema.properties;
-      for (const originalName in properties) {
-        const property = properties[originalName]!;
+    if (bodyProperties) {
+      for (const originalName in bodyProperties) {
+        const property = bodyProperties[originalName]!;
         const name = conflicts.has(originalName) ? `${location}_${originalName}` : originalName;
         const resolvedProperty = resolveSchema(property);
         const binaryItem =
@@ -137,7 +138,7 @@ export function getSignatureParameters({
             : undefined;
         const binaryArray = binaryItem?.type === 'string' && binaryItem.format === 'binary';
         const binary =
-          operation.body.type === 'form-data' &&
+          isMultipart &&
           ((resolvedProperty.type === 'string' && resolvedProperty.format === 'binary') ||
             binaryArray);
         const signatureParameter: SignatureParameter = {
@@ -151,12 +152,10 @@ export function getSignatureParameters({
         }
         signatureParameters[name] = signatureParameter;
         fields.push({
-          in: operation.body.type === 'form-data' ? 'multipart' : location,
+          in: isMultipart ? 'multipart' : location,
           key: name,
           ...(binary ? { binary: true } : {}),
-          ...(operation.body.type === 'form-data' && resolvedProperty.type === 'array'
-            ? { array: true }
-            : {}),
+          ...(isMultipart && resolvedProperty.type === 'array' ? { array: true } : {}),
           ...(name !== originalName ? { map: originalName } : {}),
         });
       }
