@@ -1,0 +1,49 @@
+Circle:
+  type: object
+  required:
+    - kind
+    - radius
+  properties:
+    kind:
+      type: string
+    radius:
+      type: number
+Square:
+  type: object
+  required:
+    - kind
+    - side
+  properties:
+    kind:
+      type: string
+    side:
+      type: number
+Animal:
+  oneOf:
+    - $ref: '#/Dog'
+    - $ref: '#/Cat'
+  discriminator:
+    propertyName: species
+    mapping:
+      dog: '#/Dog'
+      cat: '#/Cat'
+Dog:
+  type: object
+  required:
+    - species
+    - bark
+  properties:
+    species:
+      type: string
+    bark:
+      type: boolean
+Cat:
+  type: object
+  required:
+    - species
+    - meow
+  properties:
+    species:
+      type: string
+    meow:
+      type: boolean

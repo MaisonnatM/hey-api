@@ -563,6 +563,27 @@ describe('bundle', () => {
     });
   });
 
+  it('rewrites discriminator mapping values to the bundled $refs', async () => {
+    const refParser = new $RefParser();
+    const pathOrUrlOrSchema = path.join(
+      getSpecsPath(),
+      '3.1.x',
+      'discriminator-mapping-external.yaml',
+    );
+    const schema = (await refParser.bundle({ pathOrUrlOrSchema })) as any;
+
+    const discriminated = Object.values<any>(schema.components.schemas).filter(
+      (value) => value.discriminator?.mapping,
+    );
+    // Shape (root file) and Animal (bundled from the shared file)
+    expect(discriminated).toHaveLength(2);
+    for (const value of discriminated) {
+      expect(Object.values(value.discriminator.mapping)).toEqual(
+        value.oneOf.map((item: { $ref: string }) => item.$ref),
+      );
+    }
+  });
+
   describe('mergeMany', () => {
     it('resolves external $refs that point to the first input without crashing', async () => {
       // regression test for https://github.com/hey-api/hey-api/issues/4146
@@ -748,6 +769,54 @@ describe('bundle', () => {
       const prefixedKey = pathKeys.find((k) => k !== '/pet/{petId}');
       expect(prefixedKey).toBeDefined();
       expect(merged.paths[prefixedKey!].get).toBeDefined();
+    });
+
+    it('rewrites discriminator mapping values of prefixed schemas', async () => {
+      const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'json-schema-ref-parser-'));
+      const createSpec = (title: string, property: string) => ({
+        components: {
+          schemas: {
+            Dog: {
+              properties: { petType: { type: 'string' }, [property]: { type: 'string' } },
+              type: 'object',
+            },
+            Pet: {
+              discriminator: {
+                mapping: { dog: '#/components/schemas/Dog' },
+                propertyName: 'petType',
+              },
+              oneOf: [{ $ref: '#/components/schemas/Dog' }],
+            },
+          },
+        },
+        info: { title, version: '1.0.0' },
+        openapi: '3.1.0',
+        paths: {},
+      });
+
+      try {
+        const firstPath = path.join(tempDir, 'first.json');
+        const secondPath = path.join(tempDir, 'second.json');
+        writeJsonFile(firstPath, createSpec('Spec 1', 'bark'));
+        writeJsonFile(secondPath, createSpec('Spec 2', 'howl'));
+
+        const refParser = new $RefParser();
+        const merged = (await refParser.bundleMany({
+          pathOrUrlOrSchemas: [firstPath, secondPath],
+        })) as any;
+
+        const pets = Object.entries<any>(merged.components.schemas).filter(([name]) =>
+          name.endsWith('Pet'),
+        );
+        expect(pets).toHaveLength(2);
+        for (const [, pet] of pets) {
+          expect(pet.discriminator.mapping.dog).toBe(pet.oneOf[0].$ref);
+        }
+        // schemas are prefixed per input, and each mapping follows its own input
+        expect(new Set(pets.map(([, pet]) => pet.discriminator.mapping.dog)).size).toBe(2);
+      } finally {
+        fs.rmSync(tempDir, { force: true, recursive: true });
+      }
     });
 
     it('merges Swagger 2.0 definitions from multiple inputs', async () => {

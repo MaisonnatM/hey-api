@@ -276,6 +276,20 @@ describe(`OpenAPI ${version}`, () => {
     },
     {
       config: createConfig({
+        input: 'discriminator-mapping-external.yaml',
+        output: 'discriminator-mapping-external',
+      }),
+      description: 'uses discriminator mapping keys for members bundled from external files',
+    },
+    {
+      config: createConfig({
+        input: 'discriminator-mapping-read-write.yaml',
+        output: 'discriminator-mapping-read-write',
+      }),
+      description: 'uses discriminator mapping keys for read/write split members',
+    },
+    {
+      config: createConfig({
         input: 'duplicate-null.json',
         output: 'duplicate-null',
       }),

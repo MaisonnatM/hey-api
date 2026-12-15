@@ -1,0 +1,36 @@
+openapi: 3.1.0
+info:
+  title: OpenAPI 3.1.0 discriminator mapping with external references example
+  version: 1
+paths:
+  /shapes:
+    get:
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Shape'
+          description: OK
+  /animals:
+    get:
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Animal'
+          description: OK
+components:
+  schemas:
+    Shape:
+      oneOf:
+        - $ref: './discriminator-mapping-external-shared.yaml#/Circle'
+        - $ref: './discriminator-mapping-external-shared.yaml#/Square'
+      discriminator:
+        propertyName: kind
+        mapping:
+          circle: './discriminator-mapping-external-shared.yaml#/Circle'
+          square: './discriminator-mapping-external-shared.yaml#/Square'
+    Animal:
+      $ref: './discriminator-mapping-external-shared.yaml#/Animal'
