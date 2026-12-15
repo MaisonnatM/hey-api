@@ -336,6 +336,7 @@ export const unwrapRefs = <T>(value: T): UnwrapRefs<T> => {
 
   if (
     value instanceof Blob ||
+    value instanceof Date ||
     value instanceof FormData ||
     value instanceof ReadableStream ||
     value instanceof AbortSignal
