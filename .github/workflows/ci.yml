@@ -18,12 +18,27 @@ jobs:
     name: Setup
     runs-on: ubuntu-latest
     outputs:
-      node-version: ${{ steps.nvmrc.outputs.node-version }}
+      matrix: ${{ steps.matrix.outputs.include }}
+      node-version: ${{ steps.matrix.outputs.node-version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - id: nvmrc
-        run: echo "node-version=$(cat .nvmrc)" >> $GITHUB_OUTPUT
+      # All Node versions on Ubuntu (fast, catches Node issues), latest Node on other OSes
+      # (catches platform issues). GitHub often has no macOS runner free for this repository,
+      # so macOS runs only nightly and on manual runs.
+      - id: matrix
+        env:
+          WITH_MACOS: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
+        run: |
+          node=$(cat .nvmrc)
+          include=$(jq -nc --arg node "$node" --argjson macos "$WITH_MACOS" '[
+            {os: "ubuntu-latest", label: "Linux, Node 22", "node-version": "22.23.4"},
+            {os: "ubuntu-latest", label: "Linux, Node 24", "node-version": "24.15.0"},
+            {os: "ubuntu-latest", label: "Linux, Node .nvmrc", "node-version": $node, "is-primary": true},
+            {os: "windows-latest", label: "Windows", "node-version": $node}
+          ] + if $macos then [{os: "macos-latest", label: "macOS, non-blocking", "node-version": $node}] else [] end')
+          echo "include=$include" >> "$GITHUB_OUTPUT"
+          echo "node-version=$node" >> "$GITHUB_OUTPUT"
 
   ci:
     name: Build, Lint, Test (${{ matrix.label }})
@@ -37,25 +52,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          # All Node versions on Ubuntu (fast, catches Node issues)
-          - os: ubuntu-latest
-            label: Linux, Node 22
-            node-version: '22.23.4'
-          - os: ubuntu-latest
-            label: Linux, Node 24
-            node-version: '24.15.0'
-          - os: ubuntu-latest
-            label: Linux, Node .nvmrc
-            node-version: ${{ needs.setup.outputs.node-version }}
-            is-primary: true # Primary runner for examples/previews
-          # Latest Node on other OSes (catches platform issues)
-          - os: macos-latest
-            label: macOS, non-blocking
-            node-version: ${{ needs.setup.outputs.node-version }}
-          - os: windows-latest
-            label: Windows
-            node-version: ${{ needs.setup.outputs.node-version }}
+        include: ${{ fromJSON(needs.setup.outputs.matrix) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
