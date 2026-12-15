@@ -1224,6 +1224,19 @@ export function schemaToIrSchema({
   }
 
   if ('$ref' in schema) {
+    // a `nullable` sibling makes `$ref` nullable, like `{ allOf: [{ $ref }], nullable: true }`
+    if ('nullable' in schema && schema.nullable) {
+      const { $ref, ...remaining } = schema;
+      return parseAllOf({
+        context,
+        schema: {
+          ...remaining,
+          allOf: [{ $ref }],
+        } as SchemaWithRequired<OpenAPIV3.SchemaObject, 'allOf'>,
+        state,
+      });
+    }
+
     return parseRef({
       context,
       schema,

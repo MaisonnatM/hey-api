@@ -232,7 +232,7 @@ describe('parseV2_0_X $ref', () => {
     parseV2_0_X(context);
     const properties = context.ir.components?.schemas?.Foo?.properties;
     expect(properties?.sibling).toEqual(properties?.wrapped);
-    expect(properties?.sibling).toEqual({
+    expect(properties?.sibling).toMatchObject({
       items: [{ $ref: '#/components/schemas/Bar' }, { type: 'null' }],
       logicalOperator: 'or',
     });
