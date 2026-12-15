@@ -90,6 +90,35 @@
           }
         }
       }
+    },
+    "/adoptions": {
+      "post": {
+        "operationId": "create_adoption",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "pet": {
+                    "$ref": "#/components/schemas/CreatePet"
+                  },
+                  "note": {
+                    "type": "string"
+                  }
+                },
+                "required": ["pet"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created"
+          }
+        }
+      }
     }
   },
   "components": {
