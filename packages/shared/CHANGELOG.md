@@ -1,5 +1,15 @@
 # @hey-api/shared
 
+## 0.6.5
+
+### Patch Changes
+
+- **parser**: keep enum nullability from `nullable`, `x-nullable` or a `null` type when `enum` lists no `null` value ([#62](https://github.com/MaisonnatM/hey-api/pull/62)) ([`0689289`](https://github.com/MaisonnatM/hey-api/commit/0689289ae9fcab413e0f964a1d6838c011c57e8a)) by [@MaisonnatM](https://github.com/MaisonnatM)
+- **parser**: make a `$ref` nullable when it has a `nullable` (3.0) or `x-nullable` (2.0) sibling ([#62](https://github.com/MaisonnatM/hey-api/pull/62)) ([`0689289`](https://github.com/MaisonnatM/hey-api/commit/0689289ae9fcab413e0f964a1d6838c011c57e8a)) by [@MaisonnatM](https://github.com/MaisonnatM)
+- **parser**: keep an allOf `$ref` with a `type` sibling when splitting read and write schemas ([#62](https://github.com/MaisonnatM/hey-api/pull/62)) ([`0689289`](https://github.com/MaisonnatM/hey-api/commit/0689289ae9fcab413e0f964a1d6838c011c57e8a)) by [@MaisonnatM](https://github.com/MaisonnatM)
+### Updated Dependencies:
+  - @hey-api/json-schema-ref-parser@1.5.5
+
 ## 0.6.4
 
 ### Patch Changes

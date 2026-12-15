@@ -1,5 +1,16 @@
 # @hey-api/openapi-python
 
+## 0.1.5
+
+### Patch Changes
+
+- **plugin(@hey-api/python-sdk)**: type binary multipart fields as bytes and send file and text parts as multipart ([#61](https://github.com/MaisonnatM/hey-api/pull/61)) ([`60194f5`](https://github.com/MaisonnatM/hey-api/commit/60194f59180b59ce63e604a8734157828cba07ba)) by [@MaisonnatM](https://github.com/MaisonnatM)
+- **plugin(@hey-api/python-sdk)**: send path, query, and JSON body parameter values ([#61](https://github.com/MaisonnatM/hey-api/pull/61)) ([`60194f5`](https://github.com/MaisonnatM/hey-api/commit/60194f59180b59ce63e604a8734157828cba07ba)) by [@MaisonnatM](https://github.com/MaisonnatM)
+- **plugin(pydantic)**: generate valid Python enum member names for symbolic and numeric values ([#61](https://github.com/MaisonnatM/hey-api/pull/61)) ([`60194f5`](https://github.com/MaisonnatM/hey-api/commit/60194f59180b59ce63e604a8734157828cba07ba)) by [@MaisonnatM](https://github.com/MaisonnatM)
+### Updated Dependencies:
+  - @hey-api/json-schema-ref-parser@1.5.5
+  - @hey-api/shared@0.6.5
+
 ## 0.1.4
 
 ### Patch Changes
