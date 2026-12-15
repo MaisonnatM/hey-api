@@ -1,5 +1,14 @@
 # @hey-api/openapi-python
 
+## 0.1.4
+
+### Patch Changes
+
+- **pypi**: publish the Python wrapper to PyPI as `maisonnatm-openapi-python` on each fork release. ([#57](https://github.com/MaisonnatM/hey-api/pull/57)) ([`7fd94b6`](https://github.com/MaisonnatM/hey-api/commit/7fd94b6e4f2b049c92054f6ae6c5f1ff565ea8cc)) by [@MaisonnatM](https://github.com/MaisonnatM)
+### Updated Dependencies:
+  - @hey-api/json-schema-ref-parser@1.5.4
+  - @hey-api/shared@0.6.4
+
 ## 0.1.3
 
 ### Patch Changes

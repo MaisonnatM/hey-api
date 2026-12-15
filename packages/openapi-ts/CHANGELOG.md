@@ -1,5 +1,14 @@
 # @hey-api/openapi-ts
 
+## 0.101.3
+
+### Patch Changes
+
+- **deps**: update `get-tsconfig` to 4.14.7 and `js-yaml` to 5.6.0; `@hey-api/vite-plugin` accepts Vite 5 to 8 again instead of only Vite 8.4.1 ([#53](https://github.com/MaisonnatM/hey-api/pull/53)) ([`562031d`](https://github.com/MaisonnatM/hey-api/commit/562031dd26119522ffaadd399bea4523c7c74add)) by [@MaisonnatM](https://github.com/MaisonnatM)
+### Updated Dependencies:
+  - @hey-api/json-schema-ref-parser@1.5.4
+  - @hey-api/shared@0.6.4
+
 ## 0.101.2
 
 ### Patch Changes
