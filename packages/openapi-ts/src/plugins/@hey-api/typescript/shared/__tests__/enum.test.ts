@@ -51,6 +51,17 @@ describe('resolveItemsWithKeys', () => {
     expect(new Set(keys).size).toBe(keys.length);
   });
 
+  it('throws when `nameConflictResolver` cannot resolve a conflict', () => {
+    const items = [makeItem('foo'), makeItem('foo')];
+
+    expect(() =>
+      resolveItemsWithKeys(
+        items,
+        makePlugin(() => 'FOO'),
+      ),
+    ).toThrow('Unresolvable enum key conflict: foo');
+  });
+
   it('assigns the base key without a suffix when nothing collides', () => {
     const items = [makeItem('foo'), makeItem('bar')];
 
