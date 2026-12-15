@@ -2,7 +2,7 @@
 
 import { createSseClient } from '../core/serverSentEvents.gen.js';
 import type { HttpMethod } from '../core/types.gen.js';
-import { getValidRequestBody } from '../core/utils.gen.js';
+import { getValidRequestBody, mergeHeadersToObject } from '../core/utils.gen.js';
 import type { Client, Config, RequestOptions, ResolvedRequestOptions } from './types.gen.js';
 import {
   buildUrl,
@@ -51,7 +51,10 @@ export const createClient = (config: Config = {}): Client => {
     }
 
     if (opts.requestValidator) {
-      await opts.requestValidator(opts);
+      await opts.requestValidator({
+        ...opts,
+        headers: mergeHeadersToObject(opts.headers, options.headers),
+      });
     }
 
     if (opts.body !== undefined && opts.bodySerializer) {
@@ -64,9 +67,18 @@ export const createClient = (config: Config = {}): Client => {
     }
 
     const resolvedOpts = opts as typeof opts & ResolvedRequestOptions<ThrowOnError, Url>;
-    const url = buildUrl(resolvedOpts);
 
-    return { opts: resolvedOpts, url };
+    return { opts: resolvedOpts };
+  };
+
+  const applyRequestInterceptors = async (opts: ResolvedRequestOptions) => {
+    for (const fn of interceptors.request.fns) {
+      if (fn) {
+        await fn(opts);
+      }
+    }
+    // interceptors may change baseUrl, url, path or query, so build the URL after them
+    return buildUrl(opts);
   };
 
   // @ts-expect-error
@@ -76,13 +88,8 @@ export const createClient = (config: Config = {}): Client => {
     let response: Response | undefined;
 
     try {
-      const { opts, url } = await beforeRequest(options);
-
-      for (const fn of interceptors.request.fns) {
-        if (fn) {
-          await fn(opts);
-        }
-      }
+      const { opts } = await beforeRequest(options);
+      const url = await applyRequestInterceptors(opts);
 
       // fetch must be assigned here, otherwise it would throw the error:
       // TypeError: Failed to execute 'fetch' on 'Window': Illegal invocation
@@ -109,6 +116,15 @@ export const createClient = (config: Config = {}): Client => {
           (opts.parseAs === 'auto'
             ? getParseAs(response.headers.get('Content-Type'))
             : opts.parseAs) ?? 'json';
+
+        if (opts.parseAs === 'auto' && parseAs === 'stream') {
+          // nothing asked for a body without Content-Type: release the connection
+          await response.body?.cancel();
+          return {
+            data: undefined,
+            ...result,
+          };
+        }
 
         if (response.status === 204 || response.headers.get('Content-Length') === '0') {
           let emptyData: any;
@@ -209,24 +225,18 @@ export const createClient = (config: Config = {}): Client => {
     request({ ...options, method });
 
   const makeSseFn = (method: Uppercase<HttpMethod>) => async (options: RequestOptions) => {
-    const { opts, url } = await beforeRequest(options);
+    const { opts } = await beforeRequest(options);
     return createSseClient({
       ...opts,
       body: opts.body as BodyInit | null | undefined,
       method,
-      onRequest: async (url, init) => {
-        let request = new Request(url, init);
-        const requestInit = { ...init, url };
-        for (const fn of interceptors.request.fns) {
-          if (fn) {
-            await fn(requestInit as ResolvedRequestOptions);
-            request = new Request(requestInit.url, requestInit);
-          }
-        }
-        return request;
+      onRequest: async (_url, init) => {
+        const requestOpts = { ...opts, ...init } as ResolvedRequestOptions;
+        const url = await applyRequestInterceptors(requestOpts);
+        return new Request(url, requestOpts as RequestInit);
       },
       serializedBody: getValidRequestBody(opts) as BodyInit | null | undefined,
-      url,
+      url: buildUrl(opts),
     });
   };
 

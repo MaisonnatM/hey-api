@@ -11,7 +11,7 @@ import { filter } from 'rxjs/operators';
 
 import { createSseClient } from '../../client-core/bundle/serverSentEvents';
 import type { HttpMethod } from '../../client-core/bundle/types';
-import { getValidRequestBody } from '../../client-core/bundle/utils';
+import { getValidRequestBody, mergeHeadersToObject } from '../../client-core/bundle/utils';
 import type {
   Client,
   Config,
@@ -23,6 +23,7 @@ import {
   buildUrl,
   createConfig,
   createInterceptors,
+  httpHeadersToRecord,
   mergeConfigs,
   mergeHeaders,
   setAuthParams,
@@ -110,7 +111,13 @@ export const createClient = (config: Config = {}): Client => {
     }
 
     if (opts.requestValidator) {
-      await opts.requestValidator(opts);
+      await opts.requestValidator({
+        ...opts,
+        headers: mergeHeadersToObject(
+          httpHeadersToRecord(opts.headers),
+          httpHeadersToRecord(options.headers),
+        ),
+      });
     }
 
     return { opts, req, url };

@@ -27,6 +27,17 @@ describe('getAuthToken', () => {
     expect(token).toBe(`Basic ${btoa('foo:bar')}`);
   });
 
+  it('encodes basic token credentials as UTF-8', async () => {
+    const token = await getAuthToken(
+      {
+        scheme: 'basic',
+        type: 'http',
+      },
+      'jörg:pässwörd€',
+    );
+    expect(token).toBe(`Basic ${Buffer.from('jörg:pässwörd€', 'utf8').toString('base64')}`);
+  });
+
   it('returns raw token', async () => {
     const auth = vi.fn().mockReturnValue('foo');
     const token = await getAuthToken(

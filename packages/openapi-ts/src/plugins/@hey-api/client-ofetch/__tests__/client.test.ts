@@ -512,3 +512,33 @@ describe('FormData boundary handling', () => {
 
 // Note: дополнительные проверки поведения ofetch (responseType/responseStyle/retry)
 // не дублируем, чтобы набор тестов оставался сопоставим с другими клиентами.
+
+describe('request validator', () => {
+  it('receives headers as a plain object with their values as given', async () => {
+    const client = createClient({
+      baseUrl: 'https://example.com',
+      headers: { 'X-Config': 'config' },
+    });
+    const requestValidator = vi.fn().mockRejectedValue(new Error('invalid'));
+
+    await client
+      .request({
+        headers: { 'X-Count': 2, 'X-List': ['a', 'b'] },
+        method: 'GET',
+        ofetch: makeMockOfetch(new Response(null)) as any,
+        requestValidator,
+        url: '/test',
+      })
+      .catch(() => undefined);
+
+    expect(requestValidator).toHaveBeenCalledOnce();
+    const { headers } = requestValidator.mock.calls[0]![0];
+    expect(headers).not.toBeInstanceOf(Headers);
+    expect(headers).toEqual({
+      'X-Count': 2,
+      'X-List': ['a', 'b'],
+      'content-type': 'application/json',
+      'x-config': 'config',
+    });
+  });
+});

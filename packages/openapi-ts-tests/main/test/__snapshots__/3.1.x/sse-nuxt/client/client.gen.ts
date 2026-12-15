@@ -5,7 +5,7 @@ import { reactive, ref, toValue, watch } from 'vue';
 
 import { createSseClient } from '../core/serverSentEvents.gen';
 import type { HttpMethod } from '../core/types.gen';
-import { getValidRequestBody } from '../core/utils.gen';
+import { getValidRequestBody, mergeHeadersToObject } from '../core/utils.gen';
 import type { Client, Config, RequestOptions } from './types.gen';
 import {
   buildUrl,
@@ -44,7 +44,10 @@ export const createClient = (config: Config = {}): Client => {
     }
 
     if (opts.requestValidator) {
-      await opts.requestValidator(opts);
+      await opts.requestValidator({
+        ...opts,
+        headers: mergeHeadersToObject(opts.headers, unwrapRefs(options.headers)),
+      });
     }
 
     const url = buildUrl(opts);
@@ -69,25 +72,26 @@ export const createClient = (config: Config = {}): Client => {
       // asyncContext enabled
       // https://nuxt.com/docs/guide/going-further/experimental-features#asynccontext
       opts.onRequest = [
-        async ({ options }) => {
+        async ({ options: fetchOptions }) => {
           if (security) {
             const authOpts: Parameters<typeof setAuthParams>[0] = {
               auth: opts.auth,
-              headers: options.headers,
-              query: options.query,
+              headers: fetchOptions.headers,
+              query: fetchOptions.query,
               security,
             };
             await setAuthParams(authOpts);
-            if (authOpts.query !== options.query) {
-              options.query = authOpts.query;
+            if (authOpts.query !== fetchOptions.query) {
+              fetchOptions.query = authOpts.query;
             }
           }
 
           if (requestValidator) {
             await requestValidator({
-              ...options,
+              ...fetchOptions,
               // @ts-expect-error
-              body: options.rawBody,
+              body: fetchOptions.rawBody,
+              headers: mergeHeadersToObject(fetchOptions.headers, unwrapRefs(options.headers)),
             });
           }
         },

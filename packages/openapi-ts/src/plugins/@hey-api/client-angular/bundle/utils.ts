@@ -156,7 +156,7 @@ export const getParseAs = (
   const cleanContent = contentType.split(';')[0]?.trim();
 
   if (!cleanContent) {
-    return;
+    return undefined;
   }
 
   if (cleanContent.startsWith('application/json') || cleanContent.endsWith('+json')) {
@@ -177,7 +177,7 @@ export const getParseAs = (
     return 'text';
   }
 
-  return;
+  return undefined;
 };
 
 export async function setAuthParams(
@@ -254,6 +254,22 @@ export const getUrl = ({
     url += `?${search}`;
   }
   return url;
+};
+
+/**
+ * Converts `HttpHeaders` into a plain object that keeps a single value as a
+ * string and several values as an array. Other headers are returned unchanged.
+ */
+export const httpHeadersToRecord = (headers: Config['headers']) => {
+  if (!(headers instanceof HttpHeaders)) {
+    return headers;
+  }
+  const record: Record<string, string | string[]> = {};
+  for (const key of headers.keys()) {
+    const values = headers.getAll(key) ?? [];
+    record[key] = values.length === 1 ? values[0]! : values;
+  }
+  return record;
 };
 
 export const mergeConfigs = (a: Config, b: Config): Config => {

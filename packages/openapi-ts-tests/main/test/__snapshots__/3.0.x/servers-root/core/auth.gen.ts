@@ -26,6 +26,19 @@ export interface Auth {
   type: 'apiKey' | 'http';
 }
 
+/**
+ * Encodes a string as base64 from its UTF-8 bytes, as RFC 7617 recommends for
+ * Basic credentials. `btoa()` alone throws on characters above U+00FF.
+ */
+const encodeBase64 = (value: string): string => {
+  const bytes = new TextEncoder().encode(value);
+  let binary = '';
+  for (let index = 0; index < bytes.length; index++) {
+    binary += String.fromCharCode(bytes[index]!);
+  }
+  return btoa(binary);
+};
+
 export const getAuthToken = async (
   auth: Auth,
   callback: ((auth: Auth) => Promise<AuthToken> | AuthToken) | AuthToken,
@@ -33,7 +46,7 @@ export const getAuthToken = async (
   const token = typeof callback === 'function' ? await callback(auth) : callback;
 
   if (!token) {
-    return;
+    return undefined;
   }
 
   if (auth.scheme === 'bearer') {
@@ -41,7 +54,7 @@ export const getAuthToken = async (
   }
 
   if (auth.scheme === 'basic') {
-    return `Basic ${btoa(token)}`;
+    return `Basic ${encodeBase64(token)}`;
   }
 
   return token;

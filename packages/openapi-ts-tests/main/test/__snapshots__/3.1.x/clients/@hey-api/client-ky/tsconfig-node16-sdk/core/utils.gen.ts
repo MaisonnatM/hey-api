@@ -138,6 +138,42 @@ export const headersToRecord = <T>(
   return record;
 };
 
+/**
+ * Merges headers into a plain object for request validators. Unlike
+ * `mergeHeaders`, values of plain objects keep the shape they were given in
+ * and names keep their casing. A later header replaces an earlier one whose
+ * name matches in any casing, `null` removes it and `undefined` is skipped.
+ */
+export const mergeHeadersToObject = (
+  ...headers: ReadonlyArray<unknown>
+): Record<string, unknown> => {
+  // null prototype so a `__proto__` header stays an own key
+  const merged: Record<string, unknown> = Object.create(null);
+  // lowercased name -> key as stored in `merged`
+  const names = new Map<string, string>();
+  for (const header of headers) {
+    if (!header || typeof header !== 'object') {
+      continue;
+    }
+    for (const [key, value] of Object.entries(headersToRecord(header))) {
+      if (value === undefined) {
+        continue;
+      }
+      const name = key.toLowerCase();
+      const existing = names.get(name);
+      if (existing !== undefined) {
+        delete merged[existing];
+        names.delete(name);
+      }
+      if (value !== null) {
+        merged[key] = value;
+        names.set(name, key);
+      }
+    }
+  }
+  return merged;
+};
+
 export function getValidRequestBody(options: {
   body?: unknown;
   bodySerializer?: BodySerializer | null;
