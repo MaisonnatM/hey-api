@@ -69,6 +69,16 @@ export const createClient = (config: Config = {}): Client => {
     return { opts: resolvedOpts };
   };
 
+  const applyRequestInterceptors = async (opts: ResolvedRequestOptions) => {
+    for (const fn of interceptors.request.fns) {
+      if (fn) {
+        await fn(opts);
+      }
+    }
+    // interceptors may change baseUrl, url, path or query, so build the URL after them
+    return buildUrl(opts);
+  };
+
   // @ts-expect-error
   const request: Client['request'] = async (options) => {
     const throwOnError = options.throwOnError ?? _config.throwOnError;
@@ -77,15 +87,7 @@ export const createClient = (config: Config = {}): Client => {
 
     try {
       const { opts } = await beforeRequest(options);
-
-      for (const fn of interceptors.request.fns) {
-        if (fn) {
-          await fn(opts);
-        }
-      }
-
-      // interceptors may change baseUrl, url, path or query, so build the URL after them
-      const url = buildUrl(opts);
+      const url = await applyRequestInterceptors(opts);
 
       // fetch must be assigned here, otherwise it would throw the error:
       // TypeError: Failed to execute 'fetch' on 'Window': Illegal invocation
@@ -113,6 +115,15 @@ export const createClient = (config: Config = {}): Client => {
             ? getParseAs(response.headers.get('Content-Type'))
             : opts.parseAs) ?? 'json';
 
+        if (opts.parseAs === 'auto' && parseAs === 'stream') {
+          // nothing asked for a body without Content-Type: release the connection
+          await response.body?.cancel();
+          return {
+            data: undefined,
+            ...result,
+          };
+        }
+
         if (response.status === 204 || response.headers.get('Content-Length') === '0') {
           let emptyData: any;
           switch (parseAs) {
@@ -125,11 +136,6 @@ export const createClient = (config: Config = {}): Client => {
               emptyData = new FormData();
               break;
             case 'stream':
-              if (opts.parseAs === 'auto') {
-                // nothing asked for a body without Content-Type: release the connection
-                await response.body?.cancel();
-                break;
-              }
               emptyData = response.body;
               break;
             case 'json':
@@ -159,14 +165,6 @@ export const createClient = (config: Config = {}): Client => {
             break;
           }
           case 'stream':
-            if (opts.parseAs === 'auto') {
-              // nothing asked for a body without Content-Type: release the connection
-              await response.body?.cancel();
-              return {
-                data: undefined,
-                ...result,
-              };
-            }
             return {
               data: response.body,
               ...result,
@@ -232,13 +230,8 @@ export const createClient = (config: Config = {}): Client => {
       method,
       onRequest: async (_url, init) => {
         const requestOpts = { ...opts, ...init } as ResolvedRequestOptions;
-        for (const fn of interceptors.request.fns) {
-          if (fn) {
-            await fn(requestOpts);
-          }
-        }
-        // interceptors may change baseUrl, url, path or query, so build the URL after them
-        return new Request(buildUrl(requestOpts), requestOpts as RequestInit);
+        const url = await applyRequestInterceptors(requestOpts);
+        return new Request(url, requestOpts as RequestInit);
       },
       serializedBody: getValidRequestBody(opts) as BodyInit | null | undefined,
       url: buildUrl(opts),

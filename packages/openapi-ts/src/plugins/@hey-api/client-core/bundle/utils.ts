@@ -147,6 +147,8 @@ export const mergeHeadersToObject = (
 ): Record<string, unknown> => {
   // null prototype so a `__proto__` header stays an own key
   const merged: Record<string, unknown> = Object.create(null);
+  // lowercased name -> key as stored in `merged`
+  const names = new Map<string, string>();
   for (const header of headers) {
     if (!header || typeof header !== 'object') {
       continue;
@@ -156,13 +158,14 @@ export const mergeHeadersToObject = (
         continue;
       }
       const name = key.toLowerCase();
-      for (const existing of Object.keys(merged)) {
-        if (existing.toLowerCase() === name) {
-          delete merged[existing];
-        }
+      const existing = names.get(name);
+      if (existing !== undefined) {
+        delete merged[existing];
+        names.delete(name);
       }
       if (value !== null) {
         merged[key] = value;
+        names.set(name, key);
       }
     }
   }

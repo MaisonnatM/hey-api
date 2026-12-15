@@ -67,32 +67,31 @@ export const createClient = (config: Config = {}): Client => {
     };
 
     const { requestValidator, responseTransformer, responseValidator, security } = opts;
-    const requestHeaders = options.headers;
     if (requestValidator || security) {
       // auth must happen in interceptors otherwise we'd need to require
       // asyncContext enabled
       // https://nuxt.com/docs/guide/going-further/experimental-features#asynccontext
       opts.onRequest = [
-        async ({ options }) => {
+        async ({ options: fetchOptions }) => {
           if (security) {
             const authOpts: Parameters<typeof setAuthParams>[0] = {
               auth: opts.auth,
-              headers: options.headers,
-              query: options.query,
+              headers: fetchOptions.headers,
+              query: fetchOptions.query,
               security,
             };
             await setAuthParams(authOpts);
-            if (authOpts.query !== options.query) {
-              options.query = authOpts.query;
+            if (authOpts.query !== fetchOptions.query) {
+              fetchOptions.query = authOpts.query;
             }
           }
 
           if (requestValidator) {
             await requestValidator({
-              ...options,
+              ...fetchOptions,
               // @ts-expect-error
-              body: options.rawBody,
-              headers: mergeHeadersToObject(options.headers, unwrapRefs(requestHeaders)),
+              body: fetchOptions.rawBody,
+              headers: mergeHeadersToObject(fetchOptions.headers, unwrapRefs(options.headers)),
             });
           }
         },

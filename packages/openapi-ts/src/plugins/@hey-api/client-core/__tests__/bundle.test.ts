@@ -52,7 +52,10 @@ describe('client bundles', () => {
     );
 
     expect(result.error).toBeUndefined();
+    expect(result.status).not.toBeNull();
     expect(bundleFiles.length).toBeGreaterThan(0);
+    // a rejected option (TS5xxx/TS6xxx) stops tsc before type-checking
+    expect(result.stdout).not.toMatch(/error TS[56]\d{3}/);
     const errors = result.stdout.split(/\r?\n/).filter((line) => line.includes('error TS7030'));
     expect(errors).toEqual([]);
   });

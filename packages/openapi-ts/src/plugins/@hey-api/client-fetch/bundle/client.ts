@@ -118,6 +118,17 @@ export const createClient = (config: Config = {}): Client => {
             ? getParseAs(response.headers.get('Content-Type'))
             : opts.parseAs) ?? 'json';
 
+        if (opts.parseAs === 'auto' && parseAs === 'stream') {
+          // nothing asked for a body without Content-Type: release the connection
+          await response.body?.cancel();
+          return opts.responseStyle === 'data'
+            ? undefined
+            : {
+                data: undefined,
+                ...result,
+              };
+        }
+
         if (response.status === 204 || response.headers.get('Content-Length') === '0') {
           let emptyData: any;
           switch (parseAs) {
@@ -130,11 +141,6 @@ export const createClient = (config: Config = {}): Client => {
               emptyData = new FormData();
               break;
             case 'stream':
-              if (opts.parseAs === 'auto') {
-                // nothing asked for a body without Content-Type: release the connection
-                await response.body?.cancel();
-                break;
-              }
               emptyData = response.body;
               break;
             case 'json':
@@ -166,16 +172,6 @@ export const createClient = (config: Config = {}): Client => {
             break;
           }
           case 'stream':
-            if (opts.parseAs === 'auto') {
-              // nothing asked for a body without Content-Type: release the connection
-              await response.body?.cancel();
-              return opts.responseStyle === 'data'
-                ? undefined
-                : {
-                    data: undefined,
-                    ...result,
-                  };
-            }
             return opts.responseStyle === 'data'
               ? response.body
               : {
