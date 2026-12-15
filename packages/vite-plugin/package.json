@@ -52,10 +52,10 @@
   "devDependencies": {
     "@hey-api/openapi-ts": "workspace:*",
     "typescript": "7.0.2",
-    "vite": "^8.4.1"
+    "vite": "^8.4.2"
   },
   "peerDependencies": {
     "@hey-api/openapi-ts": "workspace:*",
-    "vite": "8.4.1"
+    "vite": "^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0"
   }
 }
