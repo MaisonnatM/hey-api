@@ -102,6 +102,11 @@ function narrowsProperty({
     return false;
   }
 
+  // a format can change the runtime type the validator accepts (`binary` is a Blob)
+  if (later.schema.format && (type !== 'string' || later.schema.format === 'binary')) {
+    return false;
+  }
+
   if (later.schema.type === type) return true;
 
   return (
@@ -113,8 +118,9 @@ function narrowsProperty({
 
 /**
  * Whether folding the objects with `.extend()` validates the same values as
- * their intersection: they share an additional properties policy, and each
- * property declared again narrows its earlier declaration.
+ * their intersection: they share an additional properties policy (and, when
+ * strict, the same property names), and each property declared again narrows
+ * its earlier declaration.
  */
 function extendsLikeIntersection(objects: ReadonlyArray<IR.SchemaObject>): boolean {
   const policies = new Set(

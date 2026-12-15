@@ -12,6 +12,16 @@ export const zConstrainedBase = z.object({
   n: z.int().check(z.gte(10))
 });
 
+export const zStrictBase = z.strictObject({
+  id: z.optional(z.string()),
+  kind: z.string()
+});
+
+export const zFileBase = z.object({
+  file: z.string(),
+  kind: z.string()
+});
+
 export const zDefaultedBase = z._default(z.object({
   kind: z.optional(z.string())
 }), { kind: 'defaulted' });
@@ -33,6 +43,15 @@ export const zRequiredElsewhere = z.intersection(zBase, z.object({
   kind: z.enum(['required'])
 }));
 
+export const zBothStrict = z.intersection(zStrictBase, z.strictObject({
+  kind: z.enum(['both-strict'])
+}));
+
+export const zBinary = z.intersection(zFileBase, z.object({
+  file: z.instanceof(Blob),
+  kind: z.enum(['binary'])
+}));
+
 export const zGuarded = z.union([
   z.intersection(z.object({
     kind: z.literal('overlapping')
@@ -45,7 +64,13 @@ export const zGuarded = z.union([
   }), zStrict),
   z.intersection(z.object({
     kind: z.literal('required')
-  }), zRequiredElsewhere)
+  }), zRequiredElsewhere),
+  z.intersection(z.object({
+    kind: z.literal('both-strict')
+  }), zBothStrict),
+  z.intersection(z.object({
+    kind: z.literal('binary')
+  }), zBinary)
 ]);
 
 export const zEventCreated = z.extend(zBase, z.object({

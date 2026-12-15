@@ -27,6 +27,8 @@ components:
         - $ref: '#/components/schemas/Defaulted'
         - $ref: '#/components/schemas/Strict'
         - $ref: '#/components/schemas/RequiredElsewhere'
+        - $ref: '#/components/schemas/BothStrict'
+        - $ref: '#/components/schemas/Binary'
       discriminator:
         propertyName: kind
         mapping:
@@ -34,6 +36,8 @@ components:
           defaulted: '#/components/schemas/Defaulted'
           strict: '#/components/schemas/Strict'
           required: '#/components/schemas/RequiredElsewhere'
+          both-strict: '#/components/schemas/BothStrict'
+          binary: '#/components/schemas/Binary'
     Base:
       type: object
       required:
@@ -54,6 +58,26 @@ components:
         n:
           type: integer
           minimum: 10
+    StrictBase:
+      type: object
+      additionalProperties: false
+      required:
+        - kind
+      properties:
+        id:
+          type: string
+        kind:
+          type: string
+    FileBase:
+      type: object
+      required:
+        - file
+        - kind
+      properties:
+        file:
+          type: string
+        kind:
+          type: string
     DefaultedBase:
       type: object
       default:
@@ -110,6 +134,33 @@ components:
               type: string
               enum:
                 - required
+    BothStrict:
+      allOf:
+        - $ref: '#/components/schemas/StrictBase'
+        - type: object
+          additionalProperties: false
+          required:
+            - kind
+          properties:
+            kind:
+              type: string
+              enum:
+                - both-strict
+    Binary:
+      allOf:
+        - $ref: '#/components/schemas/FileBase'
+        - type: object
+          required:
+            - file
+            - kind
+          properties:
+            file:
+              type: string
+              format: binary
+            kind:
+              type: string
+              enum:
+                - binary
     EventCreated:
       allOf:
         - $ref: '#/components/schemas/Base'
