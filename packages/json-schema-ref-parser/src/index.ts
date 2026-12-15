@@ -467,11 +467,17 @@ export class $RefParser {
           v.mapping &&
           typeof v.mapping === 'object'
         ) {
-          // mapping values are references too; bare schema names (no `#`) stay as-is
+          // mapping values are references too, or bare names of this input's
+          // schemas, which are renamed like the schemas themselves
           const mapping: Record<string, unknown> = {};
           for (const [key, value] of Object.entries(v.mapping)) {
-            mapping[key] =
-              typeof value === 'string' && value.includes('#') ? rewriteRefString(value) : value;
+            if (typeof value !== 'string') {
+              mapping[key] = value;
+            } else if (value.includes('#')) {
+              mapping[key] = rewriteRefString(value);
+            } else {
+              mapping[key] = refMap.get(`#/components/schemas/${value}`) ?? rewriteRefString(value);
+            }
           }
           out[k] = { ...cloneAndRewrite(v, refMap, tagMap, opIdPrefix, basePath), mapping };
         } else if (k === 'tags' && Array.isArray(v) && v.every((x) => typeof x === 'string')) {

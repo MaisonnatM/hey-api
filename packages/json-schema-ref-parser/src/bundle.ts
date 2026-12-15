@@ -702,9 +702,7 @@ function remap(
     } else {
       entry.parent[entry.key] = { $ref: refPath };
     }
-    if (!entry.extended) {
-      setBundledRef(entry, refPath);
-    }
+    setBundledRef(entry, refPath);
   }
 
   // Discriminator mapping values are references stored as plain strings, so
