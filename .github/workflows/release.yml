@@ -274,14 +274,18 @@ jobs:
 
   publish-pypi:
     name: Publish to PyPI
-    needs: release
+    needs: [release, publish-fork]
     if: |
-      needs.release.outputs.published == 'true' &&
-      contains(needs.release.outputs.published-packages, '"name":"@hey-api/openapi-python"')
+      !cancelled() && (
+        (needs.release.outputs.published == 'true' &&
+          contains(needs.release.outputs.published-packages, '"name":"@hey-api/openapi-python"')) ||
+        (needs.publish-fork.outputs.published == 'true' &&
+          contains(needs.publish-fork.outputs.published-packages, '"name":"@maisonnatm/openapi-python"'))
+      )
     runs-on: ubuntu-latest
     environment:
       name: pypi
-      url: https://pypi.org/p/hey-api
+      url: https://pypi.org/p/maisonnatm-openapi-python
     permissions:
       id-token: write
     steps:
@@ -331,6 +335,9 @@ jobs:
     name: Release fork to npm
     if: github.repository == 'MaisonnatM/hey-api' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    outputs:
+      published: ${{ steps.changesets.outputs.published }}
+      published-packages: ${{ steps.changesets.outputs.published-packages }}
     permissions:
       contents: write
       id-token: write

@@ -9,13 +9,13 @@ OpenAPI to Python code generator. Production-grade SDKs and Pydantic models. Bui
 Install:
 
 ```sh
-uv add hey-api
+uv add maisonnatm-openapi-python
 ```
 
 Or run without installing:
 
 ```sh
-uvx hey-api --help
+uvx --from maisonnatm-openapi-python hey-api --help
 ```
 
 ### pip
@@ -23,13 +23,13 @@ uvx hey-api --help
 Install:
 
 ```sh
-pip install hey-api
+pip install maisonnatm-openapi-python
 ```
 
 Or run without installing:
 
 ```sh
-pipx run hey-api
+pipx run --spec maisonnatm-openapi-python hey-api --help
 ```
 
 ## Usage
@@ -43,3 +43,4 @@ hey-api --help
 - [Manual](https://heyapi.dev/docs/openapi/python/get-started)
 - [GitHub](https://github.com/MaisonnatM/hey-api)
 - [npm](https://npmjs.com/package/@maisonnatm/openapi-python)
+- [PyPI](https://pypi.org/project/maisonnatm-openapi-python)

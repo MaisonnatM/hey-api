@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build platform-specific wheels for hey-api.
+"""Build platform-specific wheels for maisonnatm-openapi-python.
 
 Requires: pip install hatchling wheel
 
@@ -82,7 +82,7 @@ def build_wheel(binary_path: Path, platform_tag: str, dist_dir: Path) -> None:
 
     # Re-tag with correct platform. `wheel tags` updates the internal
     # WHEEL metadata (Tag + Root-Is-Purelib) AND renames the file.
-    for whl in sorted(dist_dir.glob("hey_api-*-py3-none-any.whl")):
+    for whl in sorted(dist_dir.glob("maisonnatm_openapi_python-*-py3-none-any.whl")):
         subprocess.run(
             [
                 sys.executable, "-m", "wheel", "tags",

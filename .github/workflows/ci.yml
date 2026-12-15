@@ -29,8 +29,7 @@ jobs:
     name: Build, Lint, Test (${{ matrix.label }})
     needs: setup
     runs-on: ${{ matrix.os }}
-    continue-on-error: ${{ matrix.os == 'macos-latest' }}
-    env:
+    env: &ci-env
       TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
       TURBO_TELEMETRY_DISABLED: 1
       TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
@@ -50,13 +49,10 @@ jobs:
             node-version: ${{ needs.setup.outputs.node-version }}
             is-primary: true # Primary runner for examples/previews
           # Latest Node on other OSes (catches platform issues)
-          - os: macos-latest
-            label: macOS, non-blocking
-            node-version: ${{ needs.setup.outputs.node-version }}
           - os: windows-latest
             label: Windows
             node-version: ${{ needs.setup.outputs.node-version }}
-    steps:
+    steps: &ci-steps
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
@@ -103,6 +99,22 @@ jobs:
         run: ./scripts/publish-preview-packages.sh
         env:
           TURBO_SCM_BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+
+  # GitHub often has no macOS runner free for this repository; nightly and manual runs only.
+  ci-macos:
+    name: Build, Lint, Test (${{ matrix.label }})
+    needs: setup
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: macos-latest
+    continue-on-error: true
+    env: *ci-env
+    strategy:
+      matrix:
+        include:
+          - label: macOS, non-blocking
+            node-version: ${{ needs.setup.outputs.node-version }}
+            is-primary: false
+    steps: *ci-steps
 
   executables:
     name: Executables (${{ matrix.package }})

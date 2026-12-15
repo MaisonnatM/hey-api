@@ -2,4 +2,4 @@
 
 from importlib.metadata import version
 
-__version__ = version("hey-api")
+__version__ = version("maisonnatm-openapi-python")
