@@ -724,3 +724,87 @@ describe('issue #3805: custom ky instance defaults should not be overridden by u
     expect(mockFetchCall![0].credentials).toBe('include');
   });
 });
+
+describe('response body without Content-Type', () => {
+  const client = createClient({ baseUrl: 'https://example.com' });
+
+  const createStream = () => {
+    const cancel = vi.fn();
+    return { cancel, stream: new ReadableStream({ cancel }) };
+  };
+
+  it('cancels the body when parseAs is inferred', async () => {
+    const { cancel, stream } = createStream();
+    const mockKy = vi.fn().mockResolvedValue(new Response(stream, { status: 200 }));
+
+    const result = await client.request({
+      ky: mockKy as Partial<KyInstance> as KyInstance,
+      method: 'GET',
+      url: '/test',
+    });
+
+    expect(result.data).toBeUndefined();
+    expect(cancel).toHaveBeenCalledOnce();
+  });
+
+  it('cancels the body of a zero-length response when parseAs is inferred', async () => {
+    const { cancel, stream } = createStream();
+    const mockKy = vi
+      .fn()
+      .mockResolvedValue(new Response(stream, { headers: { 'Content-Length': '0' }, status: 200 }));
+
+    const result = await client.request({
+      ky: mockKy as Partial<KyInstance> as KyInstance,
+      method: 'GET',
+      url: '/test',
+    });
+
+    expect(result.data).toBeUndefined();
+    expect(cancel).toHaveBeenCalledOnce();
+  });
+
+  it('returns the body when parseAs is stream', async () => {
+    const { cancel, stream } = createStream();
+    const mockKy = vi.fn().mockResolvedValue(new Response(stream, { status: 200 }));
+
+    const result = await client.request({
+      ky: mockKy as Partial<KyInstance> as KyInstance,
+      method: 'GET',
+      parseAs: 'stream',
+      url: '/test',
+    });
+
+    expect(result.data).toBeInstanceOf(ReadableStream);
+    expect(cancel).not.toHaveBeenCalled();
+  });
+});
+
+describe('request validator', () => {
+  it('receives headers as a plain object with their values as given', async () => {
+    const client = createClient({
+      baseUrl: 'https://example.com',
+      headers: { 'X-Config': 'config' },
+    });
+    const requestValidator = vi.fn().mockRejectedValue(new Error('invalid'));
+
+    await client
+      .request({
+        headers: { 'X-Count': 2, 'X-List': ['a', 'b'] },
+        ky: vi.fn() as Partial<KyInstance> as KyInstance,
+        method: 'GET',
+        requestValidator,
+        url: '/test',
+      })
+      .catch(() => undefined);
+
+    expect(requestValidator).toHaveBeenCalledOnce();
+    const { headers } = requestValidator.mock.calls[0]![0];
+    expect(headers).not.toBeInstanceOf(Headers);
+    expect(headers).toEqual({
+      'X-Count': 2,
+      'X-List': ['a', 'b'],
+      'content-type': 'application/json',
+      'x-config': 'config',
+    });
+  });
+});

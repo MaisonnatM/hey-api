@@ -140,3 +140,33 @@ describe('buildUrl', () => {
     );
   });
 });
+
+describe('request validator', () => {
+  const runOnRequest = vi.fn(async (_url: string, options: Record<string, any>) => {
+    for (const hook of options.onRequest) {
+      await hook({ options: { ...options, headers: new Headers(options.headers) } });
+    }
+    return {};
+  });
+
+  it('receives headers as a plain object with their values as given', async () => {
+    const client = createClient({
+      baseURL: 'https://example.com',
+      headers: { 'X-Config': 'config' },
+    });
+    const requestValidator = vi.fn();
+
+    await client.get({
+      $fetch: runOnRequest as any,
+      composable: '$fetch',
+      headers: { 'X-Count': 2, 'X-List': ['a', 'b'] },
+      requestValidator,
+      url: '/test',
+    });
+
+    expect(requestValidator).toHaveBeenCalledOnce();
+    const { headers } = requestValidator.mock.calls[0]![0];
+    expect(headers).not.toBeInstanceOf(Headers);
+    expect(headers).toEqual({ 'X-Count': 2, 'X-List': ['a', 'b'], 'x-config': 'config' });
+  });
+});

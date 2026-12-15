@@ -183,3 +183,28 @@ describe('requestOptions serialized request body handling', () => {
     },
   );
 });
+
+describe('request validator', () => {
+  it('receives headers as a plain object with their values as given', async () => {
+    const client = createClient({
+      baseUrl: 'https://example.com',
+      headers: { 'X-Config': 'config' },
+    });
+    const requestValidator = vi.fn().mockRejectedValue(new Error('invalid'));
+
+    await client
+      .request({
+        headers: { 'X-Count': 2, 'X-List': ['a', 'b'] },
+        httpClient: vi.fn() as Partial<HttpClient> as HttpClient,
+        method: 'GET',
+        requestValidator,
+        url: '/test',
+      })
+      .catch(() => undefined);
+
+    expect(requestValidator).toHaveBeenCalledOnce();
+    const { headers } = requestValidator.mock.calls[0]![0];
+    expect(headers).not.toBeInstanceOf(HttpHeaders);
+    expect(headers).toEqual({ 'X-Config': 'config', 'X-Count': 2, 'X-List': ['a', 'b'] });
+  });
+});
