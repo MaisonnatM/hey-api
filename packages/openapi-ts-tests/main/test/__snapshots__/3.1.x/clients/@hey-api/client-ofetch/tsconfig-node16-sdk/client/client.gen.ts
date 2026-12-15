@@ -4,7 +4,7 @@ import { ofetch, type ResponseType as OfetchResponseType } from 'ofetch';
 
 import { createSseClient } from '../core/serverSentEvents.gen.js';
 import type { HttpMethod } from '../core/types.gen.js';
-import { getValidRequestBody } from '../core/utils.gen.js';
+import { getValidRequestBody, mergeHeadersToObject } from '../core/utils.gen.js';
 import type { Client, Config, RequestOptions, ResolvedRequestOptions } from './types.gen.js';
 import {
   buildOfetchOptions,
@@ -53,7 +53,10 @@ export const createClient = (config: Config = {}): Client => {
     }
 
     if (opts.requestValidator) {
-      await opts.requestValidator(opts);
+      await opts.requestValidator({
+        ...opts,
+        headers: mergeHeadersToObject(opts.headers, options.headers),
+      });
     }
 
     if (opts.body !== undefined && opts.bodySerializer) {

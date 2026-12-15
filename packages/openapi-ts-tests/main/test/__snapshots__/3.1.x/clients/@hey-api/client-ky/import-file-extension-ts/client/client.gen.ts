@@ -5,7 +5,7 @@ import ky, { isHTTPError } from 'ky';
 
 import { createSseClient } from '../core/serverSentEvents.gen.ts';
 import type { HttpMethod } from '../core/types.gen.ts';
-import { getValidRequestBody } from '../core/utils.gen.ts';
+import { getValidRequestBody, mergeHeadersToObject } from '../core/utils.gen.ts';
 import type { Client, Config, RequestOptions, ResolvedRequestOptions } from './types.gen.ts';
 import type { Middleware } from './utils.gen.ts';
 import {
@@ -77,7 +77,10 @@ export const createClient = (config: Config = {}): Client => {
     }
 
     if (opts.requestValidator) {
-      await opts.requestValidator(opts);
+      await opts.requestValidator({
+        ...opts,
+        headers: mergeHeadersToObject(opts.headers, options.headers),
+      });
     }
 
     if (opts.body !== undefined && opts.bodySerializer) {
@@ -235,6 +238,11 @@ export const createClient = (config: Config = {}): Client => {
               emptyData = new FormData();
               break;
             case 'stream':
+              if (opts.parseAs === 'auto') {
+                // nothing asked for a body without Content-Type: release the connection
+                await response.body?.cancel();
+                break;
+              }
               emptyData = response.body;
               break;
             case 'json':
@@ -266,6 +274,16 @@ export const createClient = (config: Config = {}): Client => {
             break;
           }
           case 'stream':
+            if (opts.parseAs === 'auto') {
+              // nothing asked for a body without Content-Type: release the connection
+              await response.body?.cancel();
+              return opts.responseStyle === 'data'
+                ? undefined
+                : {
+                    data: undefined,
+                    ...result,
+                  };
+            }
             return opts.responseStyle === 'data'
               ? response.body
               : {
