@@ -36,7 +36,7 @@ describe('Pydantic enum member names', () => {
         '--locked',
         'python',
         '-c',
-        'import json, sys; sys.path.insert(0, sys.argv[1]); from pydantic_gen import Magnitude, Reaction; print(json.dumps([m.value for m in Reaction] + [m.value for m in Magnitude], ensure_ascii=False))',
+        'import json, sys; sys.path.insert(0, sys.argv[1]); from pydantic_gen import Magnitude, Reaction; print(json.dumps([m.value for m in Reaction] + [m.value for m in Magnitude]))',
         config.output,
       ],
       { cwd: path.resolve(import.meta.dirname, '../../../..'), encoding: 'utf-8' },
