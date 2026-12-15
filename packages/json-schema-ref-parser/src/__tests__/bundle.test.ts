@@ -584,6 +584,77 @@ describe('bundle', () => {
     }
   });
 
+  it('rewrites discriminator mapping values whose only target occurrence has siblings', async () => {
+    const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'json-schema-ref-parser-'));
+    try {
+      const rootPath = path.join(tempDir, 'root.json');
+      writeJsonFile(path.join(tempDir, 'animals.json'), {
+        Dog: { properties: { petType: { type: 'string' } }, type: 'object' },
+      });
+      writeJsonFile(rootPath, {
+        components: {
+          schemas: {
+            Pet: {
+              discriminator: {
+                mapping: { dog: 'animals.json#/Dog' },
+                propertyName: 'petType',
+              },
+              oneOf: [{ $ref: 'animals.json#/Dog', description: 'A dog' }],
+            },
+          },
+        },
+        info: { title: 'Spec', version: '1.0.0' },
+        openapi: '3.1.0',
+        paths: {},
+      });
+
+      const refParser = new $RefParser();
+      const schema = (await refParser.bundle({ pathOrUrlOrSchema: rootPath })) as any;
+
+      const pet = schema.components.schemas.Pet;
+      expect(pet.oneOf[0].$ref).toMatch(/^#\//);
+      expect(pet.discriminator.mapping.dog).toBe(pet.oneOf[0].$ref);
+    } finally {
+      fs.rmSync(tempDir, { force: true, recursive: true });
+    }
+  });
+
+  it('rewrites whole-document discriminator mapping values', async () => {
+    const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'json-schema-ref-parser-'));
+    try {
+      const rootPath = path.join(tempDir, 'root.json');
+      writeJsonFile(path.join(tempDir, 'dog.json'), {
+        properties: { petType: { type: 'string' } },
+        type: 'object',
+      });
+      writeJsonFile(rootPath, {
+        components: {
+          schemas: {
+            Pet: {
+              discriminator: {
+                mapping: { dog: './dog.json' },
+                propertyName: 'petType',
+              },
+              oneOf: [{ $ref: './dog.json' }],
+            },
+          },
+        },
+        info: { title: 'Spec', version: '1.0.0' },
+        openapi: '3.1.0',
+        paths: {},
+      });
+
+      const refParser = new $RefParser();
+      const schema = (await refParser.bundle({ pathOrUrlOrSchema: rootPath })) as any;
+
+      const pet = schema.components.schemas.Pet;
+      expect(pet.oneOf[0].$ref).toMatch(/^#\//);
+      expect(pet.discriminator.mapping.dog).toBe(pet.oneOf[0].$ref);
+    } finally {
+      fs.rmSync(tempDir, { force: true, recursive: true });
+    }
+  });
+
   describe('mergeMany', () => {
     it('resolves external $refs that point to the first input without crashing', async () => {
       // regression test for https://github.com/hey-api/hey-api/issues/4146
@@ -814,6 +885,55 @@ describe('bundle', () => {
         }
         // schemas are prefixed per input, and each mapping follows its own input
         expect(new Set(pets.map(([, pet]) => pet.discriminator.mapping.dog)).size).toBe(2);
+      } finally {
+        fs.rmSync(tempDir, { force: true, recursive: true });
+      }
+    });
+
+    it('rewrites whole-document and schema name discriminator mapping values', async () => {
+      const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'json-schema-ref-parser-'));
+      const createSpec = (title: string) => ({
+        components: {
+          schemas: {
+            Cat: { properties: { petType: { type: 'string' } }, type: 'object' },
+            Pet: {
+              discriminator: {
+                mapping: { cat: 'Cat', dog: './dog.json' },
+                propertyName: 'petType',
+              },
+              oneOf: [{ $ref: './dog.json' }, { $ref: '#/components/schemas/Cat' }],
+            },
+          },
+        },
+        info: { title, version: '1.0.0' },
+        openapi: '3.1.0',
+        paths: {},
+      });
+
+      try {
+        const firstPath = path.join(tempDir, 'first.json');
+        const secondPath = path.join(tempDir, 'second.json');
+        writeJsonFile(path.join(tempDir, 'dog.json'), {
+          properties: { petType: { type: 'string' } },
+          type: 'object',
+        });
+        writeJsonFile(firstPath, createSpec('Spec 1'));
+        writeJsonFile(secondPath, createSpec('Spec 2'));
+
+        const refParser = new $RefParser();
+        const merged = (await refParser.bundleMany({
+          pathOrUrlOrSchemas: [firstPath, secondPath],
+        })) as any;
+
+        const pets = Object.entries<any>(merged.components.schemas).filter(([name]) =>
+          name.endsWith('Pet'),
+        );
+        expect(pets).toHaveLength(2);
+        for (const [, pet] of pets) {
+          expect(pet.oneOf[0].$ref).toMatch(/^#\//);
+          expect(pet.discriminator.mapping.dog).toBe(pet.oneOf[0].$ref);
+          expect(pet.discriminator.mapping.cat).toBe(pet.oneOf[1].$ref);
+        }
       } finally {
         fs.rmSync(tempDir, { force: true, recursive: true });
       }
