@@ -7,7 +7,6 @@ import { maybeBigInt, shouldCoerceToBigInt } from '../../shared/utils/coerce';
 import { identifiers } from '../constants';
 import { ZodContracts } from '../contracts';
 import { defaultMeta, inheritMeta } from '../shared/meta';
-import { emitsExtendedObject } from '../shared/object-intersection';
 import type { ProcessorContext } from '../shared/processor';
 import type { ZodFinal, ZodMeta, ZodResult } from '../shared/types';
 import type { ZodPlugin } from '../types';
@@ -143,9 +142,7 @@ export function createVisitor(
     },
     intersection(items, schemas, parentSchema, ctx) {
       const hasAnyLazy = items.some((item) => item.meta.hasLazy);
-      const isExtendedObject = emitsExtendedObject({ items, path: ctx.path, plugin, schemas });
-
-      const { chain } = intersectionToAst({
+      const { chain, isObject } = intersectionToAst({
         childResults: items,
         parentSchema,
         path: ctx.path,
@@ -159,9 +156,9 @@ export function createVisitor(
           default: parentSchema.default,
           format: parentSchema.format,
           hasLazy: hasAnyLazy,
-          isIntersection: !isExtendedObject,
+          isIntersection: !isObject,
           isLazy: false,
-          isObject: isExtendedObject,
+          isObject,
           nullable: items.some((i) => i.meta.nullable),
           readonly: items.some((i) => i.meta.readonly),
         },

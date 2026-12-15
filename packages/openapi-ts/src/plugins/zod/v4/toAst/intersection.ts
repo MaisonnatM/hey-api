@@ -5,6 +5,7 @@ import type { Chain } from '../../shared/chain';
 import { intersectionChain } from '../../shared/intersection';
 import {
   extendObjectChain,
+  isExtendedObjectChain,
   shouldExtendObjectIntersection,
 } from '../../shared/object-intersection';
 import type { ZodResult } from '../../shared/types';
@@ -54,6 +55,8 @@ export function intersectionToAst({
 >): {
   chain: Chain;
   childResults: Array<ZodResult>;
+  /** Whether the chain is the extended object of the default base node, unwrapped. */
+  isObject: boolean;
 } {
   const z = plugin.imports.z;
 
@@ -83,5 +86,6 @@ export function intersectionToAst({
   return {
     chain,
     childResults,
+    isObject: isExtendedObjectChain(chain),
   };
 }

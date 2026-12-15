@@ -213,19 +213,15 @@ export function shouldExtendObjectIntersection({
   return extendsLikeIntersection(objects);
 }
 
+/** Chains returned by {@link extendObjectChain}; wrapping one creates a new chain. */
+const extendedObjectChains = new WeakSet<Chain>();
+
 /**
- * Whether the intersection handler emits an extended object for these items,
- * i.e. {@link shouldExtendObjectIntersection} holds and no custom
- * intersection resolver replaces the default output.
+ * Whether this chain is an object extended by {@link extendObjectChain}, used
+ * as is (e.g. a custom intersection resolver didn't wrap or replace it).
  */
-export function emitsExtendedObject(
-  args: Parameters<typeof shouldExtendObjectIntersection>[0],
-): boolean {
-  const { plugin } = args;
-  if (plugin.config.$resolvers?.intersection ?? plugin.config['~resolvers']?.intersection) {
-    return false;
-  }
-  return shouldExtendObjectIntersection(args);
+export function isExtendedObjectChain(chain: Chain): boolean {
+  return extendedObjectChains.has(chain);
 }
 
 /**
@@ -251,5 +247,6 @@ export function extendObjectChain({
       ? $(z).attr(identifiers.extend).call(chain, shape)
       : chain.attr(identifiers.extend).call(shape);
   }
+  extendedObjectChains.add(chain);
   return chain;
 }
