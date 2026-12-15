@@ -125,3 +125,27 @@ components:
             baz:
               type: boolean
               readOnly: true
+    GraultAudit:
+      type: object
+      required:
+        - approvable
+      properties:
+        approvable:
+          type: boolean
+    GraultDetail:
+      type: object
+      required:
+        - editable
+      properties:
+        editable:
+          type: boolean
+          readOnly: true
+    Grault:
+      allOf:
+        - type: object
+          properties:
+            detail:
+              $ref: '#/components/schemas/GraultDetail'
+        # a `$ref` with an ignored `type` sibling must survive the read/write split
+        - type: object
+          $ref: '#/components/schemas/GraultAudit'
