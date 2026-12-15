@@ -1,0 +1,134 @@
+openapi: 3.1.0
+info:
+  title: OpenAPI 3.1.0 discriminator with allOf members that cannot be extended example
+  version: 1
+paths:
+  /events:
+    get:
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/EventCreated'
+                  - $ref: '#/components/schemas/EventDeleted'
+                discriminator:
+                  propertyName: kind
+                  mapping:
+                    created: '#/components/schemas/EventCreated'
+                    deleted: '#/components/schemas/EventDeleted'
+          description: OK
+components:
+  schemas:
+    Guarded:
+      oneOf:
+        - $ref: '#/components/schemas/Overlapping'
+        - $ref: '#/components/schemas/Defaulted'
+        - $ref: '#/components/schemas/Strict'
+        - $ref: '#/components/schemas/RequiredElsewhere'
+      discriminator:
+        propertyName: kind
+        mapping:
+          overlapping: '#/components/schemas/Overlapping'
+          defaulted: '#/components/schemas/Defaulted'
+          strict: '#/components/schemas/Strict'
+          required: '#/components/schemas/RequiredElsewhere'
+    Base:
+      type: object
+      required:
+        - kind
+      properties:
+        id:
+          type: string
+        kind:
+          type: string
+    ConstrainedBase:
+      type: object
+      required:
+        - kind
+        - n
+      properties:
+        kind:
+          type: string
+        n:
+          type: integer
+          minimum: 10
+    DefaultedBase:
+      type: object
+      default:
+        kind: defaulted
+      properties:
+        kind:
+          type: string
+    Overlapping:
+      allOf:
+        - $ref: '#/components/schemas/ConstrainedBase'
+        - type: object
+          required:
+            - kind
+          properties:
+            kind:
+              type: string
+              enum:
+                - overlapping
+            n:
+              type: integer
+              maximum: 20
+    Defaulted:
+      allOf:
+        - $ref: '#/components/schemas/DefaultedBase'
+        - type: object
+          required:
+            - kind
+          properties:
+            kind:
+              type: string
+              enum:
+                - defaulted
+    Strict:
+      allOf:
+        - $ref: '#/components/schemas/Base'
+        - type: object
+          additionalProperties: false
+          required:
+            - kind
+          properties:
+            kind:
+              type: string
+              enum:
+                - strict
+    RequiredElsewhere:
+      allOf:
+        - $ref: '#/components/schemas/Base'
+        - type: object
+          required:
+            - id
+            - kind
+          properties:
+            kind:
+              type: string
+              enum:
+                - required
+    EventCreated:
+      allOf:
+        - $ref: '#/components/schemas/Base'
+        - type: object
+          required:
+            - kind
+          properties:
+            kind:
+              type: string
+              enum:
+                - created
+    EventDeleted:
+      allOf:
+        - $ref: '#/components/schemas/Base'
+        - type: object
+          required:
+            - kind
+          properties:
+            kind:
+              type: string
+              enum:
+                - deleted

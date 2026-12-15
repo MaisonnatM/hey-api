@@ -179,6 +179,14 @@ for (const zodVersion of zodVersions) {
       },
       {
         config: createConfig({
+          input: 'discriminator-allof-extend-guards.yaml',
+          output: 'discriminator-allof-extend-guards',
+        }),
+        description:
+          'keeps allOf intersections that extending would change, and extends members of inline discriminated unions',
+      },
+      {
+        config: createConfig({
           input: 'discriminator-mapping-external.yaml',
           output: 'discriminator-mapping-external',
         }),
