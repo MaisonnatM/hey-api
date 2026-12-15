@@ -1,6 +1,6 @@
 import { createSseClient } from '../../client-core/bundle/serverSentEvents';
 import type { HttpMethod } from '../../client-core/bundle/types';
-import { getValidRequestBody } from '../../client-core/bundle/utils';
+import { getValidRequestBody, mergeHeadersToObject } from '../../client-core/bundle/utils';
 import type { Client, Config, RequestOptions, ResolvedRequestOptions } from './types';
 import {
   buildUrl,
@@ -49,7 +49,10 @@ export const createClient = (config: Config = {}): Client => {
     }
 
     if (opts.requestValidator) {
-      await opts.requestValidator(opts);
+      await opts.requestValidator({
+        ...opts,
+        headers: mergeHeadersToObject(opts.headers, options.headers),
+      });
     }
 
     if (opts.body !== undefined && opts.bodySerializer) {
@@ -62,9 +65,8 @@ export const createClient = (config: Config = {}): Client => {
     }
 
     const resolvedOpts = opts as typeof opts & ResolvedRequestOptions<ThrowOnError, Url>;
-    const url = buildUrl(resolvedOpts);
 
-    return { opts: resolvedOpts, url };
+    return { opts: resolvedOpts };
   };
 
   // @ts-expect-error
@@ -74,13 +76,16 @@ export const createClient = (config: Config = {}): Client => {
     let response: Response | undefined;
 
     try {
-      const { opts, url } = await beforeRequest(options);
+      const { opts } = await beforeRequest(options);
 
       for (const fn of interceptors.request.fns) {
         if (fn) {
           await fn(opts);
         }
       }
+
+      // interceptors may change baseUrl, url, path or query, so build the URL after them
+      const url = buildUrl(opts);
 
       // fetch must be assigned here, otherwise it would throw the error:
       // TypeError: Failed to execute 'fetch' on 'Window': Illegal invocation
@@ -120,6 +125,11 @@ export const createClient = (config: Config = {}): Client => {
               emptyData = new FormData();
               break;
             case 'stream':
+              if (opts.parseAs === 'auto') {
+                // nothing asked for a body without Content-Type: release the connection
+                await response.body?.cancel();
+                break;
+              }
               emptyData = response.body;
               break;
             case 'json':
@@ -149,6 +159,14 @@ export const createClient = (config: Config = {}): Client => {
             break;
           }
           case 'stream':
+            if (opts.parseAs === 'auto') {
+              // nothing asked for a body without Content-Type: release the connection
+              await response.body?.cancel();
+              return {
+                data: undefined,
+                ...result,
+              };
+            }
             return {
               data: response.body,
               ...result,
@@ -207,24 +225,23 @@ export const createClient = (config: Config = {}): Client => {
     request({ ...options, method });
 
   const makeSseFn = (method: Uppercase<HttpMethod>) => async (options: RequestOptions) => {
-    const { opts, url } = await beforeRequest(options);
+    const { opts } = await beforeRequest(options);
     return createSseClient({
       ...opts,
       body: opts.body as BodyInit | null | undefined,
       method,
-      onRequest: async (url, init) => {
-        let request = new Request(url, init);
-        const requestInit = { ...init, url };
+      onRequest: async (_url, init) => {
+        const requestOpts = { ...opts, ...init } as ResolvedRequestOptions;
         for (const fn of interceptors.request.fns) {
           if (fn) {
-            await fn(requestInit as ResolvedRequestOptions);
-            request = new Request(requestInit.url, requestInit);
+            await fn(requestOpts);
           }
         }
-        return request;
+        // interceptors may change baseUrl, url, path or query, so build the URL after them
+        return new Request(buildUrl(requestOpts), requestOpts as RequestInit);
       },
       serializedBody: getValidRequestBody(opts) as BodyInit | null | undefined,
-      url,
+      url: buildUrl(opts),
     });
   };
 

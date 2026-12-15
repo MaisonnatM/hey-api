@@ -194,7 +194,7 @@ describe('request validator', () => {
 
     await client
       .request({
-        headers: { 'X-Count': 2, 'X-List': ['a', 'b'] },
+        headers: { 'X-Count': '2', 'X-List': ['a', 'b'] },
         httpClient: vi.fn() as Partial<HttpClient> as HttpClient,
         method: 'GET',
         requestValidator,
@@ -205,6 +205,6 @@ describe('request validator', () => {
     expect(requestValidator).toHaveBeenCalledOnce();
     const { headers } = requestValidator.mock.calls[0]![0];
     expect(headers).not.toBeInstanceOf(HttpHeaders);
-    expect(headers).toEqual({ 'X-Config': 'config', 'X-Count': 2, 'X-List': ['a', 'b'] });
+    expect(headers).toEqual({ 'X-Config': 'config', 'X-Count': '2', 'X-List': ['a', 'b'] });
   });
 });

@@ -3,7 +3,7 @@ import { reactive, ref, toValue, watch } from 'vue';
 
 import { createSseClient } from '../../client-core/bundle/serverSentEvents';
 import type { HttpMethod } from '../../client-core/bundle/types';
-import { getValidRequestBody } from '../../client-core/bundle/utils';
+import { getValidRequestBody, mergeHeadersToObject } from '../../client-core/bundle/utils';
 import type { Client, Config, RequestOptions } from './types';
 import {
   buildUrl,
@@ -42,7 +42,10 @@ export const createClient = (config: Config = {}): Client => {
     }
 
     if (opts.requestValidator) {
-      await opts.requestValidator(opts);
+      await opts.requestValidator({
+        ...opts,
+        headers: mergeHeadersToObject(opts.headers, unwrapRefs(options.headers)),
+      });
     }
 
     const url = buildUrl(opts);
@@ -62,6 +65,7 @@ export const createClient = (config: Config = {}): Client => {
     };
 
     const { requestValidator, responseTransformer, responseValidator, security } = opts;
+    const requestHeaders = options.headers;
     if (requestValidator || security) {
       // auth must happen in interceptors otherwise we'd need to require
       // asyncContext enabled
@@ -86,6 +90,7 @@ export const createClient = (config: Config = {}): Client => {
               ...options,
               // @ts-expect-error
               body: options.rawBody,
+              headers: mergeHeadersToObject(options.headers, unwrapRefs(requestHeaders)),
             });
           }
         },

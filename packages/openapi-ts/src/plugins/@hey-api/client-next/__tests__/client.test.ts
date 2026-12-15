@@ -381,7 +381,6 @@ describe('request interceptor options', () => {
       options.path = { id: 5 };
       options.query = { page: 2 };
       options.url = '/items/{id}';
-      return options;
     });
 
     await client.get({ fetch: mockFetch, url: '/test' });
