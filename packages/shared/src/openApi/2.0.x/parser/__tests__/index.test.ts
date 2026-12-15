@@ -198,3 +198,44 @@ describe('parseV2_0_X enums', () => {
     expect(items?.filter((item) => item.type === 'null')).toHaveLength(1);
   });
 });
+
+describe('parseV2_0_X $ref', () => {
+  it('makes a `$ref` with an `x-nullable` sibling nullable, like its allOf wrapper form', () => {
+    const spec: OpenAPIV2.Document = {
+      definitions: {
+        Bar: {
+          properties: {
+            id: { type: 'string' },
+          },
+          type: 'object',
+        },
+        Foo: {
+          properties: {
+            plain: { $ref: '#/definitions/Bar' },
+            sibling: {
+              $ref: '#/definitions/Bar',
+              'x-nullable': true,
+            },
+            wrapped: {
+              allOf: [{ $ref: '#/definitions/Bar' }],
+              'x-nullable': true,
+            },
+          },
+          type: 'object',
+        },
+      },
+      info: { title: 'Test', version: '1' },
+      paths: {},
+      swagger: '2.0',
+    };
+    const context = createContext(spec);
+    parseV2_0_X(context);
+    const properties = context.ir.components?.schemas?.Foo?.properties;
+    expect(properties?.sibling).toEqual(properties?.wrapped);
+    expect(properties?.sibling).toEqual({
+      items: [{ $ref: '#/components/schemas/Bar' }, { type: 'null' }],
+      logicalOperator: 'or',
+    });
+    expect(properties?.plain).toEqual({ $ref: '#/components/schemas/Bar' });
+  });
+});
