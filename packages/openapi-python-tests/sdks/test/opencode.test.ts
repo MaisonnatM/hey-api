@@ -38,6 +38,14 @@ describe(`Python SDK: ${namespace}`, () => {
       }),
       description: 'flat parameters',
     },
+    {
+      config: createConfig({
+        input: multipartSpecPath,
+        output: 'multipart',
+        plugins: ['pydantic', { name: '@hey-api/python-sdk', paramsStructure: 'flat' }],
+      }),
+      description: 'multipart',
+    },
   ];
 
   it.each(scenarios)(

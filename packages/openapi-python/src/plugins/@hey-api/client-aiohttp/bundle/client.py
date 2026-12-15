@@ -1,3 +1,4 @@
+import json
 from typing import Any, Optional
 from urllib.parse import quote
 
@@ -15,11 +16,11 @@ def build_client_params(fields: list[dict[str, Any]], /, **kwargs) -> dict[str, 
     """Build client parameters from flat keyword arguments.
 
     Args:
-        fields: List of field configurations with 'in', 'key', and optional 'map'.
+        fields: List of field configurations with 'in', 'key', optional 'map', 'array' and 'binary'.
         **kwargs: Flat parameters passed to the SDK method.
 
     Returns:
-        Dict suitable for httpx client methods: {params: {...}, headers: {...}, json: Any}
+        Dict suitable for httpx client methods, including multipart files when needed.
     """
     result: dict[str, Any] = {}
 
@@ -30,6 +31,8 @@ def build_client_params(fields: list[dict[str, Any]], /, **kwargs) -> dict[str, 
             key_map[key] = {
                 "in": field.get("in"),
                 "map": field.get("map", key),
+                "array": field.get("array", False),
+                "binary": field.get("binary", False),
             }
 
     for key, value in kwargs.items():
@@ -41,6 +44,19 @@ def build_client_params(fields: list[dict[str, Any]], /, **kwargs) -> dict[str, 
         if field:
             in_slot = field["in"]
             map_key = field["map"]
+            if in_slot == "multipart":
+                files = result.setdefault("files", [])
+                if not field["binary"] and hasattr(value, "model_dump"):
+                    value = value.model_dump(mode="json", by_alias=True)
+                values = value if field["array"] else [value]
+                for item in values:
+                    if not field["binary"]:
+                        if hasattr(item, "model_dump"):
+                            item = item.model_dump(mode="json", by_alias=True)
+                        if not isinstance(item, str):
+                            item = json.dumps(item, ensure_ascii=False, separators=(",", ":"))
+                    files.append((map_key, (map_key if field["binary"] else None, item)))
+                continue
             slot = {"body": "json", "query": "params"}.get(in_slot, in_slot)
 
             if in_slot == "body" and map_key == "body":
@@ -94,7 +110,7 @@ class BaseClient:
         options: Optional[dict[str, Any]] = None,
         **kwargs,
     ) -> httpx.Response:
-        """Make an HTTP request."""
+        """Make a request after substituting path parameters and serializing Pydantic JSON bodies."""
         request_options = dict(options or {})
         path = request_options.pop("path", {})
         for key, value in path.items():
