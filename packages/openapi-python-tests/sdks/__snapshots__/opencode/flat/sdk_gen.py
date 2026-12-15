@@ -23,3 +23,7 @@ class Sdk(Client):
     def create_note(self, title: str, body: str):
         params = build_client_params([{"in": "body", "key": "title"}, {"in": "body", "key": "body"}], title=title, body=body)
         return self.request_options("post", "/notes", params)
+
+    def create_adoption(self, pet: CreatePet, note: Optional[str] = None):
+        params = build_client_params([{"in": "body", "key": "pet"}, {"in": "body", "key": "note"}], pet=pet, note=note)
+        return self.request_options("post", "/adoptions", params)

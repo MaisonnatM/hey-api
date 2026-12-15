@@ -12,6 +12,17 @@ EXTRA_PREFIXES_MAP = {
 }
 
 
+def to_jsonable(value: Any) -> Any:
+    """Convert Pydantic models, including ones nested in lists and dicts, to JSON-compatible values."""
+    if hasattr(value, "model_dump"):
+        return value.model_dump(mode="json", by_alias=True)
+    if isinstance(value, (list, tuple)):
+        return [to_jsonable(item) for item in value]
+    if isinstance(value, dict):
+        return {key: to_jsonable(item) for key, item in value.items()}
+    return value
+
+
 def build_client_params(fields: list[dict[str, Any]], /, **kwargs) -> dict[str, Any]:
     """Build client parameters from flat keyword arguments.
 
@@ -47,18 +58,17 @@ def build_client_params(fields: list[dict[str, Any]], /, **kwargs) -> dict[str, 
             map_key = field["map"]
             if in_slot == "multipart":
                 files = result.setdefault("files", [])
-                if not field["binary"] and hasattr(value, "model_dump"):
-                    value = value.model_dump(mode="json", by_alias=True)
+                if not field["binary"]:
+                    value = to_jsonable(value)
                 values = value if field["array"] else [value]
                 for item in values:
-                    if not field["binary"]:
-                        if hasattr(item, "model_dump"):
-                            item = item.model_dump(mode="json", by_alias=True)
-                        if not isinstance(item, str):
-                            item = json.dumps(item, ensure_ascii=False, separators=(",", ":"))
+                    if not field["binary"] and not isinstance(item, str):
+                        item = json.dumps(item, ensure_ascii=False, separators=(",", ":"))
                     files.append((map_key, (map_key if field["binary"] else None, item)))
                 continue
             slot = {"body": "json", "query": "params"}.get(in_slot, in_slot)
+            if in_slot == "body":
+                value = to_jsonable(value)
 
             if field["whole"]:
                 result[slot] = value
@@ -117,9 +127,8 @@ class BaseClient:
         for key, value in path.items():
             url = url.replace(f"{{{key}}}", quote(str(value), safe=""))
 
-        body: Any = request_options.get("json")
-        if hasattr(body, "model_dump"):
-            request_options["json"] = body.model_dump(mode="json", by_alias=True)
+        if "json" in request_options:
+            request_options["json"] = to_jsonable(request_options["json"])
 
         return self.request(method, url, **request_options, **kwargs)
 

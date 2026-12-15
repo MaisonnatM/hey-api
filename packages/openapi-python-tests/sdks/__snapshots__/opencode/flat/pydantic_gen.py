@@ -25,3 +25,8 @@ class CreatePetBody(RootModel[CreatePet]):
 class CreateNoteBody(BaseModel):
     title: str
     body: str
+
+
+class CreateAdoptionBody(BaseModel):
+    pet: CreatePet
+    note: Optional[str] = None
