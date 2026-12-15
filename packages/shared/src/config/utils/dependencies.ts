@@ -31,26 +31,26 @@ export function dependencyFactory(dependencies: Record<string, string>): Depende
       const version = dependencies[name];
       if (!version) return;
 
-      let parsed = tryParse(version);
+      const parsed = tryParse(version);
       if (parsed) return parsed;
 
       try {
         const min = findMinimumForRange(version);
-        if (min) return tryParse(min) ?? undefined;
+        if (min) return min;
       } catch {
         // noop
       }
 
-      const coerced = coerce(version);
-      parsed = coerced ? tryParse(coerced) : null;
-      if (parsed) return parsed;
-      return;
+      return coerce(version) ?? undefined;
     },
     isInstalled: (name) => Boolean(dependencies[name]),
     satisfies: (nameOrVersion, range, options) => {
       const version =
         typeof nameOrVersion === 'string' ? dependencies[nameOrVersion] : nameOrVersion;
-      return version ? satisfies(version, range, options) : false;
+      if (!version) return false;
+      return typeof range === 'string'
+        ? satisfies(version, range, options)
+        : satisfies(version, range);
     },
   };
 }
