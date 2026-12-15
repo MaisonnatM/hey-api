@@ -142,4 +142,47 @@ describe('parseV3_0_X', () => {
     parseV3_0_X(context);
     expect(context.ir.components?.requestBodies?.['body/special~name']).toBeDefined();
   });
+
+  it('keeps enum nullability when `nullable` is true and `enum` has no `null` value', () => {
+    const spec: OpenAPIV3.Document = {
+      components: {
+        schemas: {
+          Foo: {
+            enum: ['foo', 'bar'],
+            nullable: true,
+            type: 'string',
+          },
+        },
+      },
+      info: { title: 'Test', version: '1' },
+      openapi: '3.0.3',
+      paths: {},
+    };
+    const context = createContext(spec);
+    parseV3_0_X(context);
+    const items = context.ir.components?.schemas?.Foo?.items;
+    expect(items).toContainEqual({ const: null, type: 'null' });
+    expect(items?.filter((item) => item.type === 'null')).toHaveLength(1);
+  });
+
+  it('adds a single null member when `nullable` is true and `enum` has a `null` value', () => {
+    const spec: OpenAPIV3.Document = {
+      components: {
+        schemas: {
+          Foo: {
+            enum: ['foo', 'bar', null],
+            nullable: true,
+            type: 'string',
+          },
+        },
+      },
+      info: { title: 'Test', version: '1' },
+      openapi: '3.0.3',
+      paths: {},
+    };
+    const context = createContext(spec);
+    parseV3_0_X(context);
+    const items = context.ir.components?.schemas?.Foo?.items;
+    expect(items?.filter((item) => item.type === 'null')).toHaveLength(1);
+  });
 });

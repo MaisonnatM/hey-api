@@ -176,3 +176,25 @@ describe('parseV2_0_X filters', () => {
     }
   });
 });
+
+describe('parseV2_0_X enums', () => {
+  it('keeps enum nullability when `x-nullable` is true and `enum` has no `null` value', () => {
+    const spec: OpenAPIV2.Document = {
+      definitions: {
+        Foo: {
+          enum: ['confirmed', 'discarded'],
+          type: 'string',
+          'x-nullable': true,
+        },
+      },
+      info: { title: 'Test', version: '1' },
+      paths: {},
+      swagger: '2.0',
+    };
+    const context = createContext(spec);
+    parseV2_0_X(context);
+    const items = context.ir.components?.schemas?.Foo?.items;
+    expect(items).toContainEqual({ const: null, type: 'null' });
+    expect(items?.filter((item) => item.type === 'null')).toHaveLength(1);
+  });
+});
