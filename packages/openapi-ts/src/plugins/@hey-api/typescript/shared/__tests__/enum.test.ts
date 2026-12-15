@@ -7,11 +7,12 @@ const makePlugin = (
   nameConflictResolver?: NonNullable<
     HeyApiTypeScriptPlugin['Instance']['context']['config']['output']
   >['nameConflictResolver'],
+  enumsCase = 'SCREAMING_SNAKE_CASE',
 ): HeyApiTypeScriptPlugin['Instance'] =>
   ({
     config: {
       enums: {
-        case: 'SCREAMING_SNAKE_CASE',
+        case: enumsCase,
         enabled: true,
         mode: 'typescript',
       },
@@ -38,6 +39,16 @@ describe('resolveItemsWithKeys', () => {
 
     expect(new Set(keys).size).toBe(keys.length);
     expect(keys).toEqual(['ETC_GMT_1', 'ETC_GMT_12', 'ETC_GMT_13']);
+  });
+
+  it('assigns unique keys when the key is an `Object.prototype` property', () => {
+    const items = [makeItem('constructor'), makeItem('constructor')];
+
+    const resolved = resolveItemsWithKeys(items, makePlugin(undefined, 'preserve'));
+    const keys = resolved.map(({ key }) => key);
+
+    expect(keys[0]).toBe('constructor');
+    expect(new Set(keys).size).toBe(keys.length);
   });
 
   it('assigns the base key without a suffix when nothing collides', () => {

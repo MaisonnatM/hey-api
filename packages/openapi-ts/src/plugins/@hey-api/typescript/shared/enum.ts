@@ -58,12 +58,12 @@ export function resolveItemsWithKeys(
   items: Required<TypeScriptFinal>['enumData']['items'],
   plugin: HeyApiTypeScriptPlugin['Instance'],
 ): Array<{ item: (typeof items)[number]; key: string }> {
-  const duplicateCounts: Record<string, number> = {};
+  const duplicateCounts = new Map<string, number>();
   const usedKeys = new Set<string>();
 
   return items.map((item) => {
     const baseKey = resolveEnumKey({ baseName: item.key, duplicateAttempt: 0, plugin });
-    let duplicateAttempt = duplicateCounts[baseKey] ?? 0;
+    let duplicateAttempt = duplicateCounts.get(baseKey) ?? 0;
     let key =
       duplicateAttempt === 0
         ? baseKey
@@ -76,7 +76,7 @@ export function resolveItemsWithKeys(
       key = resolveEnumKey({ baseName: item.key, duplicateAttempt, plugin });
     }
 
-    duplicateCounts[baseKey] = duplicateAttempt + 1;
+    duplicateCounts.set(baseKey, duplicateAttempt + 1);
     usedKeys.add(key);
 
     return { item, key };
