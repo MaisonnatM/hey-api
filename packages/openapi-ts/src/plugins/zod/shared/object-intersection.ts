@@ -131,6 +131,23 @@ function extendsLikeIntersection(objects: ReadonlyArray<IR.SchemaObject>): boole
   );
   if (policies.size > 1) return false;
 
+  // each strict object rejects the properties only the others declare
+  if (policies.has(true)) {
+    const names = Object.keys(objects[0]!.properties ?? {})
+      .sort()
+      .join();
+    if (
+      objects.some(
+        (object) =>
+          Object.keys(object.properties ?? {})
+            .sort()
+            .join() !== names,
+      )
+    ) {
+      return false;
+    }
+  }
+
   const declared = new Map<string, { required: boolean; schema: IR.SchemaObject }>();
   for (const object of objects) {
     for (const name in object.properties) {
