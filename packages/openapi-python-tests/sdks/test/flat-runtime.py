@@ -23,10 +23,12 @@ def main() -> None:
         sdk = Sdk(client=client)
         assert sdk.get_pet(pet_id="a/b", include_owner=True, fields=["name", "age"]).status_code == 204
         assert sdk.create_pet(create_pet=CreatePet(name="Rex")).status_code == 204
+        assert sdk.create_note(title="Rex", body="Likes walks").status_code == 204
 
     assert seen == [
         ("GET", "/pets/a%2Fb?include_owner=true&fields=name&fields=age", None),
         ("POST", "/pets", {"name": "Rex"}),
+        ("POST", "/notes", {"title": "Rex", "body": "Likes walks"}),
     ], seen
 
 
