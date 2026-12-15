@@ -133,6 +133,9 @@ function implementFn<T extends ReturnType<typeof $.method>>(args: {
       if (field.map) {
         fieldDict.entry($.literal('map'), $.literal(field.map));
       }
+      if (field.whole) {
+        fieldDict.entry($.literal('whole'), $.literal(true));
+      }
       fieldsList.element(fieldDict);
     }
 

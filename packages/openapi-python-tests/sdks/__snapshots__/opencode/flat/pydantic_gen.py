@@ -20,3 +20,8 @@ class GetPetQuery(BaseModel):
 
 class CreatePetBody(RootModel[CreatePet]):
     root: CreatePet
+
+
+class CreateNoteBody(BaseModel):
+    title: str
+    body: str

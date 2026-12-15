@@ -19,6 +19,8 @@ type Field = {
   in: Location | 'headers' | 'multipart';
   key: string;
   map?: string;
+  /** The value is the whole request body rather than one of its properties. */
+  whole?: boolean;
 };
 
 type Signature = {
@@ -176,7 +178,7 @@ export function getSignatureParameters({
       fields.push({
         in: location,
         key: name,
-        map: 'body',
+        whole: true,
       });
     } else {
       signatureParameters.body = {
@@ -188,7 +190,7 @@ export function getSignatureParameters({
       fields.push({
         in: location,
         key: 'body',
-        map: 'body',
+        whole: true,
       });
     }
   }

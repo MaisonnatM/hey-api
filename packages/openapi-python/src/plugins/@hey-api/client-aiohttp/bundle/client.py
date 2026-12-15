@@ -16,7 +16,7 @@ def build_client_params(fields: list[dict[str, Any]], /, **kwargs) -> dict[str, 
     """Build client parameters from flat keyword arguments.
 
     Args:
-        fields: List of field configurations with 'in', 'key', optional 'map', 'array' and 'binary'.
+        fields: Field configurations with 'in', 'key', optional 'map', 'array', 'binary' and 'whole' (whole body).
         **kwargs: Flat parameters passed to the SDK method.
 
     Returns:
@@ -33,6 +33,7 @@ def build_client_params(fields: list[dict[str, Any]], /, **kwargs) -> dict[str, 
                 "map": field_config.get("map", key),
                 "array": field_config.get("array", False),
                 "binary": field_config.get("binary", False),
+                "whole": field_config.get("whole", False),
             }
 
     for key, value in kwargs.items():
@@ -59,7 +60,7 @@ def build_client_params(fields: list[dict[str, Any]], /, **kwargs) -> dict[str, 
                 continue
             slot = {"body": "json", "query": "params"}.get(in_slot, in_slot)
 
-            if in_slot == "body" and map_key == "body":
+            if field["whole"]:
                 result[slot] = value
             else:
                 if slot not in result:

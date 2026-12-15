@@ -13,6 +13,7 @@ type OperationParameters = {
     in: string;
     key: string;
     map?: string;
+    whole?: boolean;
   }>;
   parameters: Array<ReturnType<typeof $.param>>;
 };

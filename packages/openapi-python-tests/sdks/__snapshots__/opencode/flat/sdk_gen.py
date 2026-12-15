@@ -17,5 +17,9 @@ class Sdk(Client):
         return self.request_options("get", "/pets/{pet_id}", params)
 
     def create_pet(self, create_pet: CreatePet):
-        params = build_client_params([{"in": "body", "key": "create_pet", "map": "body"}], create_pet=create_pet)
+        params = build_client_params([{"in": "body", "key": "create_pet", "whole": True}], create_pet=create_pet)
         return self.request_options("post", "/pets", params)
+
+    def create_note(self, title: str, body: str):
+        params = build_client_params([{"in": "body", "key": "title"}, {"in": "body", "key": "body"}], title=title, body=body)
+        return self.request_options("post", "/notes", params)
