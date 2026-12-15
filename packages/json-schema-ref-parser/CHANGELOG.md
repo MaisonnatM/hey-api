@@ -1,5 +1,11 @@
 # @hey-api/json-schema-ref-parser
 
+## 1.5.5
+
+### Patch Changes
+
+- **parser**: use discriminator `mapping` keys as discriminator values when mapped schemas come from external files or merged inputs (hey-api/hey-api#3399) ([#64](https://github.com/MaisonnatM/hey-api/pull/64)) ([`7e80e09`](https://github.com/MaisonnatM/hey-api/commit/7e80e09344438519bda94d932e6578935179b6e2)) by [@MaisonnatM](https://github.com/MaisonnatM)
+
 ## 1.5.4
 
 ### Patch Changes

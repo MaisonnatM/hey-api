@@ -1,5 +1,26 @@
 # @hey-api/openapi-ts
 
+## 0.101.4
+
+### Patch Changes
+
+- **plugin(tanstack-query)**: skip mutation hooks for server-sent event operations ([#60](https://github.com/MaisonnatM/hey-api/pull/60)) ([`8f38d95`](https://github.com/MaisonnatM/hey-api/commit/8f38d959e7a0001e3928773c83906bd03846b001)) by [@MaisonnatM](https://github.com/MaisonnatM)
+- **client**: fix: encode Basic auth credentials as UTF-8 ([#65](https://github.com/MaisonnatM/hey-api/pull/65)) ([`b1b5778`](https://github.com/MaisonnatM/hey-api/commit/b1b5778fb8b17b478142859f0499085632d588c8)) by [@MaisonnatM](https://github.com/MaisonnatM)
+- **client**: fix: cancel the body of a response without `Content-Type` when `parseAs` is inferred, so the connection is released (fetch, ky, next) ([#65](https://github.com/MaisonnatM/hey-api/pull/65)) ([`b1b5778`](https://github.com/MaisonnatM/hey-api/commit/b1b5778fb8b17b478142859f0499085632d588c8)) by [@MaisonnatM](https://github.com/MaisonnatM)
+- **client**: fix: build the request URL after request interceptors run, so changes to `baseUrl`, `url`, `path` or `query` take effect (next) ([#65](https://github.com/MaisonnatM/hey-api/pull/65)) ([`b1b5778`](https://github.com/MaisonnatM/hey-api/commit/b1b5778fb8b17b478142859f0499085632d588c8)) by [@MaisonnatM](https://github.com/MaisonnatM)
+- **client**: fix: return `undefined` explicitly so generated clients compile under `noImplicitReturns` without `strict` ([#65](https://github.com/MaisonnatM/hey-api/pull/65)) ([`b1b5778`](https://github.com/MaisonnatM/hey-api/commit/b1b5778fb8b17b478142859f0499085632d588c8)) by [@MaisonnatM](https://github.com/MaisonnatM)
+- **client**: fix: pass request headers to `requestValidator` as a plain object instead of a `Headers` instance ([#65](https://github.com/MaisonnatM/hey-api/pull/65)) ([`b1b5778`](https://github.com/MaisonnatM/hey-api/commit/b1b5778fb8b17b478142859f0499085632d588c8)) by [@MaisonnatM](https://github.com/MaisonnatM)
+- **parser**: use discriminator `mapping` keys as discriminator values when mapped schemas come from external files or merged inputs (hey-api/hey-api#3399) ([#64](https://github.com/MaisonnatM/hey-api/pull/64)) ([`7e80e09`](https://github.com/MaisonnatM/hey-api/commit/7e80e09344438519bda94d932e6578935179b6e2)) by [@MaisonnatM](https://github.com/MaisonnatM)
+- **plugin(@hey-api/typescript)**: never produce duplicate enum keys when a renamed key collides with another key ([#62](https://github.com/MaisonnatM/hey-api/pull/62)) ([`0689289`](https://github.com/MaisonnatM/hey-api/commit/0689289ae9fcab413e0f964a1d6838c011c57e8a)) by [@MaisonnatM](https://github.com/MaisonnatM)
+- **parser**: keep enum nullability from `nullable`, `x-nullable` or a `null` type when `enum` lists no `null` value ([#62](https://github.com/MaisonnatM/hey-api/pull/62)) ([`0689289`](https://github.com/MaisonnatM/hey-api/commit/0689289ae9fcab413e0f964a1d6838c011c57e8a)) by [@MaisonnatM](https://github.com/MaisonnatM)
+- **parser**: make a `$ref` nullable when it has a `nullable` (3.0) or `x-nullable` (2.0) sibling ([#62](https://github.com/MaisonnatM/hey-api/pull/62)) ([`0689289`](https://github.com/MaisonnatM/hey-api/commit/0689289ae9fcab413e0f964a1d6838c011c57e8a)) by [@MaisonnatM](https://github.com/MaisonnatM)
+- **client(@hey-api/client-nuxt)**: send `Date` values in request bodies as ISO strings instead of `{}` ([#59](https://github.com/MaisonnatM/hey-api/pull/59)) ([`130019a`](https://github.com/MaisonnatM/hey-api/commit/130019abcc7a30557ee9df72c436e39c00386174)) by [@MaisonnatM](https://github.com/MaisonnatM)
+- **parser**: keep an allOf `$ref` with a `type` sibling when splitting read and write schemas ([#62](https://github.com/MaisonnatM/hey-api/pull/62)) ([`0689289`](https://github.com/MaisonnatM/hey-api/commit/0689289ae9fcab413e0f964a1d6838c011c57e8a)) by [@MaisonnatM](https://github.com/MaisonnatM)
+- **plugin(zod)**: generate `z.discriminatedUnion()` when discriminated union members are composed with `allOf`, instead of falling back to `z.union()` (hey-api/hey-api#4241) ([#64](https://github.com/MaisonnatM/hey-api/pull/64)) ([`7e80e09`](https://github.com/MaisonnatM/hey-api/commit/7e80e09344438519bda94d932e6578935179b6e2)) by [@MaisonnatM](https://github.com/MaisonnatM)
+### Updated Dependencies:
+  - @hey-api/json-schema-ref-parser@1.5.5
+  - @hey-api/shared@0.6.5
+
 ## 0.101.3
 
 ### Patch Changes
