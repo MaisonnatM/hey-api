@@ -82,6 +82,42 @@ describe('useFetch with computed body', () => {
   });
 });
 
+describe('Date in request body', () => {
+  const createdAt = new Date('2025-01-02T03:04:05.000Z');
+
+  it('serializes a Date in a JSON body as an ISO string with $fetch', async () => {
+    $fetchMock.mockResolvedValueOnce({});
+    const client = createClient();
+
+    await client.post({
+      body: { createdAt, history: [createdAt] },
+      composable: '$fetch',
+      url: '/test',
+    });
+
+    const opts = $fetchMock.mock.calls.at(-1)![1] as Record<string, unknown>;
+    expect(opts.body).toBe(
+      '{"createdAt":"2025-01-02T03:04:05.000Z","history":["2025-01-02T03:04:05.000Z"]}',
+    );
+  });
+
+  it('serializes a Date in a computed JSON body as an ISO string with useFetch', () => {
+    const client = createClient();
+    const body = computed(() => ({ createdAt }));
+
+    client.post({
+      body,
+      composable: 'useFetch',
+      url: '/test',
+    });
+
+    const opts = vi.mocked(useFetch).mock.calls.at(-1)![1] as Record<string, unknown>;
+    expect((opts.body as { value: unknown }).value).toBe(
+      '{"createdAt":"2025-01-02T03:04:05.000Z"}',
+    );
+  });
+});
+
 describe('buildUrl', () => {
   const client = createClient();
 

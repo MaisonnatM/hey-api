@@ -66,6 +66,20 @@ describe('unwrapRefs', () => {
     const result = unwrapRefs(stream);
     expect(result).toBe(stream);
   });
+
+  it('returns Date as-is', () => {
+    const date = new Date('2025-01-02T03:04:05.000Z');
+    const result = unwrapRefs(date);
+    expect(result).toBe(date);
+  });
+
+  it('preserves Date in object and array', () => {
+    const date = new Date('2025-01-02T03:04:05.000Z');
+    const input = { body: { createdAt: date, history: [date] } };
+    const result = unwrapRefs(input);
+    expect(result.body.createdAt).toBe(date);
+    expect(result.body.history[0]).toBe(date);
+  });
 });
 
 describe('mergeInterceptors', () => {
