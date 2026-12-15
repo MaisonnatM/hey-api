@@ -29,6 +29,14 @@ describe(`Python SDK: ${namespace}`, () => {
       }),
       description: 'default',
     },
+    {
+      config: createConfig({
+        input: parametersSpecPath,
+        output: 'flat',
+        plugins: ['pydantic', { name: '@hey-api/python-sdk', paramsStructure: 'flat' }],
+      }),
+      description: 'flat parameters',
+    },
   ];
 
   it.each(scenarios)(
