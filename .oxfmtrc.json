@@ -9,11 +9,8 @@
     "dev/.gen/",
     "**/test/generated/",
     "**/__snapshots__/",
-    "**/.next/",
     "**/.nuxt/",
     "**/.output/",
-    "**/.svelte-kit/",
-    "**/.angular",
     "**/*.mdx"
   ]
 }

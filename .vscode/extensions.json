@@ -1,6 +1,5 @@
 {
   "recommendations": [
-    "astro-build.astro-vscode",
     "EditorConfig.EditorConfig",
     "hilleer.yaml-plus-json",
     "oxc.oxc-vscode",

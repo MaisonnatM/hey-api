@@ -12,13 +12,8 @@
     "dev/playground.ts",
     "**/test/generated/",
     "**/__snapshots__/",
-    "**/.next/",
     "**/.nuxt/",
-    "**/.output/",
-    "**/.svelte-kit/",
-    "**/.angular",
-    "**/*.svelte",
-    "**/*.vue"
+    "**/.output/"
   ],
   "rules": {
     "arrow-body-style": "error",

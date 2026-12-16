@@ -15,10 +15,8 @@ dist
 coverage
 .claude
 .env
-.next
 .nuxt
 .output
-.svelte-kit
 .turbo
 
 # test files

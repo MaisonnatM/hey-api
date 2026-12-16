@@ -10,7 +10,7 @@
         "tsconfig.json",
         "tsdown.config.ts"
       ],
-      "outputs": [".next/**", "!.next/cache/**", ".output/**", ".svelte-kit/**", "dist/**"]
+      "outputs": ["dist/**"]
     },
     "build:exe": {
       "dependsOn": ["build"],

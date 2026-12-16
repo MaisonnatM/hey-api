@@ -2,10 +2,8 @@
 **/node_modules
 **/templates
 **/dist
-**/.next
 **/.nuxt
 **/.output
-**/.svelte-kit
 **/test/generated
 **/__snapshots__
 
