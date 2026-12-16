@@ -330,8 +330,6 @@ jobs:
     if: github.repository == 'MaisonnatM/hey-api' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     outputs:
-      published: ${{ steps.changesets.outputs.published }}
-      published-packages: ${{ steps.changesets.outputs.published-packages }}
       pypi-pending: ${{ steps.pypi.outputs.pending }}
     permissions:
       contents: write
@@ -373,7 +371,7 @@ jobs:
           NPM_CONFIG_PROVENANCE: true
 
       # Compares registries instead of this run's publish list, so a release a failed run left
-      # off PyPI still goes out on the next run.
+      # off PyPI still goes out on the next green run.
       - name: Check PyPI for the npm openapi-python release
         id: pypi
         env:
