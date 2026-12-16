@@ -8,6 +8,7 @@ import { describe, expect, it } from 'vitest';
 import {
   floorBaseVersions,
   forkFloor,
+  onlyStagedPublishFailures,
   renameManifest,
   waitForRegistry,
 } from '../scripts/fork-release';
@@ -172,6 +173,34 @@ describe('fork release', () => {
         nuxt: '>=3.0.0',
       });
       expect(renamed.dependencies).toBeUndefined();
+    });
+  });
+
+  describe('onlyStagedPublishFailures', () => {
+    const staged = (spec: string, version: string) =>
+      `└ ERR_PNPM_FAILED_TO_PUBLISH: Failed to publish package ${spec} (status 409 Conflict): {"success":false,"error":"Cannot publish over previously staged version \\"${version}\\"."}`;
+
+    it('accepts a rerun whose failures are all versions npm still stages', () => {
+      const output = [
+        'Some packages failed to publish:',
+        '@maisonnatm/openapi-ts@0.101.4',
+        staged('@maisonnatm/openapi-ts@0.101.4', '0.101.4'),
+        '@maisonnatm/shared@0.6.5',
+        staged('@maisonnatm/shared@0.6.5', '0.6.5'),
+      ].join('\n');
+      expect(onlyStagedPublishFailures(output)).toBe(true);
+    });
+
+    it('rejects output with any other failure', () => {
+      const output = [
+        staged('@maisonnatm/shared@0.6.5', '0.6.5'),
+        '└ ERR_PNPM_FAILED_TO_PUBLISH: Failed to publish package @maisonnatm/json-schema-ref-parser@1.5.5 (status 404 Not Found): {"error":"Not found"}',
+      ].join('\n');
+      expect(onlyStagedPublishFailures(output)).toBe(false);
+    });
+
+    it('rejects a failed publish that names no package', () => {
+      expect(onlyStagedPublishFailures('ERR_PNPM_NO_TOKEN')).toBe(false);
     });
   });
 

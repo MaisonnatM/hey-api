@@ -275,9 +275,7 @@ jobs:
   publish-pypi:
     name: Publish to PyPI
     needs: publish-fork
-    if: |
-      needs.publish-fork.outputs.published == 'true' &&
-      contains(needs.publish-fork.outputs.published-packages, '"name":"@maisonnatm/openapi-python"')
+    if: needs.publish-fork.outputs.pypi-pending == 'true'
     runs-on: ubuntu-latest
     environment:
       name: pypi
@@ -334,6 +332,7 @@ jobs:
     outputs:
       published: ${{ steps.changesets.outputs.published }}
       published-packages: ${{ steps.changesets.outputs.published-packages }}
+      pypi-pending: ${{ steps.pypi.outputs.pending }}
     permissions:
       contents: write
       id-token: write
@@ -356,6 +355,11 @@ jobs:
       - name: Install Node dependencies
         run: pnpm install --frozen-lockfile
 
+      # changesets may version the checkout below; PyPI publishes the version on main
+      - name: Read openapi-python version
+        id: openapi-python
+        run: echo "version=$(jq -r .version packages/openapi-python/package.json)" >> "$GITHUB_OUTPUT"
+
       - name: Open version pull request or publish
         id: changesets
         uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
@@ -367,6 +371,18 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NPM_CONFIG_PROVENANCE: true
+
+      # Compares registries instead of this run's publish list, so a release a failed run left
+      # off PyPI still goes out on the next run.
+      - name: Check PyPI for the npm openapi-python release
+        id: pypi
+        env:
+          version: ${{ steps.openapi-python.outputs.version }}
+        run: |
+          npm=$(curl -s -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/@maisonnatm/openapi-python/$version")
+          pypi=$(curl -s -o /dev/null -w '%{http_code}' "https://pypi.org/pypi/maisonnatm-openapi-python/$version/json")
+          echo "npm $npm, PyPI $pypi for $version"
+          echo "pending=$([ "$npm" = 200 ] && [ "$pypi" = 404 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
 
       # Runs triggered by a GITHUB_TOKEN push wait for approval (action_required).
       - name: Run CI on the version pull request
