@@ -30,10 +30,6 @@
       "matchPackageNames": ["vite", "@vitejs/**"]
     },
     {
-      "groupName": "astro",
-      "matchPackageNames": ["astro", "@astrojs/**"]
-    },
-    {
       "groupName": "changesets",
       "matchPackageNames": ["@changesets/**"]
     },
@@ -47,17 +43,7 @@
     },
     {
       "matchPackageNames": ["typescript"],
-      "matchFileNames": [
-        "web/package.json",
-        "packages/nuxt/package.json",
-        "examples/openapi-ts-angular/package.json",
-        "examples/openapi-ts-angular-common/package.json",
-        "examples/openapi-ts-tanstack-angular-query-experimental/package.json",
-        "examples/openapi-ts-tanstack-svelte-query/package.json",
-        "examples/openapi-ts-ofetch/package.json",
-        "examples/openapi-ts-pinia-colada/package.json",
-        "examples/openapi-ts-tanstack-vue-query/package.json"
-      ],
+      "matchFileNames": ["packages/nuxt/package.json"],
       "allowedVersions": "<7.0.0"
     },
     {
@@ -75,16 +61,6 @@
       "matchPackageNames": ["nuxt"],
       "matchFileNames": ["packages/openapi-ts/package.json"],
       "allowedVersions": "<4.0.0"
-    },
-    {
-      "matchPackageNames": ["vue-router"],
-      "matchFileNames": ["examples/openapi-ts-nuxt/package.json"],
-      "allowedVersions": "<5.0.0"
-    },
-    {
-      "matchPackageNames": ["@vitejs/devtools", "@vitejs/devtools-kit"],
-      "matchFileNames": ["examples/openapi-ts-pinia-colada/package.json"],
-      "allowedVersions": "<0.8.0"
     }
   ],
   "platformAutomerge": true,

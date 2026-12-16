@@ -16,12 +16,9 @@
     "**/.nuxt/",
     "**/.output/",
     "**/.svelte-kit/",
-    "**/.vercel",
     "**/.angular",
-    "**/*.astro",
     "**/*.svelte",
-    "**/*.vue",
-    "**/web/src/components/pages/**/previews/"
+    "**/*.vue"
   ],
   "rules": {
     "arrow-body-style": "error",
@@ -44,13 +41,6 @@
     "typescript-sort-keys/string-enum": "off"
   },
   "overrides": [
-    {
-      "files": ["web/.astro/**/*"],
-      "rules": {
-        "no-empty-object-type": "off",
-        "triple-slash-reference": "off"
-      }
-    },
     {
       "files": ["**/*.cjs"],
       "rules": { "no-require-imports": "off" }

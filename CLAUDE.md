@@ -7,7 +7,7 @@ OpenAPI TypeScript is a CLI tool and library for generating TypeScript clients, 
 ```bash
 pnpm install                          # Install dependencies
 pnpm build --filter="@hey-api/**"     # Build packages only
-pnpm build                            # Build everything (packages + examples + docs)
+pnpm build                            # Build everything (packages + example)
 pnpm test                             # Run all tests
 pnpm typecheck                        # Type check all packages
 pnpm lint                             # Check formatting (oxfmt) + linting (oxlint)
@@ -29,7 +29,6 @@ pnpm ty -- @hey-api/openapi-ts        # Typecheck specific package
 
 ```bash
 pnpm dev:ts                           # Watch mode for openapi-ts (runs from dev/)
-pnpm dev:py                           # Watch mode for openapi-python (runs from dev/)
 ```
 
 ## Build Timing
@@ -50,7 +49,6 @@ Set timeouts accordingly (180s+ for builds, 120s+ for tests/typecheck).
 ```
 packages/
   openapi-ts/          # Main CLI tool and library
-  openapi-python/      # Python DSL generation
   codegen-core/        # Core code generation utilities
   shared/              # Cross-package utilities (migrating out)
   types/               # Shared type definitions
@@ -59,11 +57,10 @@ packages/
   vite-plugin/         # Vite plugin
   config-vite-base/    # Shared Vite base configuration
   openapi-ts-tests/    # Test utilities and snapshots
-examples/              # 16+ framework-specific examples
+examples/              # TanStack React Query example
 dev/                   # Development environment (CLI testing configs)
 specs/                 # OpenAPI test specifications
 scripts/               # Build and test scripts
-web/                   # Astro website
 ```
 
 ## Tooling
@@ -76,7 +73,6 @@ web/                   # Astro website
 - **Linter**: Oxlint with eslint, typescript, and oxc plugins; simple-import-sort, sort-destructure-keys, and typescript-sort-keys loaded as JS plugins
 - **Tests**: Vitest 5.1.2
 - **Pre-commit**: Husky + lint-staged (runs `pnpm format` + `pnpm lint:fix`)
-- **Python** (for openapi-python): Python >=3.10, mypy, ruff, line length 120
 - **Releases**: Changesets
 
 ## Code Conventions

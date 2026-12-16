@@ -2,8 +2,6 @@ packages:
   - dev/**
   - examples/**/*
   - packages/**/*
-  - web
-  - '!examples/*/.output'
 allowBuilds:
   '@nestjs/core': false
   '@parcel/watcher': false

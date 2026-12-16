@@ -4,14 +4,8 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   test: {
-    coverage: {
-      exclude: ['**/bin/**', '**/dist/**', '**/node_modules/**', '**/src/**/*.d.ts'],
-      include: ['**/src/**/*.ts', '**/src/**/*.tsx', '**/src/**/*.vue'],
-      provider: 'v8',
-    },
     globals: true,
     projects: [
-      'examples/*/vitest.config.ts',
       {
         extends: true,
         test: {
@@ -38,15 +32,6 @@ export default defineConfig({
         test: {
           name: '@hey-api/vite-plugin',
           root: 'packages/vite-plugin',
-        },
-      },
-      {
-        extends: true,
-        test: {
-          globalSetup: ['./src/py-compiler/__tests__/global-teardown.ts'],
-          name: '@hey-api/openapi-python',
-          root: 'packages/openapi-python',
-          setupFiles: ['./vitest.setup.ts'],
         },
       },
       {
@@ -165,23 +150,6 @@ export default defineConfig({
           globalSetup: ['./test/global-teardown.ts'],
           name: '@test/openapi-ts-zod-v4',
           root: 'packages/openapi-ts-tests/zod/v4',
-          setupFiles: ['./vitest.setup.ts'],
-        },
-      },
-      {
-        extends: true,
-        test: {
-          name: '@test/openapi-python-sdks',
-          root: 'packages/openapi-python-tests/sdks',
-          setupFiles: ['./vitest.setup.ts'],
-        },
-      },
-      {
-        extends: true,
-        test: {
-          globalSetup: ['./test/global-teardown.ts'],
-          name: '@test/openapi-python-pydantic-v2',
-          root: 'packages/openapi-python-tests/pydantic/v2',
           setupFiles: ['./vitest.setup.ts'],
         },
       },

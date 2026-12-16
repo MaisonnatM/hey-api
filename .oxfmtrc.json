@@ -14,8 +14,6 @@
     "**/.output/",
     "**/.svelte-kit/",
     "**/.angular",
-    "**/web/.astro/",
-    "**/web/.cache/",
     "**/*.mdx"
   ]
 }

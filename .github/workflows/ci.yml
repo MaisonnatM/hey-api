@@ -65,10 +65,6 @@ jobs:
           node-version: ${{ matrix.node-version }}
           cache: pnpm
 
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          enable-cache: true
-
       - name: Install Node dependencies
         run: pnpm install --frozen-lockfile
 
@@ -108,7 +104,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        package: [openapi-ts, openapi-python]
+        package: [openapi-ts]
     env:
       TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
       TURBO_TELEMETRY_DISABLED: 1

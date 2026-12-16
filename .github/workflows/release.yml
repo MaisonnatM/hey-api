@@ -194,143 +194,10 @@ jobs:
           NPM_CONFIG_PROVENANCE: true
           SHARED_TIMESTAMP: ${{ needs.release.outputs.snapshot-timestamp }}
 
-  snapshot-pypi:
-    name: Snapshot Release (PyPI)
-    needs: release
-    if: github.repository == 'hey-api/hey-api' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    environment:
-      name: pypi-snapshot
-      url: https://pypi.org/p/hey-api
-    permissions:
-      id-token: write
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0 # turbo needs history to diff against HEAD^1
-
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version-file: '.nvmrc'
-          cache: pnpm
-
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          enable-cache: true
-
-      - name: Install Node dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Check if openapi-python is affected
-        id: affected
-        run: ./scripts/is-package-affected.sh "@hey-api/openapi-python" HEAD^1
-
-      - name: Install Python dependencies
-        if: steps.affected.outputs.affected == 'true'
-        run: uv sync --frozen --no-dev
-
-      - name: Build openapi-python
-        if: steps.affected.outputs.affected == 'true'
-        run: pnpm tb "@hey-api/openapi-python"
-
-      - name: Cache Node.js SEA binaries
-        if: steps.affected.outputs.affected == 'true'
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.cache/tsdown/node
-          key: tsdown-sea-${{ hashFiles('.nvmrc') }}
-
-      - if: steps.affected.outputs.affected == 'true'
-        uses: ./.github/actions/pre-extract-windows-node
-
-      - name: Build executables
-        if: steps.affected.outputs.affected == 'true'
-        run: pnpm tb:exe "@hey-api/openapi-python"
-
-      - name: Compute snapshot version
-        if: steps.affected.outputs.affected == 'true'
-        id: version
-        run: |
-          VERSION=$(pnpm exec tsx scripts/snapshot-version-pypi.ts)
-          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
-          echo "Publishing PyPI snapshot as $VERSION"
-        env:
-          HEY_API_SNAPSHOT_TIMESTAMP: ${{ needs.release.outputs.snapshot-timestamp }}
-
-      - name: Build wheels
-        if: steps.affected.outputs.affected == 'true'
-        run: uv run python packages/openapi-python/pypi/build-wheels.py
-        env:
-          HEY_API_SNAPSHOT_VERSION: ${{ steps.version.outputs.version }}
-
-      - name: Publish to PyPI
-        if: steps.affected.outputs.affected == 'true'
-        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
-        with:
-          packages-dir: packages/openapi-python/pypi/dist
-          skip-existing: true
-
-  publish-pypi:
-    name: Publish to PyPI
-    needs: publish-fork
-    if: needs.publish-fork.outputs.pypi-pending == 'true'
-    runs-on: ubuntu-latest
-    environment:
-      name: pypi
-      url: https://pypi.org/p/maisonnatm-openapi-python
-    permissions:
-      id-token: write
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version-file: '.nvmrc'
-          cache: pnpm
-
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          enable-cache: true
-
-      - name: Install Node dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Install Python dependencies
-        run: uv sync --frozen --no-dev
-
-      - name: Build openapi-python
-        run: pnpm tb "@hey-api/openapi-python"
-
-      - name: Cache Node.js SEA binaries
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.cache/tsdown/node
-          key: tsdown-sea-${{ hashFiles('.nvmrc') }}
-
-      - uses: ./.github/actions/pre-extract-windows-node
-
-      - name: Build executables
-        run: pnpm tb:exe "@hey-api/openapi-python"
-
-      - name: Build wheels
-        run: uv run python packages/openapi-python/pypi/build-wheels.py
-
-      - name: Publish to PyPI
-        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
-        with:
-          packages-dir: packages/openapi-python/pypi/dist
-          skip-existing: true
-
   publish-fork:
     name: Release fork to npm
     if: github.repository == 'MaisonnatM/hey-api' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    outputs:
-      pypi-pending: ${{ steps.pypi.outputs.pending }}
     permissions:
       contents: write
       id-token: write
@@ -353,11 +220,6 @@ jobs:
       - name: Install Node dependencies
         run: pnpm install --frozen-lockfile
 
-      # changesets may version the checkout below; PyPI publishes the version on main
-      - name: Read openapi-python version
-        id: openapi-python
-        run: echo "version=$(jq -r .version packages/openapi-python/package.json)" >> "$GITHUB_OUTPUT"
-
       - name: Open version pull request or publish
         id: changesets
         uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
@@ -369,18 +231,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NPM_CONFIG_PROVENANCE: true
-
-      # Compares registries instead of this run's publish list, so a release a failed run left
-      # off PyPI still goes out on the next green run.
-      - name: Check PyPI for the npm openapi-python release
-        id: pypi
-        env:
-          version: ${{ steps.openapi-python.outputs.version }}
-        run: |
-          npm=$(curl -s -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/@maisonnatm/openapi-python/$version")
-          pypi=$(curl -s -o /dev/null -w '%{http_code}' "https://pypi.org/pypi/maisonnatm-openapi-python/$version/json")
-          echo "npm $npm, PyPI $pypi for $version"
-          echo "pending=$([ "$npm" = 200 ] && [ "$pypi" = 404 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
 
       # Runs triggered by a GITHUB_TOKEN push wait for approval (action_required).
       - name: Run CI on the version pull request

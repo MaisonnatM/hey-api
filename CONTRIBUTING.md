@@ -10,7 +10,7 @@ If the bug also happens with the upstream `@hey-api/*` packages, say so: the fix
 
 ## Development setup
 
-You need Node.js (version in `.nvmrc`) and pnpm (version in `package.json` under `packageManager`). `openapi-python` also needs Python 3.10 or newer.
+You need Node.js (version in `.nvmrc`) and pnpm (version in `package.json` under `packageManager`).
 
 ```sh
 pnpm install

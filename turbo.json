@@ -35,13 +35,7 @@
     "//#test": {
       "cache": true,
       "dependsOn": ["^build"],
-      "inputs": ["src/**", "test/**", "*.config.*", "package.json", "vitest.config.ts"],
-      "outputs": ["coverage/**"]
-    },
-    "//#test:coverage": {
-      "dependsOn": ["^build"],
-      "inputs": ["src/**", "test/**", "*.config.*", "package.json", "vitest.config.ts"],
-      "outputs": ["coverage/**"]
+      "inputs": ["src/**", "test/**", "*.config.*", "package.json", "vitest.config.ts"]
     },
     "//#test:update": {
       "cache": false,
@@ -54,14 +48,7 @@
     },
     "typecheck": {
       "dependsOn": ["^build"],
-      "inputs": [
-        "src/**",
-        "test/**",
-        "*.config.*",
-        "package.json",
-        "tsconfig.json",
-        "pyproject.toml"
-      ]
+      "inputs": ["src/**", "test/**", "*.config.*", "package.json", "tsconfig.json"]
     }
   }
 }

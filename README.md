@@ -1,7 +1,7 @@
 <div align="center">
   <img alt="Hey API" height="214" src="https://heyapi.dev/assets/.gen/hey-api-hero-640w.png" width="438">
   <h1><b>Hey API</b></h1>
-  <p><em>OpenAPI codegen for TypeScript and Python, maintained at MaisonnatM/hey-api.</em></p>
+  <p><em>OpenAPI codegen for TypeScript, maintained at MaisonnatM/hey-api.</em></p>
 </div>
 
 <p align="center">
@@ -22,7 +22,7 @@
 
 ## About
 
-This repository is the home of the `@maisonnatm/*` packages: code generators that turn OpenAPI specifications into TypeScript and Python SDKs, schemas and validators.
+This repository is the home of the `@maisonnatm/*` packages: code generators that turn OpenAPI specifications into TypeScript SDKs, schemas and validators.
 
 It is based on [hey-api/hey-api](https://github.com/hey-api/hey-api), created by Lubos and the Hey API contributors. It merges upstream regularly and carries fixes that are not released there yet. Credit for the design and almost all of the code goes to them; if you can use the upstream packages, please do, and consider [sponsoring Hey API](https://heyapi.dev/sponsors).
 
@@ -50,7 +50,6 @@ npx @maisonnatm/openapi-ts -i hey-api/backend -o src/client
 | Package                                                     | npm                                                                                                  | Description                                                                         |
 | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | [`openapi-ts`](packages/openapi-ts)                         | [`@maisonnatm/openapi-ts`](https://npmjs.com/package/@maisonnatm/openapi-ts)                         | TypeScript code generator with plugins for SDKs, Zod schemas, TanStack Query hooks. |
-| [`openapi-python`](packages/openapi-python)                 | [`@maisonnatm/openapi-python`](https://npmjs.com/package/@maisonnatm/openapi-python)                 | Python code generator for SDKs and Pydantic models.                                 |
 | [`vite-plugin`](packages/vite-plugin)                       | [`@maisonnatm/vite-plugin`](https://npmjs.com/package/@maisonnatm/vite-plugin)                       | Runs the generators inside a Vite build.                                            |
 | [`nuxt`](packages/nuxt)                                     | [`@maisonnatm/nuxt`](https://npmjs.com/package/@maisonnatm/nuxt)                                     | Nuxt module for `openapi-ts`.                                                       |
 | [`spec-types`](packages/spec-types)                         | [`@maisonnatm/spec-types`](https://npmjs.com/package/@maisonnatm/spec-types)                         | TypeScript definitions for OpenAPI and JSON Schema specifications.                  |
