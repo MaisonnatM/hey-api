@@ -15,6 +15,8 @@ const PACKAGES_DIR = path.join(ROOT_DIR, 'packages');
 const ALIASED_FIELDS = ['dependencies', 'devDependencies', 'optionalDependencies'] as const;
 const REGISTRY_POLL_MS = 10_000;
 const REGISTRY_TIMEOUT_MS = 20 * 60_000;
+const PUBLISH_FAILURE = /Failed to publish package \S+ \(status (\d+)[^)]*\): (.*)$/gm;
+const STAGED_CONFLICT = 'previously staged';
 
 type Dependencies = Record<string, string>;
 
@@ -157,16 +159,33 @@ function writeManifest({ file, manifest }: PackageFile): void {
   fs.writeFileSync(file, `${JSON.stringify(manifest, null, 2)}\n`);
 }
 
-function run(command: string, args: ReadonlyArray<string>, env: NodeJS.ProcessEnv = {}): void {
-  const { error, status } = spawnSync(command, args, {
+/**
+ * Runs `command`, streaming its output. With `allowFailure`, its captured output is echoed and
+ * passed to `allowFailure`, which decides whether a non-zero exit still counts as success.
+ */
+function run(
+  command: string,
+  args: ReadonlyArray<string>,
+  {
+    allowFailure,
+    env = {},
+  }: { allowFailure?: (output: string) => boolean; env?: NodeJS.ProcessEnv } = {},
+): void {
+  const { error, status, stderr, stdout } = spawnSync(command, args, {
     cwd: ROOT_DIR,
+    encoding: 'utf8',
     env: { ...process.env, ...env },
-    stdio: 'inherit',
+    maxBuffer: 64 * 1024 * 1024,
+    stdio: allowFailure ? ['inherit', 'pipe', 'pipe'] : 'inherit',
   });
+  if (allowFailure) {
+    process.stdout.write(stdout);
+    process.stderr.write(stderr);
+  }
   if (error) {
     throw error;
   }
-  if (status !== 0) {
+  if (status !== 0 && !allowFailure?.(`${stdout}${stderr}`)) {
     throw new Error(`${command} ${args.join(' ')} exited with ${status}`);
   }
 }
@@ -259,6 +278,19 @@ export async function waitForRegistry(
   }
 }
 
+/**
+ * Whether each failure in `changeset publish` output is npm's 409 for a version an earlier run
+ * uploaded and npm still stages: npm lists it minutes later, so a rerun inside that window would
+ * otherwise fail on packages that are already published. The earlier run tagged them.
+ */
+export function onlyStagedPublishFailures(output: string): boolean {
+  const failures = [...output.matchAll(PUBLISH_FAILURE)];
+  return (
+    failures.length > 0 &&
+    failures.every(([, status, body]) => status === '409' && body?.includes(STAGED_CONFLICT))
+  );
+}
+
 function renameForkPackages(packages: ReadonlyArray<PackageFile>): void {
   const versions = new Map(packages.map(({ manifest }) => [manifest.name, manifest.version]));
   for (const { file, manifest } of packages) {
@@ -279,9 +311,12 @@ async function publishForkPackages(): Promise<void> {
   run('pnpm', ['tb', `${UPSTREAM_SCOPE}**`]);
   renameForkPackages(packages);
   run('pnpm', ['changeset', 'publish'], {
-    // renamed manifests no longer match the lockfile; packages were built above
-    pnpm_config_ignore_scripts: 'true',
-    pnpm_config_verify_deps_before_run: 'false',
+    allowFailure: onlyStagedPublishFailures,
+    env: {
+      // renamed manifests no longer match the lockfile; packages were built above
+      pnpm_config_ignore_scripts: 'true',
+      pnpm_config_verify_deps_before_run: 'false',
+    },
   });
   await waitForRegistry(
     packages.map(({ manifest }) => ({ name: forkName(manifest.name), version: manifest.version })),
