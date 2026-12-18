@@ -16,6 +16,7 @@
     "**/.angular",
     "**/web/.astro/",
     "**/web/.cache/",
+    "**/*.astro",
     "**/*.mdx"
   ]
 }

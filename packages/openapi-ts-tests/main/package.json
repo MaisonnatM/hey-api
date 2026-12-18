@@ -21,7 +21,7 @@
     "@hey-api/openapi-ts": "workspace:*",
     "@pinia/colada": "2.0.3",
     "ajv": "8.20.0",
-    "arktype": "3.0.6",
+    "arktype": "3.0.9",
     "axios": "1.22.0",
     "fastify": "5.12.9",
     "ky": "2.3.0",
