@@ -16,7 +16,7 @@ const featured = sponsors.filter((s) => !s.past && activeTiers.includes(s.tier))
 <div class="sponsor-strip">
   <p class="sponsor-strip__heading">Supported by</p>
   <div class="sponsor-strip__track">
-    <ul class="sponsor-strip__list" aria-label="Sponsors" style="visibility: hidden">
+    <ul class="sponsor-strip__list" aria-label="Sponsors" style="visibility:hidden">
       {featured.map((s) => (
         <li>
           <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.displayUrl}>
@@ -62,7 +62,7 @@ const featured = sponsors.filter((s) => !s.past && activeTiers.includes(s.tier))
     list.style.setProperty('--marquee-offset', `-${setWidth()}px`);
 
     let start = Number(sessionStorage.getItem(SESSION_KEY));
-    if (!start) sessionStorage.setItem(SESSION_KEY, String((start = Date.now())));
+    if (!start) sessionStorage.setItem(SESSION_KEY, String(start = Date.now()));
     list.style.animationDelay = `-${(Date.now() - start) % DURATION_MS}ms`;
     list.style.animationName = 'marquee';
   }
@@ -111,12 +111,8 @@ const featured = sponsors.filter((s) => !s.past && activeTiers.includes(s.tier))
   }
 
   @keyframes marquee {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(var(--marquee-offset));
-    }
+    from { transform: translateX(0); }
+    to   { transform: translateX(var(--marquee-offset)); }
   }
 
   @media (prefers-reduced-motion: reduce) {

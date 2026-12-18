@@ -5,9 +5,7 @@ const isSplash = entry.data.template === 'splash';
 ---
 
 <div class:list={['content-panel', { splash: isSplash }]}>
-  <div class="sl-container">
-    <slot />
-  </div>
+  <div class="sl-container"><slot /></div>
 </div>
 
 <style>

@@ -24,12 +24,8 @@ const pillItems = [
 
   {hasToc && (
     <div class="sheet-tabs" role="tablist">
-      <button class="sheet-tab" role="tab" aria-selected="false" data-tab="sidebar">
-        Menu
-      </button>
-      <button class="sheet-tab" role="tab" aria-selected="false" data-tab="toc">
-        Jump to
-      </button>
+      <button class="sheet-tab" role="tab" aria-selected="false" data-tab="sidebar">Menu</button>
+      <button class="sheet-tab" role="tab" aria-selected="false" data-tab="toc">Jump to</button>
     </div>
   )}
 
@@ -44,16 +40,12 @@ const pillItems = [
           <ul class="toc-list">
             {tocItems.map((entry) => (
               <li>
-                <a href={`#${entry.slug}`} class="toc-link">
-                  {entry.text}
-                </a>
+                <a href={`#${entry.slug}`} class="toc-link">{entry.text}</a>
                 {entry.children?.length > 0 && (
                   <ul class="toc-list toc-list--nested">
                     {entry.children.map((child) => (
                       <li>
-                        <a href={`#${child.slug}`} class="toc-link">
-                          {child.text}
-                        </a>
+                        <a href={`#${child.slug}`} class="toc-link">{child.text}</a>
                       </li>
                     ))}
                   </ul>
@@ -71,7 +63,7 @@ const pillItems = [
 
 <style>
   .docs-sheet-backdrop {
-    background: rgba(0, 0, 0, 0.4);
+    background: rgba(0,0,0,0.4);
     inset: 0;
     opacity: 0;
     pointer-events: none;
@@ -142,12 +134,10 @@ const pillItems = [
     font-weight: 500;
     margin-bottom: -1px;
     padding: 10px 16px;
-    transition:
-      color 150ms ease,
-      border-color 150ms ease;
+    transition: color 150ms ease, border-color 150ms ease;
   }
 
-  .sheet-tab[aria-selected='true'] {
+  .sheet-tab[aria-selected="true"] {
     border-bottom-color: var(--vp-c-brand-1);
     color: var(--sl-color-text);
   }
@@ -157,15 +147,11 @@ const pillItems = [
     background:
       linear-gradient(var(--sl-color-bg) 30%, transparent) center top,
       linear-gradient(transparent, var(--sl-color-bg) 70%) center bottom,
-      radial-gradient(farthest-side at 50% 0, rgba(0, 0, 0, 0.08), transparent) center top,
-      radial-gradient(farthest-side at 50% 100%, rgba(0, 0, 0, 0.08), transparent) center bottom;
+      radial-gradient(farthest-side at 50% 0, rgba(0,0,0,0.08), transparent) center top,
+      radial-gradient(farthest-side at 50% 100%, rgba(0,0,0,0.08), transparent) center bottom;
     background-attachment: local, local, scroll, scroll;
     background-repeat: no-repeat;
-    background-size:
-      100% 40px,
-      100% 40px,
-      100% 12px,
-      100% 12px;
+    background-size: 100% 40px, 100% 40px, 100% 12px, 100% 12px;
     overflow-y: auto;
     padding: 8px 16px 48px;
   }
@@ -201,9 +187,7 @@ const pillItems = [
     line-height: 1.4;
     padding: 7px 8px;
     text-decoration: none;
-    transition:
-      background 150ms ease,
-      color 150ms ease;
+    transition: background 150ms ease, color 150ms ease;
   }
 
   .toc-link:hover {

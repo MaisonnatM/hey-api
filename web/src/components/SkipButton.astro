@@ -24,22 +24,14 @@ const { class: className, id } = Astro.props;
     opacity: 1;
     padding: 0;
     transform: translateY(0);
-    transition:
-      color 200ms ease,
-      opacity 250ms ease,
-      transform 250ms ease,
-      visibility 0ms linear;
+    transition: color 200ms ease, opacity 250ms ease, transform 250ms ease, visibility 0ms linear;
     visibility: visible;
   }
 
   .skip-btn.is-hidden {
     opacity: 0;
     transform: translateY(6px);
-    transition:
-      color 200ms ease,
-      opacity 250ms ease,
-      transform 250ms ease,
-      visibility 0ms linear 250ms;
+    transition: color 200ms ease, opacity 250ms ease, transform 250ms ease, visibility 0ms linear 250ms;
     visibility: hidden;
   }
 

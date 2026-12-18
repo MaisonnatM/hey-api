@@ -2,9 +2,7 @@
 import Default from '@astrojs/starlight/components/TableOfContents.astro';
 ---
 
-<Default {...Astro.props}>
-  <slot />
-</Default>
+<Default {...Astro.props}><slot /></Default>
 
 <style is:global>
   starlight-toc h2 {
@@ -45,10 +43,7 @@ import Default from '@astrojs/starlight/components/TableOfContents.astro';
     line-height: 1.4;
     padding: 5px 8px 5px 12px;
     text-decoration: none;
-    transition:
-      background 150ms ease,
-      border-color 150ms ease,
-      color 150ms ease;
+    transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
   }
 
   starlight-toc a:hover,

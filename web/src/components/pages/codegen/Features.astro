@@ -16,13 +16,12 @@ const TAIL_VH = DWELL_VH;
 
 const SECTION = {
   title: 'Everything your API layer needs',
-  subtitle: 'Pick what you need. Everything works together.',
+  subtitle: "Pick what you need. Everything works together.",
 };
 
 const FEATURES: Array<Feature> = [
   {
-    description:
-      'Typed SDK clients that regenerate as your API evolves. No handwritten interfaces to maintain.',
+    description: 'Typed SDK clients that regenerate as your API evolves. No handwritten interfaces to maintain.',
     icon: fileAddSvg,
     link: '/docs/openapi/typescript/get-started',
     linkText: 'Get started',
@@ -30,8 +29,7 @@ const FEATURES: Array<Feature> = [
     title: 'SDKs & Types',
   },
   {
-    description:
-      'From TanStack Query to Zod. Every plugin is opt-in, independently useful, and built to work together.',
+    description: 'From TanStack Query to Zod. Every plugin is opt-in, independently useful, and built to work together.',
     icon: layersSvg,
     link: '/docs/openapi/typescript/core',
     linkText: 'Explore plugins',
@@ -39,8 +37,7 @@ const FEATURES: Array<Feature> = [
     title: 'Plugin Ecosystem',
   },
   {
-    description:
-      'Native support for your runtime. Fetch API, Axios, Angular, Next.js, Nuxt, and more.',
+    description: 'Native support for your runtime. Fetch API, Axios, Angular, Next.js, Nuxt, and more.',
     icon: boxSvg,
     link: '/docs/openapi/typescript/clients',
     linkText: 'Explore clients',
@@ -48,8 +45,7 @@ const FEATURES: Array<Feature> = [
     title: 'HTTP Clients',
   },
   {
-    description:
-      'Build custom plugins and clients with the same APIs powering the built-ins. A platform, not a black box.',
+    description: 'Build custom plugins and clients with the same APIs powering the built-ins. A platform, not a black box.',
     icon: layoutSvg,
     link: '/docs/openapi/typescript/plugins/custom',
     linkText: 'Build a plugin',
@@ -96,9 +92,7 @@ const DECK = {
               <span class="deck-teaser-count">{DECK.count}</span>
               <p class="deck-teaser-label">{DECK.title}</p>
               <p class="deck-teaser-sub">{DECK.sub}</p>
-              <a href={DECK.link.href} class="deck-teaser-link">
-                {DECK.link.text} <span class="icon" set:html={arrowRightSvg} aria-hidden="true" />
-              </a>
+              <a href={DECK.link.href} class="deck-teaser-link">{DECK.link.text} <span class="icon" set:html={arrowRightSvg} aria-hidden="true" /></a>
             </div>
           </div>
         </div>
@@ -148,7 +142,7 @@ const DECK = {
 
     if (window.matchMedia('(max-width: 640px)').matches) return;
 
-    const cards = Array.from(out.querySelectorAll<HTMLElement>('[data-card]'));
+    const cards   = Array.from(out.querySelectorAll<HTMLElement>('[data-card]'));
     const deckRef = out.querySelector<HTMLElement>('#features-deck');
 
     if (!deckRef) return;
@@ -158,7 +152,7 @@ const DECK = {
       const rect = out.getBoundingClientRect();
       const progress = Math.max(
         0,
-        Math.min(1, (window.innerHeight - rect.top) / window.innerHeight),
+        Math.min(1, (window.innerHeight - rect.top) / window.innerHeight)
       );
       out.style.setProperty('--felt-progress', String(progress));
     }
@@ -169,27 +163,26 @@ const DECK = {
 
     let currentStep = 0;
 
-    const skipButton = createSkipButton(out.querySelector<HTMLElement>('#features-skip'), () => {
-      const nextSection = getNextSection(wrapper);
-      if (nextSection) return nextSection.getBoundingClientRect().top + window.scrollY;
-    });
+    const skipButton = createSkipButton(
+      out.querySelector<HTMLElement>('#features-skip'),
+      () => {
+        const nextSection = getNextSection(wrapper);
+        if (nextSection) return nextSection.getBoundingClientRect().top + window.scrollY;
+      },
+    );
 
     function setDealt(index: number) {
       currentStep = index;
 
       cards.forEach((card, i) => {
-        const wasDealt = card.classList.contains('is-dealt');
+        const wasDealt      = card.classList.contains('is-dealt');
         const shouldBeDealt = index >= 0 && i <= index;
 
         if (!wasDealt && shouldBeDealt) {
           card.classList.add('is-lifting');
-          card.addEventListener(
-            'animationend',
-            () => {
-              card.classList.remove('is-lifting');
-            },
-            { once: true },
-          );
+          card.addEventListener('animationend', () => {
+            card.classList.remove('is-lifting');
+          }, { once: true });
         }
 
         card.classList.toggle('is-dealt', shouldBeDealt);
@@ -199,7 +192,7 @@ const DECK = {
       deck.dataset.remaining = String(remaining);
       deck.setAttribute('aria-hidden', remaining === 0 ? 'false' : 'true');
 
-      skipButton.setVisible(index < cards.length - 1);
+      skipButton.setVisible(index < cards.length - 1)
     }
 
     const stepper = createScrollStepper({
@@ -268,7 +261,11 @@ const DECK = {
   }
 
   .features-sticky::before {
-    background: radial-gradient(ellipse at center, transparent 0%, var(--features-felt-overlay));
+    background: radial-gradient(
+      ellipse at center,
+      transparent 0%,
+      var(--features-felt-overlay)
+    );
     content: '';
     inset: 0;
     pointer-events: none;
@@ -307,16 +304,14 @@ const DECK = {
     margin-top: 0;
     min-height: 360px;
     position: relative;
-    transition:
-      opacity 300ms ease,
-      border-color 300ms ease;
+    transition: opacity 300ms ease, border-color 300ms ease;
   }
 
-  .features-deck:not([data-remaining='0']):hover {
+  .features-deck:not([data-remaining="0"]):hover {
     border-color: var(--vp-c-brand-1);
   }
 
-  .features-deck[data-remaining='0'] {
+  .features-deck[data-remaining="0"] {
     border-color: var(--vp-c-brand-1);
     border-style: solid;
     cursor: default;
@@ -340,7 +335,7 @@ const DECK = {
     width: 100%;
   }
 
-  .features-deck[data-remaining='0'] .deck-teaser {
+  .features-deck[data-remaining="0"] .deck-teaser {
     opacity: 1;
     pointer-events: auto;
   }

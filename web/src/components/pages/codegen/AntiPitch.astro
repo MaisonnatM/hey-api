@@ -1,9 +1,9 @@
 ---
 const DISQUALIFIERS = [
-  'Your spec is broken or out of date.',
+  "Your spec is broken or out of date.",
   "You're building a one-off integration, not a long-term API contract.",
-  'You already have a codegen workflow that works.',
-  'You want zero build steps.',
+  "You already have a codegen workflow that works.",
+  "You want zero build steps.",
   "We don't support your language yet.",
 ];
 ---
@@ -18,9 +18,7 @@ const DISQUALIFIERS = [
       <ul class="anti-pitch-list">
         {DISQUALIFIERS.map((item) => (
           <li class="anti-pitch-item">
-            <span class="anti-pitch-marker" aria-hidden="true">
-              —
-            </span>
+            <span class="anti-pitch-marker" aria-hidden="true">—</span>
             <span>{item}</span>
           </li>
         ))}

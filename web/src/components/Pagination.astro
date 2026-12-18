@@ -5,10 +5,12 @@ import { getVersionedBasePath } from '@/data/versions';
 const { dir, pagination, sidebar } = Astro.locals.starlightRoute;
 const isRtl = dir === 'rtl';
 
-type SidebarEntry = (typeof sidebar)[number];
+type SidebarEntry = typeof sidebar[number];
 
 function flattenSidebar(entries: typeof sidebar): Array<SidebarEntry> {
-  return entries.flatMap((e) => (e.type === 'group' ? flattenSidebar(e.entries ?? []) : [e]));
+  return entries.flatMap((e) =>
+    e.type === 'group' ? flattenSidebar(e.entries ?? []) : [e]
+  );
 }
 
 const currentPath = Astro.url.pathname.replace(/\/$/, '');
@@ -19,32 +21,28 @@ let { prev, next } = pagination;
 
 if (isVersioned) {
   const flat = flattenSidebar(sidebar);
-  const idx = flat.findIndex((e) => e.type === 'link' && e.href?.replace(/\/$/, '') === basePath);
+  const idx = flat.findIndex(
+    (e) => e.type === 'link' && e.href?.replace(/\/$/, '') === basePath
+  );
   if (idx !== -1) {
     const prevEntry = flat[idx - 1];
     const nextEntry = flat[idx + 1];
-    prev =
-      prevEntry?.type === 'link'
-        ? ({
-            attrs: {},
-            badge: undefined,
-            href: prevEntry.href,
-            isCurrent: false,
-            label: prevEntry.label,
-            type: 'link',
-          } satisfies Extract<SidebarEntry, { type: 'link' }>)
-        : undefined;
-    next =
-      nextEntry?.type === 'link'
-        ? ({
-            attrs: {},
-            badge: undefined,
-            href: nextEntry.href,
-            isCurrent: false,
-            label: nextEntry.label,
-            type: 'link',
-          } satisfies Extract<SidebarEntry, { type: 'link' }>)
-        : undefined;
+    prev = prevEntry?.type === 'link' ? ({
+      attrs: {},
+      badge: undefined,
+      href: prevEntry.href,
+      isCurrent: false,
+      label: prevEntry.label,
+      type: 'link',
+    } satisfies Extract<SidebarEntry, { type: 'link' }>) : undefined;
+    next = nextEntry?.type === 'link' ? ({
+      attrs: {},
+      badge: undefined,
+      href: nextEntry.href,
+      isCurrent: false,
+      label: nextEntry.label,
+      type: 'link',
+    } satisfies Extract<SidebarEntry, { type: 'link' }>) : undefined;
   }
 }
 
@@ -54,24 +52,28 @@ if (!prev && !next) {
 ---
 
 <div class="pagination-links print:hidden" {dir}>
-  {prev && (
-    <a href={prev.href} rel="prev" class="sl-flex">
-      <span class="eyebrow sl-flex">
-        <Icon name={isRtl ? 'right-arrow' : 'left-arrow'} size="1.5em" />
-        {Astro.locals.t('page.previousLink')}
-      </span>
-      <span class="link-title">{prev.label}</span>
-    </a>
-  )}
-  {next && (
-    <a href={next.href} rel="next" class="sl-flex">
-      <span class="eyebrow sl-flex">
-        {Astro.locals.t('page.nextLink')}
-        <Icon name={isRtl ? 'left-arrow' : 'right-arrow'} size="1.5em" />
-      </span>
-      <span class="link-title">{next.label}</span>
-    </a>
-  )}
+  {
+    prev && (
+      <a href={prev.href} rel="prev" class="sl-flex">
+        <span class="eyebrow sl-flex">
+          <Icon name={isRtl ? 'right-arrow' : 'left-arrow'} size="1.5em" />
+          {Astro.locals.t('page.previousLink')}
+        </span>
+        <span class="link-title">{prev.label}</span>
+      </a>
+    )
+  }
+  {
+    next && (
+      <a href={next.href} rel="next" class="sl-flex">
+        <span class="eyebrow sl-flex">
+          {Astro.locals.t('page.nextLink')}
+          <Icon name={isRtl ? 'left-arrow' : 'right-arrow'} size="1.5em" />
+        </span>
+        <span class="link-title">{next.label}</span>
+      </a>
+    )
+  }
 </div>
 
 <style>

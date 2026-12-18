@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image } from 'astro:assets'
 import autodeskSvg from '@/assets/brands/autodesk.svg?raw';
 import awsSvg from '@/assets/brands/aws.svg?raw';
 import opencodeSvg from '@/assets/brands/opencode.svg?raw';
@@ -38,6 +38,7 @@ const QuoteTag = quote.url ? 'a' : 'div';
 <div class="social-proof">
   <div class="section-inner">
     <div class="social-proof-inner">
+
       <QuoteTag
         class="sp-quote"
         href={quote.url || undefined}
@@ -45,9 +46,7 @@ const QuoteTag = quote.url ? 'a' : 'div';
         rel={quote.url ? 'noopener noreferrer' : undefined}
       >
         <div class="sp-avatar">
-          <span class="sp-avatar-initials" aria-hidden="true">
-            {quote.initials}
-          </span>
+          <span class="sp-avatar-initials" aria-hidden="true">{quote.initials}</span>
           <Image
             densities={[1, 2, 3]}
             src={quote.image}
@@ -69,37 +68,38 @@ const QuoteTag = quote.url ? 'a' : 'div';
       <div class="sp-customers">
         <p class="sp-customers-label">Trusted by</p>
         <div class="sp-logos">
-          {customers.map((c) =>
-            c.url ? (
-              <a
-                class="sp-logo-item"
-                href={c.url}
-                aria-label={`${c.name} — read case study`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {c.svg ? (
-                  <span class="sp-logo-svg" set:html={c.svg} aria-hidden="true" />
-                ) : (
-                  <span class="sp-logo-text">{c.name}</span>
-                )}
-                <span class="sp-logo-name">{c.name}</span>
-              </a>
-            ) : (
-              <div class="sp-logo-item" aria-label={c.name}>
-                {c.svg ? (
-                  <>
-                    <span class="sp-logo-svg" set:html={c.svg} aria-hidden="true" />
-                    <span class="sp-logo-name">{c.name}</span>
-                  </>
-                ) : (
-                  <span class="sp-logo-text">{c.name}</span>
-                )}
-              </div>
-            ),
-          )}
+          {customers.map((c) => (
+            c.url
+              ? (
+                <a
+                  class="sp-logo-item"
+                  href={c.url}
+                  aria-label={`${c.name} — read case study`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {c.svg
+                    ? <span class="sp-logo-svg" set:html={c.svg} aria-hidden="true" />
+                    : <span class="sp-logo-text">{c.name}</span>
+                  }
+                  <span class="sp-logo-name">{c.name}</span>
+                </a>
+              )
+              : (
+                <div class="sp-logo-item" aria-label={c.name}>
+                  {c.svg
+                    ? <>
+                        <span class="sp-logo-svg" set:html={c.svg} aria-hidden="true" />
+                        <span class="sp-logo-name">{c.name}</span>
+                      </>
+                    : <span class="sp-logo-text">{c.name}</span>
+                  }
+                </div>
+              )
+          ))}
         </div>
       </div>
+
     </div>
   </div>
 </div>

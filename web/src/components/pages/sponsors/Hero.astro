@@ -26,8 +26,7 @@ const { eyebrow, titleStart, titleAccent, heroBody, stats } = Astro.props;
   </span>
 
   <h1 class="hero-title">
-    {titleStart}
-    <br />
+    {titleStart}<br/>
     <span class="shimmer-text">{titleAccent}</span>
   </h1>
 
@@ -84,12 +83,8 @@ const { eyebrow, titleStart, titleAccent, heroBody, stats } = Astro.props;
   }
 
   @keyframes shimmer {
-    0% {
-      background-position: 200% center;
-    }
-    100% {
-      background-position: -200% center;
-    }
+    0%   { background-position: 200% center; }
+    100% { background-position: -200% center; }
   }
 
   .shimmer-text {

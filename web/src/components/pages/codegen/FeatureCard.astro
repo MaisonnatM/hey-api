@@ -28,9 +28,7 @@ const { description, icon, index, link, linkText, rotation, title } = Astro.prop
   <div class="card-content">
     <h3 class="feature-title">{title}</h3>
     <p class="feature-desc">{description}</p>
-    <a href={link} class="feature-link">
-      {linkText} <span class="icon" set:html={arrowRightSvg} aria-hidden="true" />
-    </a>
+    <a href={link} class="feature-link">{linkText} <span class="icon" set:html={arrowRightSvg} aria-hidden="true" /></a>
   </div>
 </div>
 
@@ -68,8 +66,11 @@ const { description, icon, index, link, linkText, rotation, title } = Astro.prop
   .feature-card:not(.is-dealt) {
     box-shadow: none;
     pointer-events: none;
-    transform: translateX(var(--deck-dx, 0px)) translateY(var(--deck-dy, 0px))
-      rotate(calc(var(--stack-i) * 1.5deg - 2deg)) translateY(calc(var(--stack-i) * 5px))
+    transform:
+      translateX(var(--deck-dx, 0px))
+      translateY(var(--deck-dy, 0px))
+      rotate(calc(var(--stack-i) * 1.5deg - 2deg))
+      translateY(calc(var(--stack-i) * 5px))
       scale(0.88);
     z-index: calc(10 - var(--stack-i));
   }
@@ -82,21 +83,26 @@ const { description, icon, index, link, linkText, rotation, title } = Astro.prop
 
   @keyframes card-deal {
     0% {
-      transform: translateX(var(--deck-dx, 0px)) translateY(var(--deck-dy, 0px))
-        rotate(calc(var(--stack-i, 0) * 1.5deg - 2deg)) translateY(calc(var(--stack-i, 0) * 5px))
+      transform:
+        translateX(var(--deck-dx, 0px))
+        translateY(var(--deck-dy, 0px))
+        rotate(calc(var(--stack-i, 0) * 1.5deg - 2deg))
+        translateY(calc(var(--stack-i, 0) * 5px))
         scale(0.88);
 
       box-shadow: none;
     }
 
     38% {
-      transform: translateX(calc(var(--deck-dx, 0px) * 0.12))
+      transform:
+        translateX(calc(var(--deck-dx, 0px) * 0.12))
         translateY(calc(var(--deck-dy, 0px) * 0.12 - 56px))
-        rotate(calc(var(--rotation, 0deg) * 0.15)) scale(1.07);
+        rotate(calc(var(--rotation, 0deg) * 0.15))
+        scale(1.07);
 
       box-shadow:
         0 40px 90px rgba(0, 0, 0, 0.45),
-        0 10px 30px rgba(0, 0, 0, 0.3);
+        0 10px 30px rgba(0, 0, 0, 0.30);
     }
 
     100% {

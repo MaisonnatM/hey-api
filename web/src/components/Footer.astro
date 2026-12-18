@@ -21,7 +21,9 @@ interface FooterColumn {
 const footerColumns: Array<FooterColumn> = [
   {
     heading: 'Products',
-    links: [{ label: 'Codegen', link: '/codegen/openapi/typescript' }],
+    links: [
+      { label: 'Codegen', link: '/codegen/openapi/typescript' },
+    ],
   },
   {
     heading: 'Resources',
@@ -84,21 +86,14 @@ const isSponsorsPage = currentPath === '/sponsors';
 {isSplash ? (
   <footer class="site-footer">
     <div class="site-footer-inner">
+
       <div class="site-footer-top">
         <div class="site-footer-brand">
-          <a href="/" class="site-footer-logo">
-            Hey API
-          </a>
+          <a href="/" class="site-footer-logo">Hey API</a>
           <p class="site-footer-tagline">Turn API specifications into production-ready code.</p>
           <div class="site-footer-socials">
             {socials.map(({ icon, label, link }) => (
-              <a
-                href={link}
-                aria-label={label}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="site-footer-social"
-              >
+              <a href={link} aria-label={label} target="_blank" rel="noopener noreferrer" class="site-footer-social">
                 <Icon name={icon} size="1rem" />
               </a>
             ))}
@@ -116,9 +111,7 @@ const isSponsorsPage = currentPath === '/sponsors';
                     href={link}
                     rel={link.startsWith('http') ? 'noopener noreferrer' : undefined}
                     target={link.startsWith('http') ? '_blank' : undefined}
-                  >
-                    {label}
-                  </a>
+                  >{label}</a>
                 ))}
               </div>
             </div>
@@ -133,14 +126,13 @@ const isSponsorsPage = currentPath === '/sponsors';
           <LanguageToggle />
         </div>
       </div>
+
     </div>
   </footer>
 ) : (
   <>
     {!isSponsorsPage && <SponsorStrip />}
-    <Default>
-      <slot />
-    </Default>
+    <Default><slot /></Default>
     <div class="footer-controls">
       <div class="social-icons">
         {socials.map(({ handle, icon, label, link }) => (
@@ -148,9 +140,7 @@ const isSponsorsPage = currentPath === '/sponsors';
             <Icon name={icon} size="1rem" />
             <span class="social-label">
               <span class="label-default">{label}</span>
-              <span class="label-hover" aria-hidden="true">
-                {handle}
-              </span>
+              <span class="label-hover" aria-hidden="true">{handle}</span>
             </span>
           </a>
         ))}
@@ -207,9 +197,7 @@ const isSponsorsPage = currentPath === '/sponsors';
   .label-hover {
     display: flex;
     grid-area: 1 / 1;
-    transition:
-      opacity 0.2s ease,
-      transform 0.2s ease;
+    transition: opacity 0.2s ease, transform 0.2s ease;
   }
 
   .label-hover {
@@ -317,10 +305,7 @@ const isSponsorsPage = currentPath === '/sponsors';
     height: 30px;
     justify-content: center;
     text-decoration: none !important;
-    transition:
-      color 150ms ease,
-      border-color 150ms ease,
-      background 150ms ease;
+    transition: color 150ms ease, border-color 150ms ease, background 150ms ease;
     width: 30px;
   }
 

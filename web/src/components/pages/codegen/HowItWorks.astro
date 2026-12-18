@@ -20,26 +20,22 @@ interface Step {
 const STEPS: Array<Step> = [
   {
     code: codeSpec,
-    description:
-      'Start with an existing spec or create one from scratch. OpenAPI is the foundation that powers everything.',
+    description: 'Start with an existing spec or create one from scratch. OpenAPI is the foundation that powers everything.',
     title: 'Define your API',
   },
   {
     code: codeConfigIO,
-    description:
-      'Pass a local path, remote URL, or an API registry shorthand. All valid OpenAPI versions and file formats supported, including inline spec objects.',
+    description: 'Pass a local path, remote URL, or an API registry shorthand. All valid OpenAPI versions and file formats supported, including inline spec objects.',
     title: 'Connect your spec',
   },
   {
     code: codeConfigPlugins,
-    description:
-      'Choose exactly what gets generated – nothing more, nothing less. Each plugin is independent and composable.',
+    description: 'Choose exactly what gets generated – nothing more, nothing less. Each plugin is independent and composable.',
     title: 'Compose your output',
   },
   {
     code: codeOutput,
-    description:
-      'Run once or integrate into CI. Generated code is fully typed and deterministic. Same spec, same output, every time.',
+    description: 'Run once or integrate into CI. Generated code is fully typed and deterministic. Same spec, same output, every time.',
     title: 'Use it',
   },
 ];
@@ -55,27 +51,16 @@ const STEPS: Array<Step> = [
       <div class="section-inner hiw-inner">
         <div class="section-header">
           <h2 class="section-title">Up and running in minutes</h2>
-          <p class="section-subtitle">
-            One config file. One command. Every time your spec changes.
-          </p>
+          <p class="section-subtitle">One config file. One command. Every time your spec changes.</p>
         </div>
 
-        <div
-          class="hiw-mobile-indicator"
-          id="hiw-mobile-indicator"
-          aria-live="polite"
-          aria-atomic="true"
-        >
+        <div class="hiw-mobile-indicator" id="hiw-mobile-indicator" aria-live="polite" aria-atomic="true">
           <span class="hiw-mi-count">
-            <span class="hiw-mi-current" id="hiw-mi-current">
-              01
-            </span>
+            <span class="hiw-mi-current" id="hiw-mi-current">01</span>
             <span class="hiw-mi-sep">/</span>
             <span class="hiw-mi-total">{String(STEPS.length).padStart(2, '0')}</span>
           </span>
-          <span class="hiw-mi-title" id="hiw-mi-title">
-            {STEPS[0].title}
-          </span>
+          <span class="hiw-mi-title" id="hiw-mi-title">{STEPS[0].title}</span>
           <div class="hiw-mi-dots" aria-hidden="true">
             {STEPS.map((_, i) => (
               <span class="hiw-mi-dot" data-dot={i} class:list={[i === 0 && 'is-active']} />
@@ -96,7 +81,11 @@ const STEPS: Array<Step> = [
 
           <div class="hiw-panels" aria-live="polite">
             {STEPS.map((step, i) => (
-              <div class="hiw-panel" data-panel={i} aria-hidden={i !== 0 ? 'true' : 'false'}>
+              <div
+                class="hiw-panel"
+                data-panel={i}
+                aria-hidden={i !== 0 ? 'true' : 'false'}
+              >
                 <h3 class="hiw-panel-title">{step.title}</h3>
                 <p class="hiw-panel-desc">{step.description}</p>
                 <div class="hiw-code">
@@ -126,15 +115,15 @@ const STEPS: Array<Step> = [
     const out = outer;
     const wrapper = out.closest<HTMLElement>('.how-it-works');
 
-    const panels = Array.from(out.querySelectorAll<HTMLElement>('[data-panel]'));
+    const panels   = Array.from(out.querySelectorAll<HTMLElement>('[data-panel]'));
     const navItems = Array.from(out.querySelectorAll<HTMLElement>('[data-nav]'));
 
     if (window.matchMedia('(max-width: 640px)').matches) {
       const currentEl = document.getElementById('hiw-mi-current');
-      const titleEl = document.getElementById('hiw-mi-title');
-      const dots = Array.from(out.querySelectorAll<HTMLElement>('[data-dot]'));
+      const titleEl   = document.getElementById('hiw-mi-title');
+      const dots      = Array.from(out.querySelectorAll<HTMLElement>('[data-dot]'));
 
-      panels.forEach((el) => el.removeAttribute('aria-hidden'));
+      panels.forEach(el => el.removeAttribute('aria-hidden'));
 
       let activePanelIndex = -1;
 
@@ -146,9 +135,7 @@ const STEPS: Array<Step> = [
         if (!panel) return;
 
         if (currentEl) currentEl.textContent = String(index + 1).padStart(2, '0');
-        if (titleEl)
-          titleEl.textContent =
-            panel.querySelector<HTMLElement>('.hiw-panel-title')?.textContent ?? '';
+        if (titleEl)   titleEl.textContent   = panel.querySelector<HTMLElement>('.hiw-panel-title')?.textContent ?? '';
 
         dots.forEach((dot, i) => dot.classList.toggle('is-active', i === index));
         panels.forEach((p, i) => p.classList.toggle('is-active', i === index));
@@ -171,7 +158,7 @@ const STEPS: Array<Step> = [
         { threshold: Array.from({ length: 11 }, (_, i) => i / 10) },
       );
 
-      panels.forEach((panel) => observer.observe(panel));
+      panels.forEach(panel => observer.observe(panel));
       setMobileStep(0);
 
       return () => observer.disconnect();
@@ -211,28 +198,28 @@ const STEPS: Array<Step> = [
       if (!nextSection) return;
 
       const scrolledIn = -out.getBoundingClientRect().top;
-      const exitAt = out.offsetHeight - window.innerHeight;
+      const exitAt     = out.offsetHeight - window.innerHeight;
       const parallaxAt = exitAt - maxPull;
-      const pull = Math.max(0, Math.min(scrolledIn - parallaxAt, maxPull));
+      const pull       = Math.max(0, Math.min(scrolledIn - parallaxAt, maxPull));
 
       nextSection.style.transition = 'none';
 
       if (scrolledIn < parallaxAt) {
         nextSection.style.marginTop = '';
         nextSection.style.transform = '';
-        nextSection.style.zIndex = '';
+        nextSection.style.zIndex    = '';
         isMargined = false;
       } else if (scrolledIn >= exitAt) {
         nextSection.style.marginTop = `-${Math.round(maxPull)}px`;
         nextSection.style.transform = '';
-        nextSection.style.zIndex = '';
+        nextSection.style.zIndex    = '';
         isMargined = true;
       } else if (isMargined) {
         nextSection.style.transform = `translateY(${Math.round(maxPull - pull)}px)`;
-        nextSection.style.zIndex = '1';
+        nextSection.style.zIndex    = '1';
       } else {
         nextSection.style.transform = `translateY(-${Math.round(pull)}px)`;
-        nextSection.style.zIndex = '1';
+        nextSection.style.zIndex    = '1';
       }
 
       skipButton.setVisible(nextSection.getBoundingClientRect().top >= window.innerHeight);
@@ -246,10 +233,10 @@ const STEPS: Array<Step> = [
       skipButton.destroy();
       window.removeEventListener('scroll', applyExitParallax);
       if (nextSection) {
-        nextSection.style.marginTop = '';
-        nextSection.style.transform = '';
+        nextSection.style.marginTop  = '';
+        nextSection.style.transform  = '';
         nextSection.style.transition = '';
-        nextSection.style.zIndex = '';
+        nextSection.style.zIndex     = '';
       }
       isMargined = false;
     };
@@ -347,9 +334,7 @@ const STEPS: Array<Step> = [
     justify-content: center;
     letter-spacing: 0.08em;
     position: relative;
-    transition:
-      border-color 350ms ease,
-      background 350ms ease;
+    transition: border-color 350ms ease, background 350ms ease;
     width: 28px;
   }
 
@@ -379,9 +364,7 @@ const STEPS: Array<Step> = [
     pointer-events: none;
     position: absolute;
     transform: translateY(18px);
-    transition:
-      opacity 400ms ease,
-      transform 400ms ease;
+    transition: opacity 400ms ease, transform 400ms ease;
   }
 
   .hiw-panel.is-active {
@@ -520,9 +503,7 @@ const STEPS: Array<Step> = [
       border-radius: 50%;
       display: block;
       height: 5px;
-      transition:
-        background 250ms ease,
-        transform 250ms ease;
+      transition: background 250ms ease, transform 250ms ease;
       width: 5px;
     }
 

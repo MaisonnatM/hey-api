@@ -1,22 +1,18 @@
 ---
-import { Image, getImage } from 'astro:assets';
-import type { SponsorLogo } from '@/data/sponsors';
+import { Image, getImage } from 'astro:assets'
+import type { SponsorLogo } from '@/data/sponsors'
 
 interface Props {
-  logo: SponsorLogo;
-  height: number;
+  logo: SponsorLogo
+  height: number
 }
 
-const { logo, height } = Astro.props;
+const { logo, height } = Astro.props
 
-let darkSrc: string | undefined;
+let darkSrc: string | undefined
 if (logo.type === 'img' && logo.dark) {
-  const optimized = await getImage({
-    src: logo.dark,
-    height,
-    widths: [height, height * 2, height * 3],
-  });
-  darkSrc = optimized.src;
+  const optimized = await getImage({ src: logo.dark, height, widths: [height, height * 2, height * 3] })
+  darkSrc = optimized.src
 }
 ---
 
@@ -33,7 +29,9 @@ if (logo.type === 'img' && logo.dark) {
   </span>
 ) : (
   <picture>
-    {darkSrc && <source srcset={darkSrc} media="(prefers-color-scheme: dark)" />}
+    {darkSrc && (
+      <source srcset={darkSrc} media="(prefers-color-scheme: dark)" />
+    )}
     <Image densities={[1, 2, 3]} src={logo.src} alt={logo.alt} height={height} />
   </picture>
 )}

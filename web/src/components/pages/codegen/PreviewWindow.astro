@@ -18,10 +18,18 @@ interface Props {
 const { files, value, syncKey } = Astro.props;
 ---
 
-<div class="preview-window" data-preview-group={value} data-sync-key={syncKey} hidden>
+<div
+  class="preview-window"
+  data-preview-group={value}
+  data-sync-key={syncKey}
+  hidden
+>
   <div class="preview-file-tabs">
     {files.map((file, index) => (
-      <button class:list={['preview-tab']} data-tab={index}>
+      <button
+        class:list={['preview-tab']}
+        data-tab={index}
+      >
         {file.name}
       </button>
     ))}
@@ -30,7 +38,10 @@ const { files, value, syncKey } = Astro.props;
 
   <div class="preview-codes">
     {files.map((file, index) => (
-      <div class:list={['preview-code']} data-panel={index}>
+      <div
+        class:list={['preview-code']}
+        data-panel={index}
+      >
         <Code code={file.code} lang={file.lang} />
       </div>
     ))}
@@ -155,9 +166,7 @@ const { files, value, syncKey } = Astro.props;
     font-size: 12px;
     margin-top: 0;
     padding: 8px 16px;
-    transition:
-      color 150ms ease,
-      background 150ms ease;
+    transition: color 150ms ease, background 150ms ease;
     white-space: nowrap;
   }
 
