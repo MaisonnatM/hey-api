@@ -21,8 +21,24 @@ pnpm format                           # Format with oxfmt
 pnpm tt -- @hey-api/openapi-ts        # Test specific package
 pnpm tw -- @hey-api/openapi-ts        # Test watch specific package
 pnpm tu -- @hey-api/openapi-ts        # Update test snapshots
-pnpm tb -- @hey-api/openapi-ts        # Build specific package
-pnpm ty -- @hey-api/openapi-ts        # Typecheck specific package
+pnpm tb @hey-api/openapi-ts           # Build specific package
+pnpm ty @hey-api/openapi-ts           # Typecheck specific package
+```
+
+`tb` and `ty` end in `--filter`, so pass the package without `--`: `pnpm tb -- <pkg>` leaves `--filter` empty.
+
+### Running a single test file
+
+Run vitest from the repo root; from a package folder it fails with `describe is not defined`:
+
+```bash
+pnpm vitest run --project @hey-api/openapi-ts src/path/to/file.test.ts
+```
+
+`openapi-ts-tests` and `openapi-python-tests` import the built package. In a fresh worktree, build first:
+
+```bash
+pnpm tb "@hey-api/openapi-ts..."
 ```
 
 ### Development
