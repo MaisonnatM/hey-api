@@ -26,13 +26,13 @@
     "@hey-api/openapi-ts": "workspace:*",
     "@neoconfetti/svelte": "2.2.2",
     "@sveltejs/adapter-auto": "10.0.0",
-    "@sveltejs/kit": "3.5.2",
+    "@sveltejs/kit": "3.5.3",
     "@sveltejs/vite-plugin-svelte": "7.3.3",
-    "oxfmt": "0.82.0",
-    "svelte": "5.61.0",
-    "svelte-check": "4.8.0",
+    "oxfmt": "0.83.0",
+    "svelte": "5.61.1",
+    "svelte-check": "4.8.1",
     "typescript": "6.0.3",
-    "vite": "8.4.3",
+    "vite": "8.4.4",
     "vitest": "5.1.2"
   }
 }
