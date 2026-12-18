@@ -7,11 +7,7 @@ interface Props {
   packageName: string;
 }
 
-const {
-  exactVersion = true,
-  isDevDependency = true,
-  packageName,
-} = Astro.props;
+const { exactVersion = true, isDevDependency = true, packageName } = Astro.props;
 
 if (!packageName) {
   throw new Error('InstallCommand requires a "packageName" prop.');

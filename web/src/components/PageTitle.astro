@@ -33,7 +33,8 @@ const basePath = getVersionedBasePath(currentPath) ?? currentPath;
 const route = versionedRoutes[basePath];
 
 const showToggle = route?.versions && route.versions.length > 1;
-const showLabel = !showToggle && (route?.versions.length === 1 || Boolean(entry.data.custom?.version));
+const showLabel =
+  !showToggle && (route?.versions.length === 1 || Boolean(entry.data.custom?.version));
 const versionLabel = showLabel
   ? (entry.data.custom?.version ?? route?.versions[0]?.short ?? route?.versions[0]?.label)
   : undefined;
@@ -56,7 +57,7 @@ const versionLabel = showLabel
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem 0.75rem;
-    margin-top: calc(var(--announcement-height-budget))
+    margin-top: calc(var(--announcement-height-budget));
   }
 
   .title-row h1 {

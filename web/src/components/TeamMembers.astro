@@ -23,9 +23,7 @@ const { members } = Astro.props;
       />
       <div class="team-member__info">
         <span class="team-member__name">{member.name}</span>
-        {member.title && (
-          <span class="team-member__title">{member.title}</span>
-        )}
+        {member.title && <span class="team-member__title">{member.title}</span>}
         <a
           href={member.github}
           target="_blank"

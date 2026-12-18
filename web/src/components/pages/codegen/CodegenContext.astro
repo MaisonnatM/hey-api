@@ -5,28 +5,39 @@ import {
   CODEGEN_OUTPUT_ATTR,
   CODEGEN_OUTPUT_STORAGE_KEY,
 } from '@/utils/codegen-context';
-import { CODEGEN_DEFAULT_INPUT, CODEGEN_DEFAULT_OUTPUT, CODEGEN_URL_PATTERN } from '@/utils/codegen-url';
+import {
+  CODEGEN_DEFAULT_INPUT,
+  CODEGEN_DEFAULT_OUTPUT,
+  CODEGEN_URL_PATTERN,
+} from '@/utils/codegen-url';
 ---
 
-<script is:inline define:vars={{
-  defaultInput: CODEGEN_DEFAULT_INPUT,
-  defaultOutput: CODEGEN_DEFAULT_OUTPUT,
-  inputAttr: CODEGEN_INPUT_ATTR,
-  inputKey: CODEGEN_INPUT_STORAGE_KEY,
-  outputAttr: CODEGEN_OUTPUT_ATTR,
-  outputKey: CODEGEN_OUTPUT_STORAGE_KEY,
-  pattern: CODEGEN_URL_PATTERN.source,
-}}>
+<script
+  is:inline
+  define:vars={{
+    defaultInput: CODEGEN_DEFAULT_INPUT,
+    defaultOutput: CODEGEN_DEFAULT_OUTPUT,
+    inputAttr: CODEGEN_INPUT_ATTR,
+    inputKey: CODEGEN_INPUT_STORAGE_KEY,
+    outputAttr: CODEGEN_OUTPUT_ATTR,
+    outputKey: CODEGEN_OUTPUT_STORAGE_KEY,
+    pattern: CODEGEN_URL_PATTERN.source,
+  }}
+>
   (function () {
     var match = window.location.pathname.match(new RegExp(pattern));
     var input = match ? match[1] : null;
     var output = match ? match[2] : null;
 
     if (!input) {
-      try { input = localStorage.getItem(inputKey); } catch (_) {}
+      try {
+        input = localStorage.getItem(inputKey);
+      } catch (_) {}
     }
     if (!output) {
-      try { output = localStorage.getItem(outputKey); } catch (_) {}
+      try {
+        output = localStorage.getItem(outputKey);
+      } catch (_) {}
     }
 
     document.documentElement.dataset[inputAttr] = input || defaultInput;

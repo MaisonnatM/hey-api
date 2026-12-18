@@ -12,9 +12,7 @@ const { heading = 'Ask AI', class: className } = Astro.props;
 ---
 
 <div class:list={['contextual-actions', className]}>
-  {heading !== false && (
-    <h2 class="actions-label">{heading}</h2>
-  )}
+  {heading !== false && <h2 class="actions-label">{heading}</h2>}
   <ul>
     <li>
       <a href="#" data-action="copy">
@@ -69,7 +67,9 @@ const { heading = 'Ask AI', class: className } = Astro.props;
     gap: 8px;
     padding: 7px 8px;
     text-decoration: none;
-    transition: background 150ms ease, color 150ms ease;
+    transition:
+      background 150ms ease,
+      color 150ms ease;
   }
 
   a:hover {
@@ -101,18 +101,28 @@ const { heading = 'Ask AI', class: className } = Astro.props;
     const original = span.textContent!;
 
     const trigger = createCopyFeedback({
-      onCopied: () => { span.textContent = 'Copied!'; },
-      onFailed: () => { span.textContent = 'Failed'; },
-      onReset: () => { span.textContent = original; },
+      onCopied: () => {
+        span.textContent = 'Copied!';
+      },
+      onFailed: () => {
+        span.textContent = 'Failed';
+      },
+      onReset: () => {
+        span.textContent = original;
+      },
     });
 
     copyLink?.addEventListener('click', async (e) => {
       e.preventDefault();
       const url = markdownUrl();
-      await trigger(() => writeBlob(
-        fetch(url).then((r) => r.text()).then((t) => new Blob([t], { type: 'text/plain' })),
-        () => fetch(url).then((r) => r.text()),
-      ));
+      await trigger(() =>
+        writeBlob(
+          fetch(url)
+            .then((r) => r.text())
+            .then((t) => new Blob([t], { type: 'text/plain' })),
+          () => fetch(url).then((r) => r.text()),
+        ),
+      );
     });
 
     root.querySelectorAll<HTMLAnchorElement>('a[data-action="ai"]').forEach((el) => {

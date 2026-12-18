@@ -15,9 +15,7 @@ const defaultOgImage = isOpenapiPythonDocs
     ? openapiTypeScriptImage.src
     : heyApiImage.src;
 
-const ogImage = entry.data.og?.image
-  ? entry.data.og.image.src
-  : defaultOgImage;
+const ogImage = entry.data.og?.image ? entry.data.og.image.src : defaultOgImage;
 
 const version = entry.data.custom?.versionSynonym ?? entry.data.custom?.version;
 
@@ -38,13 +36,9 @@ if (pageRank !== undefined && pageRank !== '0') {
 
 {[...head, ...extraHead].map(({ tag: Tag, attrs, content }) => {
   if (attrs?.rel === 'shortcut icon') return;
-  return <Tag {...attrs} set:html={content} />
+  return <Tag {...attrs} set:html={content} />;
 })}
 
 {site && (
-  <link
-    rel="alternate"
-    type="text/markdown"
-    href={new URL(`${entry.id}.md`, site).toString()}
-  />
+  <link rel="alternate" type="text/markdown" href={new URL(`${entry.id}.md`, site).toString()} />
 )}

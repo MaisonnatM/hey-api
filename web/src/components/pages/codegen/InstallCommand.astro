@@ -14,7 +14,9 @@ const { command, downloads, outputOptions } = Astro.props;
 ---
 
 <button class="install" data-command={command} aria-label={`Copy: ${command}`} data-copy>
-  <span class="terminal-prompt" aria-hidden="true">$</span>
+  <span class="terminal-prompt" aria-hidden="true">
+    $
+  </span>
   <code class="terminal-command">{command}</code>
   <span class="icon copy-icon" set:html={copySvg} aria-hidden="true" />
   <span class="icon check-icon" set:html={checkSvg} aria-hidden="true" />
@@ -23,10 +25,15 @@ const { command, downloads, outputOptions } = Astro.props;
   {downloads && <span class="downloads-icon" set:html={downloadSvg} aria-hidden="true" />}
   <span class="downloads-text">{downloads ?? ''}</span>
 </p>
-<script is:inline define:vars={{ outputOptions: outputOptions ?? [], outputAttr: CODEGEN_OUTPUT_ATTR }}>
+<script
+  is:inline
+  define:vars={{ outputOptions: outputOptions ?? [], outputAttr: CODEGEN_OUTPUT_ATTR }}
+>
   (function () {
     var output = document.documentElement.dataset[outputAttr];
-    var opt = outputOptions.find(function (o) { return o.value === output; });
+    var opt = outputOptions.find(function (o) {
+      return o.value === output;
+    });
     if (!opt) return;
     var btn = document.currentScript.previousElementSibling.previousElementSibling;
     if (opt.installCommand) {
@@ -58,8 +65,12 @@ const { command, downloads, outputOptions } = Astro.props;
     observer.observe(el, { attributeFilter: ['data-command'] });
 
     const trigger = createCopyFeedback({
-      onCopied: () => { el.classList.add('copied'); },
-      onReset: () => { el.classList.remove('copied'); },
+      onCopied: () => {
+        el.classList.add('copied');
+      },
+      onReset: () => {
+        el.classList.remove('copied');
+      },
     });
 
     el.addEventListener('click', async () => {
@@ -126,13 +137,19 @@ const { command, downloads, outputOptions } = Astro.props;
     width: 20px;
   }
 
-  .check-icon { display: none; }
-  .install.copied .copy-icon { display: none; }
+  .check-icon {
+    display: none;
+  }
+  .install.copied .copy-icon {
+    display: none;
+  }
   .install.copied .check-icon {
     color: var(--vp-c-brand-1);
     display: block;
   }
-  .install:hover .copy-icon { color: var(--sl-color-text); }
+  .install:hover .copy-icon {
+    color: var(--sl-color-text);
+  }
 
   .downloads {
     align-items: center;

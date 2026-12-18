@@ -23,7 +23,8 @@ const [tsDownloads, repoStars] = await Promise.all([
 const eyebrow = 'Open source';
 const titleStart = 'Fuel the future of';
 const titleAccent = 'API tooling.';
-const heroBody = 'The open source API tooling standard. Built to last, not to exit. Your sponsorship funds full-time development and keeps the project independent.';
+const heroBody =
+  'The open source API tooling standard. Built to last, not to exit. Your sponsorship funds full-time development and keeps the project independent.';
 
 const stats = [
   { num: tsDownloads ? formatCount(tsDownloads.count) : undefined, label: 'weekly downloads' },
@@ -35,7 +36,7 @@ const whyItems = [
   {
     icon: eyeSvg,
     title: 'Elite audience',
-    body: 'The best engineers use the best tools. Your brand in front of developers other tools don\'t reach.',
+    body: "The best engineers use the best tools. Your brand in front of developers other tools don't reach.",
   },
   {
     icon: fileHighlightSvg,
@@ -63,7 +64,8 @@ const featuredTiers = [
     badge: 'Platinum',
     badgeIcon: crownSvg,
     price: '$2,500',
-    description: 'For companies that want maximum visibility and a direct stake in the project\'s direction.',
+    description:
+      "For companies that want maximum visibility and a direct stake in the project's direction.",
     features: [
       'Your brand, top-positioned across all docs pages',
       'Your brand on GitHub README',
@@ -80,7 +82,8 @@ const featuredTiers = [
     badge: 'Gold',
     badgeIcon: starSvg,
     price: '$1,000',
-    description: 'For companies that depend on Hey API day-to-day and want to invest in its future.',
+    description:
+      'For companies that depend on Hey API day-to-day and want to invest in its future.',
     features: [
       'Your brand across all docs pages',
       'Your brand on GitHub README',
@@ -167,7 +170,9 @@ const enterprise = {
             </span>
             {tier.badge}
           </div>
-          <p class="tier-price">{tier.price} <span>/ month</span></p>
+          <p class="tier-price">
+            {tier.price} <span>/ month</span>
+          </p>
           <p class="tier-desc">{tier.description}</p>
           <ul class="tier-features">
             {tier.features.map((f) => (
@@ -189,7 +194,9 @@ const enterprise = {
         <div class="tier-minor">
           <div class="tier-minor-header">
             <p class="tier-minor-name">{tier.name}</p>
-            <p class="tier-minor-price">{tier.price} <span>/ month</span></p>
+            <p class="tier-minor-price">
+              {tier.price} <span>/ month</span>
+            </p>
           </div>
           <ul class="tier-minor-features">
             {tier.features.map((f) => (
@@ -239,7 +246,6 @@ const enterprise = {
     <p class="section-label">Current sponsors</p>
     <CurrentSponsors />
   </div>
-
 </section>
 
 <style>
@@ -248,7 +254,9 @@ const enterprise = {
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .btn-sponsor--primary { animation: none; }
+    .btn-sponsor--primary {
+      animation: none;
+    }
   }
 
   .section {
@@ -307,7 +315,7 @@ const enterprise = {
     border-left: 1px solid var(--vp-c-divider);
   }
 
-  .why-item:nth-child(n+3) {
+  .why-item:nth-child(n + 3) {
     border-top: none;
   }
 
@@ -465,7 +473,9 @@ const enterprise = {
     font-weight: 600 !important;
     text-decoration: none;
     border: none;
-    transition: opacity 150ms ease, transform 100ms ease;
+    transition:
+      opacity 150ms ease,
+      transform 100ms ease;
     margin-top: auto;
   }
 
@@ -479,8 +489,12 @@ const enterprise = {
   }
 
   @keyframes shimmer-btn {
-    0%   { background-position: 200% center; }
-    100% { background-position: -200% center; }
+    0% {
+      background-position: 200% center;
+    }
+    100% {
+      background-position: -200% center;
+    }
   }
 
   .btn-sponsor--primary {
@@ -660,7 +674,7 @@ const enterprise = {
       border-left: 1px solid var(--vp-c-divider);
     }
 
-    .why-item:nth-child(n+3) {
+    .why-item:nth-child(n + 3) {
       border-top: 1px solid var(--vp-c-divider);
     }
   }
@@ -686,7 +700,7 @@ const enterprise = {
       border-left: none;
     }
 
-    .why-item:nth-child(n+3) {
+    .why-item:nth-child(n + 3) {
       border-top: 1px solid var(--vp-c-divider);
     }
 

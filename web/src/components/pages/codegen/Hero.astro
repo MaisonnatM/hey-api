@@ -51,7 +51,8 @@ const [tsDownloads, pyDownloads] = await Promise.all([
 
 const OUTPUT_OPTIONS: Array<InputOutputOption> = [
   {
-    description: 'Production-grade API infrastructure. Typed SDKs, Zod schemas, TanStack Query hooks, and 20+ plugins. Free and open source.',
+    description:
+      'Production-grade API infrastructure. Typed SDKs, Zod schemas, TanStack Query hooks, and 20+ plugins. Free and open source.',
     downloads: tsDownloads ? `${formatCount(tsDownloads.count)} downloads last week` : undefined,
     icon: typescriptSvg,
     installCommand: 'npx @hey-api/openapi-ts',
@@ -67,7 +68,8 @@ const OUTPUT_OPTIONS: Array<InputOutputOption> = [
     value: 'typescript',
   },
   {
-    description: 'Production-grade API infrastructure. Typed SDKs and Pydantic models. Free and open source.',
+    description:
+      'Production-grade API infrastructure. Typed SDKs and Pydantic models. Free and open source.',
     downloads: pyDownloads ? `${formatCount(pyDownloads.count)} downloads last week` : undefined,
     icon: pythonSvg,
     installCommand: 'npx @hey-api/openapi-python',
@@ -81,15 +83,18 @@ const OUTPUT_OPTIONS: Array<InputOutputOption> = [
   },
 ];
 
-const defaultOutputOption = OUTPUT_OPTIONS.find((o) => o.value === defaultOutput) ?? OUTPUT_OPTIONS[0]!;
+const defaultOutputOption =
+  OUTPUT_OPTIONS.find((o) => o.value === defaultOutput) ?? OUTPUT_OPTIONS[0]!;
 
-const outputOptions = OUTPUT_OPTIONS.map(({ description, downloads, installCommand, link, value }) => ({
-  description,
-  downloads,
-  installCommand,
-  link,
-  value,
-}));
+const outputOptions = OUTPUT_OPTIONS.map(
+  ({ description, downloads, installCommand, link, value }) => ({
+    description,
+    downloads,
+    installCommand,
+    link,
+    value,
+  }),
+);
 
 const scrollTo = announcement?.link?.startsWith('#') ? announcement.link.slice(1) : undefined;
 ---
@@ -117,7 +122,7 @@ const scrollTo = announcement?.link?.startsWith('#') ? announcement.link.slice(1
           shortcut="KeyI"
           syncKey="toggle:codegen-input"
         />
-        {" to "}
+        {' to '}
         <ToggleDropdown
           options={OUTPUT_OPTIONS}
           defaultValue={defaultOutputOption.value}
@@ -126,14 +131,16 @@ const scrollTo = announcement?.link?.startsWith('#') ? announcement.link.slice(1
           shortcut="KeyO"
           syncKey="toggle:codegen-output"
         />
-        {" in seconds."}
+        {' in seconds.'}
       </h1>
 
       <p class="description">{defaultOutputOption.description}</p>
       <script is:inline define:vars={{ outputOptions, outputAttr: CODEGEN_OUTPUT_ATTR }}>
         (function () {
           var output = document.documentElement.dataset[outputAttr];
-          var opt = outputOptions.find(function (o) { return o.value === output; });
+          var opt = outputOptions.find(function (o) {
+            return o.value === output;
+          });
           if (!opt?.description) return;
           var el = document.currentScript.previousElementSibling;
           if (el) el.textContent = opt.description;
@@ -153,7 +160,9 @@ const scrollTo = announcement?.link?.startsWith('#') ? announcement.link.slice(1
         <script is:inline define:vars={{ outputOptions, outputAttr: CODEGEN_OUTPUT_ATTR }}>
           (function () {
             var output = document.documentElement.dataset[outputAttr];
-            var opt = outputOptions.find(function (o) { return o.value === output; });
+            var opt = outputOptions.find(function (o) {
+              return o.value === output;
+            });
             if (!opt?.link) return;
             var el = document.currentScript.previousElementSibling;
             if (el) el.href = opt.link;
@@ -193,9 +202,7 @@ const scrollTo = announcement?.link?.startsWith('#') ? announcement.link.slice(1
     };
 
     const section = document.querySelector<HTMLElement>('.landing-hero');
-    const outputOptions: Array<ToggleOption> = JSON.parse(
-      section?.dataset.options ?? '[]',
-    );
+    const outputOptions: Array<ToggleOption> = JSON.parse(section?.dataset.options ?? '[]');
 
     onCodegenParams(({ output }) => {
       const opt = outputOptions.find((o) => o.value === output);
@@ -217,11 +224,9 @@ const scrollTo = announcement?.link?.startsWith('#') ? announcement.link.slice(1
         if (icon) icon.style.display = opt.downloads ? '' : 'none';
       }
 
-      document.querySelectorAll<HTMLElement>('[data-preview-group]').forEach(
-        (group) => {
-          group.hidden = group.dataset.previewGroup !== output;
-        },
-      );
+      document.querySelectorAll<HTMLElement>('[data-preview-group]').forEach((group) => {
+        group.hidden = group.dataset.previewGroup !== output;
+      });
     });
 
     const scrollTarget = document.querySelector<HTMLElement>('[data-scroll-to]');
@@ -278,7 +283,9 @@ const scrollTo = announcement?.link?.startsWith('#') ? announcement.link.slice(1
     margin-bottom: 16px;
     padding: 5px 12px;
     text-decoration: none;
-    transition: background 150ms ease, transform 100ms ease;
+    transition:
+      background 150ms ease,
+      transform 100ms ease;
   }
 
   .announcement-pill:has(.announcement-badge) {

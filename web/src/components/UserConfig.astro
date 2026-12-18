@@ -15,12 +15,15 @@ if (folder) {
 } else if (plugin) {
   srcPath = `src/plugins/${plugin}/types.ts`;
 } else {
-  throw new Error('UserConfig component could not determine the source path. Please provide either a folder or a plugin prop.');
+  throw new Error(
+    'UserConfig component could not determine the source path. Please provide either a folder or a plugin prop.',
+  );
 }
 ---
 
 <h2>API</h2>
 
 <p>
-  You can view the complete list of options in the <a href={`${GITHUB_URL}/blob/main/packages/${packageName}/${srcPath}`}>UserConfig</a> interface.
+  You can view the complete list of options in the{' '}
+  <a href={`${GITHUB_URL}/blob/main/packages/${packageName}/${srcPath}`}>UserConfig</a> interface.
 </p>

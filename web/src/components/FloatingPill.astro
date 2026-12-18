@@ -25,20 +25,13 @@ const { items } = Astro.props;
         aria-label={`Open ${item.label.toLowerCase()}`}
         aria-expanded="false"
       >
-        {item.icon && (
-          <span class="pill-icon" set:html={menuSvg} aria-hidden="true" />
-        )}
+        {item.icon && <span class="pill-icon" set:html={menuSvg} aria-hidden="true" />}
         {item.label}
       </button>
     </>
   ))}
   <div class="pill-divider" aria-hidden="true" />
-  <button
-    class="floating-pill"
-    data-value="search"
-    aria-label="Open search"
-    aria-expanded="false"
-  >
+  <button class="floating-pill" data-value="search" aria-label="Open search" aria-expanded="false">
     <span class="pill-icon" set:html={searchSvg} aria-hidden="true" />
   </button>
 </hey-api-pill>
@@ -62,7 +55,12 @@ const { items } = Astro.props;
     left: 50%;
     position: fixed;
     transform: translateX(-50%);
-    transition: box-shadow 150ms ease, transform 150ms ease, opacity 200ms ease, background 150ms ease, border-color 150ms ease;
+    transition:
+      box-shadow 150ms ease,
+      transform 150ms ease,
+      opacity 200ms ease,
+      background 150ms ease,
+      border-color 150ms ease;
     z-index: 50;
   }
 
@@ -78,7 +76,7 @@ const { items } = Astro.props;
     transform: translateX(-50%) translateY(-1px);
   }
 
-  .floating-pill-group:has([aria-expanded="true"]) {
+  .floating-pill-group:has([aria-expanded='true']) {
     opacity: 0;
     pointer-events: none;
   }

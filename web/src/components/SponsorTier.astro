@@ -46,9 +46,7 @@ const showTagline = tier === 'platinum' || tier === 'gold';
           <span class="tier-logo" style={`--logo-height: ${height}px`}>
             <SponsorLogo logo={sponsor.logo} height={height} />
           </span>
-          {showTagline && sponsor.tagline && (
-            <p class="tier-tagline">{sponsor.tagline}</p>
-          )}
+          {showTagline && sponsor.tagline && <p class="tier-tagline">{sponsor.tagline}</p>}
         </a>
       </li>
     ))}
@@ -106,7 +104,9 @@ const showTagline = tier === 'platinum' || tier === 'gold';
     gap: 0.6rem;
     justify-content: center;
     text-decoration: none;
-    transition: border-color 180ms ease, transform 120ms ease;
+    transition:
+      border-color 180ms ease,
+      transform 120ms ease;
   }
 
   .tier-link:hover {

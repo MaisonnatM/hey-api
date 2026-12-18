@@ -8,11 +8,7 @@ interface Props {
   currentPath?: string;
 }
 
-const {
-  entries,
-  nested = false,
-  currentPath = Astro.url.pathname,
-} = Astro.props;
+const { entries, nested = false, currentPath = Astro.url.pathname } = Astro.props;
 ---
 
 <ul class:list={['sb-list', { 'sb-list--root': !nested }]}>
@@ -21,7 +17,10 @@ const {
       {entry.type === 'link' ? (
         <a
           href={entry.href}
-          class:list={['sb-link', { 'sb-link--section': !nested, 'is-current': isCurrentEntry(entry, currentPath) }]}
+          class:list={[
+            'sb-link',
+            { 'sb-link--section': !nested, 'is-current': isCurrentEntry(entry, currentPath) },
+          ]}
           aria-current={isCurrentEntry(entry, currentPath) ? 'page' : undefined}
         >
           {entry.label}
@@ -29,7 +28,12 @@ const {
         </a>
       ) : !nested ? (
         <div class="sb-group">
-          <span class:list={['sb-group-label', { 'has-current': hasCurrentEntry(flattenSidebar(entry.entries ?? []), currentPath) }]}>
+          <span
+            class:list={[
+              'sb-group-label',
+              { 'has-current': hasCurrentEntry(flattenSidebar(entry.entries ?? []), currentPath) },
+            ]}
+          >
             {entry.label}
             {entry.badge && <span class="sb-badge">{entry.badge.text}</span>}
           </span>
@@ -38,13 +42,31 @@ const {
       ) : (
         <details
           class="sb-subgroup"
-          open={hasCurrentEntry(flattenSidebar(entry.entries ?? []), currentPath) || !entry.collapsed}
+          open={
+            hasCurrentEntry(flattenSidebar(entry.entries ?? []), currentPath) || !entry.collapsed
+          }
         >
-          <summary class:list={['sb-subgroup-label', { 'has-current': hasCurrentEntry(flattenSidebar(entry.entries ?? []), currentPath) }]}>
+          <summary
+            class:list={[
+              'sb-subgroup-label',
+              { 'has-current': hasCurrentEntry(flattenSidebar(entry.entries ?? []), currentPath) },
+            ]}
+          >
             {entry.label}
             {entry.badge && <span class="sb-badge">{entry.badge.text}</span>}
-            <svg class="sb-caret" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M9 18l6-6-6-6"/>
+            <svg
+              class="sb-caret"
+              width="10"
+              height="10"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M9 18l6-6-6-6" />
             </svg>
           </summary>
           <ul class="sb-subgroup-items">
@@ -173,7 +195,9 @@ const {
     line-height: 1.4;
     padding: 6px 8px;
     text-decoration: none;
-    transition: background 150ms ease, color 150ms ease;
+    transition:
+      background 150ms ease,
+      color 150ms ease;
   }
 
   .sb-link--section {

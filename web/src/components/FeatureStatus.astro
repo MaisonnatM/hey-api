@@ -5,36 +5,33 @@ type Props =
   | { status: 'beta'; issueNumber?: number; repo?: string }
   | { status: 'planned' | 'in-progress'; issueNumber: number; repo?: string };
 
-const {
-  issueNumber,
-  repo = 'hey-api/hey-api',
-  status = 'planned',
-} = Astro.props;
+const { issueNumber, repo = 'hey-api/hey-api', status = 'planned' } = Astro.props;
 
 if (import.meta.env.DEV && status !== 'beta' && issueNumber === undefined) {
   throw new Error(`[FeatureStatus] issueNumber is required for status="${status}"`);
 }
 
-const issueHref = issueNumber !== undefined
-  ? `https://github.com/${repo}/issues/${issueNumber}`
-  : `https://github.com/${repo}/issues`;
+const issueHref =
+  issueNumber !== undefined
+    ? `https://github.com/${repo}/issues/${issueNumber}`
+    : `https://github.com/${repo}/issues`;
 
-const statusConfig: Record<Required<Props>['status'], { label: string; linkLabel: string; }> = {
-  'beta': { label: 'Beta', linkLabel: 'Leave feedback' },
+const statusConfig: Record<Required<Props>['status'], { label: string; linkLabel: string }> = {
+  beta: { label: 'Beta', linkLabel: 'Leave feedback' },
   'in-progress': { label: 'In Progress', linkLabel: 'Track progress' },
-  'planned': { label: 'Planned', linkLabel: 'Vote to prioritize' },
+  planned: { label: 'Planned', linkLabel: 'Vote to prioritize' },
 };
 
 const { label, linkLabel } = statusConfig[status];
-const reactions = issueNumber !== undefined
-  ? await fetchIssueReactions(repo, issueNumber)
-  : [];
+const reactions = issueNumber !== undefined ? await fetchIssueReactions(repo, issueNumber) : [];
 ---
 
 <div class="feature-status">
   <span class="status-badge">{label}</span>
   <span class="status-links">
-    <a href={issueHref} rel="noreferrer" target="_blank">{linkLabel}</a>
+    <a href={issueHref} rel="noreferrer" target="_blank">
+      {linkLabel}
+    </a>
     <span aria-hidden="true">·</span>
     <a href="/docs/openapi/typescript/community/contributing">Contribute</a>
   </span>
@@ -42,7 +39,9 @@ const reactions = issueNumber !== undefined
     <span class="reactions" aria-label="Issue reactions">
       {reactions.map(({ emoji, count }) => (
         <a class="reaction" href={issueHref} rel="noreferrer" target="_blank">
-          <span class="reaction-emoji" aria-hidden="true">{emoji}</span>
+          <span class="reaction-emoji" aria-hidden="true">
+            {emoji}
+          </span>
           <span class="reaction-count">{count}</span>
         </a>
       ))}
@@ -103,7 +102,9 @@ const reactions = issueNumber !== undefined
     line-height: 1.6;
     padding: 0.1rem 0.5rem 0.1rem 0.375rem;
     text-decoration: none;
-    transition: background-color 150ms ease, border-color 150ms ease;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease;
     white-space: nowrap;
   }
 

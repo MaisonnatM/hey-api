@@ -26,7 +26,7 @@ const { hasSidebar } = Astro.locals.starlightRoute;
     if (banner) {
       document.documentElement.style.setProperty(
         '--announcement-height',
-        banner.offsetHeight + 'px'
+        banner.offsetHeight + 'px',
       );
     }
   })();
@@ -37,18 +37,18 @@ const { hasSidebar } = Astro.locals.starlightRoute;
     <slot name="header" />
     {hasSidebar && <MobileMenuToggle />}
   </header>
-  {
-    hasSidebar && (
-      <nav class="sidebar print:hidden" aria-label={Astro.locals.t('sidebarNav.accessibleLabel')}>
-        <div id="starlight__sidebar" class="sidebar-pane">
-          <div class="sidebar-content sl-flex">
-            <slot name="sidebar" />
-          </div>
+  {hasSidebar && (
+    <nav class="sidebar print:hidden" aria-label={Astro.locals.t('sidebarNav.accessibleLabel')}>
+      <div id="starlight__sidebar" class="sidebar-pane">
+        <div class="sidebar-content sl-flex">
+          <slot name="sidebar" />
         </div>
-      </nav>
-    )
-  }
-  <div class="main-frame"><slot /></div>
+      </div>
+    </nav>
+  )}
+  <div class="main-frame">
+    <slot />
+  </div>
 </div>
 
 <style>
@@ -72,7 +72,9 @@ const { hasSidebar } = Astro.locals.starlightRoute;
     left: 0;
     right: 0;
     z-index: calc(var(--sl-z-index-navbar) + 1);
-    transition: transform 200ms ease, opacity 200ms ease;
+    transition:
+      transform 200ms ease,
+      opacity 200ms ease;
   }
 
   .announcement-bar.hidden {
@@ -117,7 +119,10 @@ const { hasSidebar } = Astro.locals.starlightRoute;
     letter-spacing: 0.02em;
     padding: 0.2rem 0.75rem;
     text-decoration: none;
-    transition: background 0.2s, border-color 0.2s, color 0.2s;
+    transition:
+      background 0.2s,
+      border-color 0.2s,
+      color 0.2s;
     white-space: nowrap;
   }
 
@@ -151,9 +156,7 @@ const { hasSidebar } = Astro.locals.starlightRoute;
   }
 
   :global([data-has-sidebar]) .header {
-    padding-inline-end: calc(
-      var(--sl-nav-gap) + var(--sl-nav-pad-x) + var(--sl-menu-button-size)
-    );
+    padding-inline-end: calc(var(--sl-nav-gap) + var(--sl-nav-pad-x) + var(--sl-menu-button-size));
   }
 
   :global(starlight-menu-button) {
@@ -252,7 +255,9 @@ const { hasSidebar } = Astro.locals.starlightRoute;
       overflow-y: auto;
       position: sticky;
       top: calc(var(--sl-nav-height) + var(--announcement-height, 0px));
-      transition: top 200ms ease, height 200ms ease;
+      transition:
+        top 200ms ease,
+        height 200ms ease;
       visibility: visible;
       width: var(--sl-sidebar-width);
       z-index: unset;

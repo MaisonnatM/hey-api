@@ -2,19 +2,24 @@
 import { EMAIL_CTA_ID, EMAIL_CTA_ID_ALIASES } from '@/data/constants';
 
 const sectionId = EMAIL_CTA_ID;
-const eyebrow = "Coming soon";
-const title = "Python is next.";
+const eyebrow = 'Coming soon';
+const title = 'Python is next.';
 const description =
-  "The ecosystem trusted by TypeScript developers is coming to Python codebases. Production-grade SDKs, Pydantic models, and more. Sign up for early access.";
-const placeholder = "stan.smith@company.com";
-const buttonLabel = "Notify me";
-const labelSending = "Sending…";
+  'The ecosystem trusted by TypeScript developers is coming to Python codebases. Production-grade SDKs, Pydantic models, and more. Sign up for early access.';
+const placeholder = 'stan.smith@company.com';
+const buttonLabel = 'Notify me';
+const labelSending = 'Sending…';
 const labelSuccess = "You're in";
 const messageSuccess = "We'll reach out as Python support launches.";
-const messageError = "Something went wrong. Please try again.";
+const messageError = 'Something went wrong. Please try again.';
 ---
 
-<div class="email-cta" id={sectionId} data-section-id={sectionId} data-section-aliases={JSON.stringify(EMAIL_CTA_ID_ALIASES)}>
+<div
+  class="email-cta"
+  id={sectionId}
+  data-section-id={sectionId}
+  data-section-aliases={JSON.stringify(EMAIL_CTA_ID_ALIASES)}
+>
   <div class="hex-bg" aria-hidden="true"></div>
   <div class="glow-orb" aria-hidden="true"></div>
   <div class="smoke" aria-hidden="true">
@@ -198,7 +203,9 @@ const messageError = "Something went wrong. Please try again.";
     min-width: 0;
     outline: none;
     padding: 11px 14px;
-    transition: border-color 150ms ease, background 150ms ease;
+    transition:
+      border-color 150ms ease,
+      background 150ms ease;
     width: auto;
   }
 
@@ -212,8 +219,12 @@ const messageError = "Something went wrong. Please try again.";
   }
 
   @keyframes shimmer {
-    0%   { background-position: 200% center; }
-    100% { background-position: -200% center; }
+    0% {
+      background-position: 200% center;
+    }
+    100% {
+      background-position: -200% center;
+    }
   }
 
   .btn-notify {
@@ -239,7 +250,9 @@ const messageError = "Something went wrong. Please try again.";
     letter-spacing: -0.01em;
     min-width: 110px;
     padding: 11px 22px;
-    transition: opacity 150ms ease, transform 100ms ease;
+    transition:
+      opacity 150ms ease,
+      transform 100ms ease;
     white-space: nowrap;
   }
 
@@ -266,10 +279,20 @@ const messageError = "Something went wrong. Please try again.";
   }
 
   @keyframes smoke-rise {
-    0%   { transform: translateY(0)   scale(1);    opacity: 0; }
-    15%  { opacity: 1; }
-    80%  { opacity: 0.7; }
-    100% { transform: translateY(-120px) scale(1.4); opacity: 0; }
+    0% {
+      transform: translateY(0) scale(1);
+      opacity: 0;
+    }
+    15% {
+      opacity: 1;
+    }
+    80% {
+      opacity: 0.7;
+    }
+    100% {
+      transform: translateY(-120px) scale(1.4);
+      opacity: 0;
+    }
   }
 
   .smoke {
@@ -292,7 +315,8 @@ const messageError = "Something went wrong. Please try again.";
   }
 
   .s1 {
-    width: 220px; height: 220px;
+    width: 220px;
+    height: 220px;
     left: 8%;
     animation-duration: 22s;
     animation-delay: 0s;
@@ -300,7 +324,8 @@ const messageError = "Something went wrong. Please try again.";
   }
 
   .s2 {
-    width: 180px; height: 180px;
+    width: 180px;
+    height: 180px;
     left: 28%;
     animation-duration: 28s;
     animation-delay: -9s;
@@ -309,7 +334,8 @@ const messageError = "Something went wrong. Please try again.";
   }
 
   .s3 {
-    width: 260px; height: 260px;
+    width: 260px;
+    height: 260px;
     left: 48%;
     animation-duration: 33s;
     animation-delay: -5s;
@@ -317,7 +343,8 @@ const messageError = "Something went wrong. Please try again.";
   }
 
   .s4 {
-    width: 160px; height: 160px;
+    width: 160px;
+    height: 160px;
     left: 68%;
     animation-duration: 25s;
     animation-delay: -14s;
@@ -326,7 +353,8 @@ const messageError = "Something went wrong. Please try again.";
   }
 
   .s5 {
-    width: 200px; height: 200px;
+    width: 200px;
+    height: 200px;
     left: 82%;
     animation-duration: 30s;
     animation-delay: -3s;
@@ -334,14 +362,25 @@ const messageError = "Something went wrong. Please try again.";
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .smoke-orb { animation: none; opacity: 0; }
+    .smoke-orb {
+      animation: none;
+      opacity: 0;
+    }
   }
 
   @media (max-width: 640px) {
-    .email-cta { padding: 56px 0; }
-    .email-cta-title { font-size: 24px; }
-    .glow-orb { display: none; }
-    .email-input { font-size: 16px; }
+    .email-cta {
+      padding: 56px 0;
+    }
+    .email-cta-title {
+      font-size: 24px;
+    }
+    .glow-orb {
+      display: none;
+    }
+    .email-input {
+      font-size: 16px;
+    }
   }
 
   @media (max-width: 900px) {
@@ -350,8 +389,13 @@ const messageError = "Something went wrong. Please try again.";
       align-items: flex-start;
     }
 
-    .email-form { width: 100%; }
-    .email-input { flex: 1; width: auto; }
+    .email-form {
+      width: 100%;
+    }
+    .email-input {
+      flex: 1;
+      width: auto;
+    }
   }
 </style>
 
@@ -370,7 +414,7 @@ const messageError = "Something went wrong. Please try again.";
       document.getElementById(sectionId!)?.scrollIntoView();
       setTimeout(() => {
         history.replaceState(null, '', window.location.pathname + window.location.search);
-      }, 0)
+      }, 0);
     }, 100);
   }
 
@@ -379,7 +423,8 @@ const messageError = "Something went wrong. Please try again.";
   const emailForm = document.querySelector<HTMLFormElement>('[data-email-form]');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const { buttonLabel, labelSending, labelSuccess, messageSuccess, messageError } = emailForm?.dataset ?? {};
+  const { buttonLabel, labelSending, labelSuccess, messageSuccess, messageError } =
+    emailForm?.dataset ?? {};
 
   function launchConfetti(origin: HTMLButtonElement) {
     if (reducedMotion) return;

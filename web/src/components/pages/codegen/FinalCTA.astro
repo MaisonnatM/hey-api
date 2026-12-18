@@ -10,21 +10,27 @@ interface Props {
 
 const { defaultOutput = 'typescript' } = Astro.props;
 
-const title = "Ready when you are.";
+const title = 'Ready when you are.';
 const primaryCta = {
-  label: "Get Started",
-  href: `/docs/openapi/${defaultOutput}/get-started`
+  label: 'Get Started',
+  href: `/docs/openapi/${defaultOutput}/get-started`,
 };
-const secondaryCta = { label: "View on GitHub", href: GITHUB_URL };
-const p1 = { label: "Player 1", name: "OpenAPI Spec" };
-const p2 = { label: "Player 2", name: "Your Client" };
+const secondaryCta = { label: 'View on GitHub', href: GITHUB_URL };
+const p1 = { label: 'Player 1', name: 'OpenAPI Spec' };
+const p2 = { label: 'Player 2', name: 'Your Client' };
 ---
 
 <div class="final-cta">
   <div class="section-inner">
     <h2 class="final-cta-title">{title}</h2>
 
-    <div class="players" id="playersZone" role="button" tabindex="0" aria-label="Click to get started">
+    <div
+      class="players"
+      id="playersZone"
+      role="button"
+      tabindex="0"
+      aria-label="Click to get started"
+    >
       <div class="player">
         <span class="player-label">{p1.label}</span>
         <span class="player-name">{p1.name}</span>
@@ -34,7 +40,9 @@ const p2 = { label: "Player 2", name: "Your Client" };
       <div class="player">
         <span class="player-label">{p2.label}</span>
         <span class="player-name">{p2.name}</span>
-        <span class="player-status waiting blink-slow" id="p2status">READY?</span>
+        <span class="player-status waiting blink-slow" id="p2status">
+          READY?
+        </span>
       </div>
     </div>
 
@@ -92,7 +100,9 @@ const p2 = { label: "Player 2", name: "Your Client" };
     margin-bottom: 3rem;
     margin-top: 0;
     padding: 1.5rem 2.5rem;
-    transition: border-color 0.15s, background 0.15s;
+    transition:
+      border-color 0.15s,
+      background 0.15s;
   }
 
   .players:hover {
@@ -132,8 +142,12 @@ const p2 = { label: "Player 2", name: "Your Client" };
     text-transform: uppercase;
   }
 
-  .player-status.ready { color: #1D9E75; }
-  .player-status.waiting { color: #BA7517; }
+  .player-status.ready {
+    color: #1d9e75;
+  }
+  .player-status.waiting {
+    color: #ba7517;
+  }
 
   .vs {
     align-self: center;
@@ -144,17 +158,35 @@ const p2 = { label: "Player 2", name: "Your Client" };
     opacity: 0.2;
   }
 
-  .blink-slow { animation: blink 1.4s step-end infinite; }
+  .blink-slow {
+    animation: blink 1.4s step-end infinite;
+  }
 
   @keyframes blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0; }
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
   }
 
   @keyframes flash {
-    0%, 40% { color: #1D9E75; opacity: 1; }
-    20%, 60% { opacity: 0; }
-    80%, 100% { color: #1D9E75; opacity: 1; }
+    0%,
+    40% {
+      color: #1d9e75;
+      opacity: 1;
+    }
+    20%,
+    60% {
+      opacity: 0;
+    }
+    80%,
+    100% {
+      color: #1d9e75;
+      opacity: 1;
+    }
   }
 
   .final-cta-actions {
@@ -166,7 +198,9 @@ const p2 = { label: "Player 2", name: "Your Client" };
   }
 
   @media (max-width: 640px) {
-    .final-cta { padding: 56px 0; }
+    .final-cta {
+      padding: 56px 0;
+    }
   }
 </style>
 
@@ -191,7 +225,10 @@ const p2 = { label: "Player 2", name: "Your Client" };
 
   function activate(then?: () => void) {
     if (!p2) return;
-    if (activated) { then?.(); return; }
+    if (activated) {
+      then?.();
+      return;
+    }
     activated = true;
 
     readySound.play();
@@ -227,6 +264,8 @@ const p2 = { label: "Player 2", name: "Your Client" };
   startBtn?.addEventListener('click', (e) => {
     if (e.metaKey || e.ctrlKey || e.button === 1) return;
     e.preventDefault();
-    activate(() => { window.location.href = startBtn.getAttribute('href')!; });
+    activate(() => {
+      window.location.href = startBtn.getAttribute('href')!;
+    });
   });
 </script>

@@ -11,17 +11,19 @@ const ariaLabel = `Sponsor Hey API — ${pct}% of goal`;
 ---
 
 {goal && (
-  <a
-    href="/sponsors"
-    class="sponsor-goal"
-    title={title}
-    aria-label={ariaLabel}
-  >
+  <a href="/sponsors" class="sponsor-goal" title={title} aria-label={ariaLabel}>
     <span class="sponsor-goal__label">
       <span class="label-default">{label}</span>
       <span class="label-hover">{labelHover}</span>
     </span>
-    <span class="sponsor-goal__track" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} style={`--pct: ${pct}%; --pct-num: ${pct}`}>
+    <span
+      class="sponsor-goal__track"
+      role="progressbar"
+      aria-valuenow={pct}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      style={`--pct: ${pct}%; --pct-num: ${pct}`}
+    >
       <span class="sponsor-goal__fill"></span>
       <span class="sponsor-goal__extension"></span>
     </span>
@@ -43,7 +45,9 @@ const ariaLabel = `Sponsor Hey API — ${pct}% of goal`;
     padding: 0.3rem 0.6rem;
     text-decoration: none;
     width: 9rem;
-    transition: border-color 0.15s ease, color 0.15s ease;
+    transition:
+      border-color 0.15s ease,
+      color 0.15s ease;
   }
 
   .sponsor-goal:hover,
@@ -65,7 +69,9 @@ const ariaLabel = `Sponsor Hey API — ${pct}% of goal`;
     gap: 0.3rem;
     grid-area: 1 / 1;
     justify-content: center;
-    transition: opacity 0.2s ease, transform 0.2s ease;
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease;
   }
 
   .label-hover {
@@ -127,7 +133,12 @@ const ariaLabel = `Sponsor Hey API — ${pct}% of goal`;
   }
 
   @keyframes extend-pulse {
-    0%, 100% { width: var(--pct, 0%); }
-    50% { width: min(100%, calc(var(--pct, 0%) + 8%)); }
+    0%,
+    100% {
+      width: var(--pct, 0%);
+    }
+    50% {
+      width: min(100%, calc(var(--pct, 0%) + 8%));
+    }
   }
 </style>

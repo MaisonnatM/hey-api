@@ -6,14 +6,12 @@ const { editUrl, entry } = Astro.locals.starlightRoute;
 const isSplash = entry.data.template === 'splash';
 ---
 
-{
-  !isSplash && editUrl && (
-    <a href={editUrl} class="sl-flex print:hidden">
-      <Icon name="pencil" size="1.2em" />
-      {Astro.locals.t('page.editLink')}
-    </a>
-  )
-}
+{!isSplash && editUrl && (
+  <a href={editUrl} class="sl-flex print:hidden">
+    <Icon name="pencil" size="1.2em" />
+    {Astro.locals.t('page.editLink')}
+  </a>
+)}
 
 <style>
   @layer starlight.core {

@@ -3,7 +3,9 @@ import Default from '@astrojs/starlight/components/FallbackContentNotice.astro';
 ---
 
 <div class="fallback-notice-wrapper">
-  <Default {...Astro.props}><slot /></Default>
+  <Default {...Astro.props}>
+    <slot />
+  </Default>
 </div>
 
 <style is:global>
@@ -17,7 +19,7 @@ import Default from '@astrojs/starlight/components/FallbackContentNotice.astro';
     order: 1;
   }
 
-  .fallback-notice-wrapper > p{
+  .fallback-notice-wrapper > p {
     width: 100%;
   }
 </style>
