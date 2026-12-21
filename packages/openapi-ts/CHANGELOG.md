@@ -1,5 +1,11 @@
 # @hey-api/openapi-ts
 
+## 0.101.5
+
+### Patch Changes
+
+- Type React and Preact Query infinite options with `@tanstack/react-query` and `@tanstack/preact-query` 5.108.9, whose page-param inference left `select`, `data` and the query key's data tag with unresolved type parameters ([#72](https://github.com/MaisonnatM/hey-api/pull/72)) ([`5f1f679`](https://github.com/MaisonnatM/hey-api/commit/5f1f67948f80edb23ee9ec5da9efd25338677ba2)) by [@MaisonnatM](https://github.com/MaisonnatM)
+
 ## 0.101.4
 
 ### Patch Changes

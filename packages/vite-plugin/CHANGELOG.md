@@ -1,5 +1,12 @@
 # @hey-api/vite-plugin
 
+## 0.4.7
+
+### Patch Changes
+
+### Updated Dependencies:
+  - @hey-api/openapi-ts@0.101.5
+
 ## 0.4.6
 
 ### Patch Changes
