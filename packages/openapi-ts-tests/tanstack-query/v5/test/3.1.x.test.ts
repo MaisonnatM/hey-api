@@ -45,6 +45,14 @@ describe(`OpenAPI ${version}`, () => {
     },
     {
       config: createConfig({
+        input: 'pagination-ref.yaml',
+        output: 'pagination-ref-preact',
+        plugins: ['@hey-api/client-fetch', '@tanstack/preact-query'],
+      }),
+      description: 'types Preact Query infinite options with pagination fields',
+    },
+    {
+      config: createConfig({
         input: 'pagination-allof.yaml',
         output: 'pagination-allof',
         parser: {

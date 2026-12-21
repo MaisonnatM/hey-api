@@ -5,12 +5,18 @@ import type {
   UseInfiniteQueryOptions,
 } from '@tanstack/react-query';
 
-import type { getFooInfiniteOptions } from '../__snapshots__/3.1.x/pagination-ref/@tanstack/react-query.gen';
-import type { GetFooResponse } from '../__snapshots__/3.1.x/pagination-ref/types.gen';
-import type { getCallWithOptionalParamInfiniteOptions } from '../__snapshots__/3.1.x/plugins/fetch/@tanstack/preact-query.gen';
+import type {
+  getFooInfiniteOptions,
+  QueryKey as FooQueryKey,
+} from '../__snapshots__/3.1.x/pagination-ref/@tanstack/react-query.gen';
+import type { Options as SdkOptions } from '../__snapshots__/3.1.x/pagination-ref/sdk.gen';
+import type { GetFooData, GetFooResponse } from '../__snapshots__/3.1.x/pagination-ref/types.gen';
+import type { getFooInfiniteOptions as getFooPreactInfiniteOptions } from '../__snapshots__/3.1.x/pagination-ref-preact/@tanstack/preact-query.gen';
 
-type Options = ReturnType<typeof getFooInfiniteOptions>;
-type PageParam = Options['initialPageParam'];
+type PageParam =
+  | number
+  | null
+  | Pick<FooQueryKey<SdkOptions<GetFooData>>[0], 'body' | 'headers' | 'path' | 'query'>;
 
 declare function useInfiniteList<TPage, TError, TQueryKey extends QueryKey, TPageParam>(
   options: Omit<
@@ -19,10 +25,19 @@ declare function useInfiniteList<TPage, TError, TQueryKey extends QueryKey, TPag
   >,
 ): InfiniteData<TPage, TPageParam>;
 
-// Never called: a generic hook that adds the page params itself infers from the options.
-const listFoo = (options: Options) => useInfiniteList(options);
+describe.each([
+  // Never called: a generic hook that adds the page params itself infers from the options.
+  {
+    adapter: 'React Query',
+    list: (options: ReturnType<typeof getFooInfiniteOptions>) => useInfiniteList(options),
+  },
+  {
+    adapter: 'Preact Query',
+    list: (options: ReturnType<typeof getFooPreactInfiniteOptions>) => useInfiniteList(options),
+  },
+])('$adapter infinite options types', ({ list }) => {
+  type Options = Parameters<typeof list>[0];
 
-describe('React Query infinite options types', () => {
   it('types select with the response pages', () => {
     expectTypeOf<ReturnType<NonNullable<Options['select']>>>().toEqualTypeOf<
       InfiniteData<GetFooResponse>
@@ -30,7 +45,7 @@ describe('React Query infinite options types', () => {
   });
 
   it('lets a generic infinite query helper infer the page type', () => {
-    expectTypeOf<ReturnType<typeof listFoo>>().toEqualTypeOf<
+    expectTypeOf<ReturnType<typeof list>>().toEqualTypeOf<
       InfiniteData<GetFooResponse, PageParam>
     >();
   });
@@ -39,23 +54,5 @@ describe('React Query infinite options types', () => {
     type TaggedData =
       Options['queryKey'] extends DataTag<unknown, infer TData, unknown> ? TData : never;
     expectTypeOf<TaggedData>().toEqualTypeOf<InfiniteData<GetFooResponse, PageParam>>();
-  });
-});
-
-type PreactOptions = ReturnType<typeof getCallWithOptionalParamInfiniteOptions>;
-
-describe('Preact Query infinite options types', () => {
-  it('types select with the response pages', () => {
-    expectTypeOf<ReturnType<NonNullable<PreactOptions['select']>>>().toEqualTypeOf<
-      InfiniteData<unknown>
-    >();
-  });
-
-  it('tags the query key with the cached pages', () => {
-    type TaggedData =
-      PreactOptions['queryKey'] extends DataTag<unknown, infer TData, unknown> ? TData : never;
-    expectTypeOf<TaggedData>().toEqualTypeOf<
-      InfiniteData<unknown, PreactOptions['initialPageParam']>
-    >();
   });
 });
