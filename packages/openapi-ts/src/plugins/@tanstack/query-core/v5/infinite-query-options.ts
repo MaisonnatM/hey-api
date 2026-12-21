@@ -215,6 +215,36 @@ export function createInfiniteQueryOptions({
     statements.push($.const().object('data').assign(awaitSdkFn), $.return('data'));
   }
 
+  const optionsGenerics = [
+    typeResponse,
+    useTypeError({ operation, plugin }),
+    $.type(plugin.imports.InfiniteData).generic(typeResponse),
+    typeQueryKey,
+    $.type.or(type, typePageObjectParam),
+  ] as const;
+  const optionsObject = $.object()
+    .pretty()
+    .prop(
+      'queryFn',
+      $.func()
+        .async()
+        .param((p) => p.object('pageParam', 'queryKey', 'signal'))
+        .do(...statements),
+    )
+    .prop('queryKey', $(symbolInfiniteQueryKey).call('options'))
+    .$if(handleMeta(plugin, operation, 'infiniteQueryOptions'), (o, v) => o.prop('meta', v));
+  // The options leave `initialPageParam` and `getNextPageParam` to the caller, so no
+  // `infiniteQueryOptions` overload accepts them as they are. React and Preact Query (5.108.9+)
+  // have overloads whose `TData` default reads other type parameters; when every overload fails,
+  // TypeScript types the call with that default left unresolved, so `select` and `data` lose
+  // their types. Asserting the undefined-initial-data options type selects a real overload.
+  const optionsArgument =
+    plugin.name === '@tanstack/react-query' || plugin.name === '@tanstack/preact-query'
+      ? optionsObject.as(
+          $.type(plugin.imports.UndefinedInitialDataInfiniteOptions).generics(...optionsGenerics),
+        )
+      : optionsObject.hint('@ts-ignore');
+
   const symbolInfiniteQueryOptionsFn = plugin.symbol(
     applyNaming(operation.id, plugin.config.infiniteQueryOptions),
   );
@@ -227,36 +257,17 @@ export function createInfiniteQueryOptions({
         .do(
           $.const('opts').assign(
             $(plugin.imports.infiniteQueryOptions)
-              .call(
-                $.object()
-                  .pretty()
-                  .hint('@ts-ignore')
-                  .prop(
-                    'queryFn',
-                    $.func()
-                      .async()
-                      .param((p) => p.object('pageParam', 'queryKey', 'signal'))
-                      .do(...statements),
-                  )
-                  .prop('queryKey', $(symbolInfiniteQueryKey).call('options'))
-                  .$if(handleMeta(plugin, operation, 'infiniteQueryOptions'), (o, v) =>
-                    o.prop('meta', v),
-                  ),
-              )
-              .generics(
-                typeResponse,
-                useTypeError({ operation, plugin }),
-                $.type(plugin.imports.InfiniteData).generic(typeResponse),
-                typeQueryKey,
-                $.type.or(type, typePageObjectParam),
-              ),
+              .call(optionsArgument)
+              .generics(...optionsGenerics),
           ),
-          // The suppressed overload mismatch above makes TypeScript resolve
+          // Where the options are suppressed, the overload mismatch resolves
           // the call against the defined-initial-data overload, so the
           // inferred type carries a phantom required `initialData`. Strip it
           // so spreading the result into useInfiniteQuery() selects the
           // undefined-initial-data overload and consumers get honest result
           // types (`data` may be undefined, `isPending` is a real boolean).
+          // For the asserted React and Preact options it only drops an
+          // optional `initialData`, so their returned type stays the same.
           $.return(
             $('opts').as(
               $.type('Omit').generics($('opts').typeofType(), $.type.literal('initialData')),
