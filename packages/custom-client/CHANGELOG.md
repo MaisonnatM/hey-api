@@ -1,5 +1,12 @@
 # @hey-api/custom-client
 
+## 0.1.9
+
+### Patch Changes
+
+### Updated Dependencies:
+  - @hey-api/openapi-ts@0.101.5
+
 ## 0.1.8
 
 ### Patch Changes
