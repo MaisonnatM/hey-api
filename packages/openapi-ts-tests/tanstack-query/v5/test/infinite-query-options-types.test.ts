@@ -25,34 +25,52 @@ declare function useInfiniteList<TPage, TError, TQueryKey extends QueryKey, TPag
   >,
 ): InfiniteData<TPage, TPageParam>;
 
-describe.each([
-  // Never called: a generic hook that adds the page params itself infers from the options.
-  {
-    adapter: 'React Query',
-    list: (options: ReturnType<typeof getFooInfiniteOptions>) => useInfiniteList(options),
-  },
-  {
-    adapter: 'Preact Query',
-    list: (options: ReturnType<typeof getFooPreactInfiniteOptions>) => useInfiniteList(options),
-  },
-])('$adapter infinite options types', ({ list }) => {
-  type Options = Parameters<typeof list>[0];
+type ReactOptions = ReturnType<typeof getFooInfiniteOptions>;
+type PreactOptions = ReturnType<typeof getFooPreactInfiniteOptions>;
 
+type TaggedData<TOptions extends { queryKey: unknown }> =
+  TOptions['queryKey'] extends DataTag<unknown, infer TData, unknown> ? TData : never;
+
+// Never called: a generic hook that adds the page params itself infers from the options.
+const listReact = (options: ReactOptions) => useInfiniteList(options);
+const listPreact = (options: PreactOptions) => useInfiniteList(options);
+
+describe('React Query infinite options types', () => {
   it('types select with the response pages', () => {
-    expectTypeOf<ReturnType<NonNullable<Options['select']>>>().toEqualTypeOf<
+    expectTypeOf<ReturnType<NonNullable<ReactOptions['select']>>>().toEqualTypeOf<
       InfiniteData<GetFooResponse>
     >();
   });
 
   it('lets a generic infinite query helper infer the page type', () => {
-    expectTypeOf<ReturnType<typeof list>>().toEqualTypeOf<
+    expectTypeOf<ReturnType<typeof listReact>>().toEqualTypeOf<
       InfiniteData<GetFooResponse, PageParam>
     >();
   });
 
   it('tags the query key with the cached pages', () => {
-    type TaggedData =
-      Options['queryKey'] extends DataTag<unknown, infer TData, unknown> ? TData : never;
-    expectTypeOf<TaggedData>().toEqualTypeOf<InfiniteData<GetFooResponse, PageParam>>();
+    expectTypeOf<TaggedData<ReactOptions>>().toEqualTypeOf<
+      InfiniteData<GetFooResponse, PageParam>
+    >();
+  });
+});
+
+describe('Preact Query infinite options types', () => {
+  it('types select with the response pages', () => {
+    expectTypeOf<ReturnType<NonNullable<PreactOptions['select']>>>().toEqualTypeOf<
+      InfiniteData<GetFooResponse>
+    >();
+  });
+
+  it('lets a generic infinite query helper infer the page type', () => {
+    expectTypeOf<ReturnType<typeof listPreact>>().toEqualTypeOf<
+      InfiniteData<GetFooResponse, PageParam>
+    >();
+  });
+
+  it('tags the query key with the cached pages', () => {
+    expectTypeOf<TaggedData<PreactOptions>>().toEqualTypeOf<
+      InfiniteData<GetFooResponse, PageParam>
+    >();
   });
 });
