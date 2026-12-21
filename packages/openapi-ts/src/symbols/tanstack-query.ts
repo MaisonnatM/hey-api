@@ -28,6 +28,10 @@ export function TANSTACK_QUERY(plugin: PluginInstance) {
       external: plugin.name,
       kind: 'type',
     }),
+    UndefinedInitialDataInfiniteOptions: plugin.symbol('UndefinedInitialDataInfiniteOptions', {
+      external: plugin.name,
+      kind: 'type',
+    }),
     infiniteQueryOptions: plugin.symbol('infiniteQueryOptions', {
       external: plugin.name,
     }),
