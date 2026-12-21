@@ -260,12 +260,14 @@ export function createInfiniteQueryOptions({
               .call(optionsArgument)
               .generics(...optionsGenerics),
           ),
-          // A suppressed overload mismatch resolves the call against the
-          // defined-initial-data overload, so the inferred type carries a
-          // phantom required `initialData`. Strip it so spreading the result
-          // into useInfiniteQuery() selects the undefined-initial-data
-          // overload and consumers get honest result types (`data` may be
-          // undefined, `isPending` is a real boolean).
+          // Where the options are suppressed, the overload mismatch resolves
+          // the call against the defined-initial-data overload, so the
+          // inferred type carries a phantom required `initialData`. Strip it
+          // so spreading the result into useInfiniteQuery() selects the
+          // undefined-initial-data overload and consumers get honest result
+          // types (`data` may be undefined, `isPending` is a real boolean).
+          // For the asserted React and Preact options it only drops an
+          // optional `initialData`, so their returned type stays the same.
           $.return(
             $('opts').as(
               $.type('Omit').generics($('opts').typeofType(), $.type.literal('initialData')),
